@@ -1,3 +1,7 @@
 numpy>=1.26
 matplotlib>=3.8
 pandas>=2.0
+
+# The match video (render_match_video.py) additionally needs an ffmpeg encoder.
+# imageio-ffmpeg bundles one, so no system ffmpeg is required:
+#     pip install ".[mp4]"
