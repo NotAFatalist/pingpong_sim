@@ -238,7 +238,7 @@ def detect_trajectory_gaps(paths, threshold=DEFAULT_GAP_THRESHOLD, rally_id=None
     return gaps
 
 
-def trajectory_report(paths_by_rally, threshold=DEFAULT_GAP_THRESHOLD):
+def trajectory_report(paths_by_rally, threshold=DEFAULT_GAP_THRESHOLD, log_path=None):
     """Audit every rally's paths; returns a report plus a written log entry."""
     all_gaps = []
     rallies_checked = 0
@@ -257,5 +257,6 @@ def trajectory_report(paths_by_rally, threshold=DEFAULT_GAP_THRESHOLD):
     }
     log_change("trajectory_audit",
                {"rallies": rallies_checked, "gaps": len(all_gaps),
-                "max_gap_m": report["max_gap_m"]})
+                "max_gap_m": report["max_gap_m"]},
+               path=log_path)
     return report

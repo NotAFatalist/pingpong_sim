@@ -149,13 +149,16 @@ def test_detect_trajectory_gaps_clean_paths():
     assert media.detect_trajectory_gaps([a, b, c]) == []
 
 
-def test_trajectory_report_counts_max_gap():
+def test_trajectory_report_counts_max_gap(tmp_path):
     clean_a = _path([0.0, 1.0], [0.0, 0.1])
     clean_b = _path([1.0, 0.0], [0.1, 0.0])
     broken_a = _path([0.0, 1.0], [0.0, 0.1])
     broken_b = _path([-1.3, 0.0], [0.1, 0.0])
+    log = str(tmp_path / "log.jsonl")
     report = media.trajectory_report({"p001": [clean_a, clean_b],
-                                      "p002": [broken_a, broken_b]})
+                                      "p002": [broken_a, broken_b]},
+                                     log_path=log)
+    assert media.read_changelog(log)[0]["action"] == "trajectory_audit"
     assert report["rallies_checked"] == 2
     assert report["gaps_found"] == 1
     assert report["max_gap_m"] > 2.0
