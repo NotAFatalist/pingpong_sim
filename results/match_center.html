@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Центр матчей · pingpong_simulation</title>
+<style>
+  :root{
+    --bg:#070a0f; --panel:rgba(14,20,28,.86); --edge:#2c4e5e; --line:#182430;
+    --txt:#e3ecf2; --muted:#8296a6; --cyan:#4ed0e2; --amber:#ffc454;
+    --ok:#7ee787; --bad:#ff7670;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:
+      radial-gradient(1200px 600px at 20% -10%, #0d1c24 0%, transparent 60%),
+      radial-gradient(900px 500px at 100% 0%, #131a12 0%, transparent 55%), var(--bg);
+    color:var(--txt);font:15px/1.55 "Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background-attachment:fixed}
+  body::after{content:"";position:fixed;inset:0;pointer-events:none;
+    background:repeating-linear-gradient(180deg, rgba(255,255,255,.022) 0 1px, transparent 1px 3px)}
+  .wrap{max-width:1340px;margin:0 auto;padding:34px 22px 90px;position:relative;z-index:1}
+  h1{font-size:clamp(24px,3.6vw,38px);margin:6px 0 4px;font-weight:800;letter-spacing:.5px}
+  h1 span{color:var(--amber)}
+  .kicker{color:var(--cyan);letter-spacing:.24em;text-transform:uppercase;font-size:11px;font-weight:800}
+  .sub{color:var(--muted);max-width:70ch;margin:6px 0 22px}
+  .panel{background:var(--panel);border:1px solid var(--edge);border-radius:6px;padding:14px 16px;
+    position:relative}
+  .panel::before,.panel::after{content:"";position:absolute;width:14px;height:14px;
+    border:2px solid var(--cyan);opacity:.85}
+  .panel::before{left:-1px;top:-1px;border-right:0;border-bottom:0}
+  .panel::after{right:-1px;bottom:-1px;border-left:0;border-top:0}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:20px}
+  .stats .panel b{display:block;font-size:24px;color:var(--amber)}
+  .stats .panel small{color:var(--muted);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+  .bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:16px 0}
+  input[type=search],select{background:#0b1219;border:1px solid var(--edge);color:var(--txt);
+    border-radius:4px;padding:9px 12px;font:inherit;min-width:190px}
+  .chip{cursor:pointer;border:1px solid var(--edge);border-radius:999px;padding:7px 14px;
+    background:transparent;color:var(--muted);font:inherit;font-size:13px}
+  .chip[aria-pressed=true]{color:#06131a;background:var(--cyan);border-color:var(--cyan);font-weight:700}
+  .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:14px}
+  .card{background:var(--panel);border:1px solid var(--edge);border-radius:6px;padding:14px 16px;
+    cursor:pointer;transition:transform .12s ease,border-color .12s ease}
+  .card:hover{transform:translateY(-2px);border-color:var(--cyan)}
+  .card .row{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+  .card .score{font-size:22px;font-weight:800;color:var(--amber)}
+  .card .meta{color:var(--muted);font-size:12.5px;margin-top:6px;line-height:1.5}
+  .pill{display:inline-block;border:1px solid var(--edge);border-radius:3px;padding:1px 7px;
+    font-size:11px;color:var(--cyan);margin-right:6px}
+  .empty{border:1px dashed var(--edge);border-radius:6px;padding:28px;color:var(--muted);text-align:center}
+  .stage{display:none;margin-top:22px}
+  .stage.active{display:block}
+  .layout{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:16px}
+  @media (max-width:1020px){.layout{grid-template-columns:1fr}}
+  .video-wrap{position:relative;background:#000;border:1px solid var(--edge);border-radius:6px;overflow:hidden}
+  video{display:block;width:100%;height:auto;background:#000}
+  .ov{position:absolute;inset:0;pointer-events:none;font-size:12.5px}
+  .ov .box{position:absolute;background:rgba(6,12,17,.62);border:1px solid var(--edge);
+    border-radius:4px;padding:8px 10px;backdrop-filter:blur(2px)}
+  .ov .tl{left:12px;right:12px;bottom:12px;height:34px;display:flex;align-items:center;padding:0 10px}
+  .ov .score{left:12px;top:12px}
+  .ov .rally{right:12px;top:12px;min-width:190px}
+  .ov.off{display:none}
+  .tl-track{position:relative;flex:1;height:4px;background:#1b2733;border-radius:2px}
+  .tl-fill{position:absolute;left:0;top:0;bottom:0;background:var(--cyan);width:0}
+  .tl-mark{position:absolute;top:-6px;width:2px;height:16px;background:var(--muted);opacity:.8}
+  .tl-mark.long{background:var(--ok);height:20px;top:-8px}
+  .tl-rally{position:absolute;top:-3px;height:10px;background:rgba(78,208,226,.28)}
+  .tl-rally.long{background:rgba(126,231,135,.42)}
+  .controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
+  button.btn{cursor:pointer;background:#0d161e;border:1px solid var(--edge);color:var(--txt);
+    border-radius:4px;padding:8px 13px;font:inherit;font-size:13.5px}
+  button.btn:hover{border-color:var(--cyan);color:var(--cyan)}
+  button.btn.primary{background:var(--amber);border-color:var(--amber);color:#171107;font-weight:700}
+  .list{max-height:520px;overflow:auto;border:1px solid var(--edge);border-radius:6px;background:var(--panel)}
+  .list h3{margin:0;padding:11px 14px;border-bottom:1px solid var(--edge);font-size:13px;
+    color:var(--cyan);letter-spacing:.12em;text-transform:uppercase}
+  .rally{display:grid;grid-template-columns:56px 1fr auto;gap:8px;padding:9px 14px;cursor:pointer;
+    border-bottom:1px solid var(--line);font-size:13px}
+  .rally:hover{background:rgba(78,208,226,.08)}
+  .rally.active{background:rgba(255,196,84,.12);box-shadow:inset 3px 0 0 var(--amber)}
+  .rally .n{color:var(--muted)}
+  .rally .long{color:var(--ok);font-weight:700}
+  .err{border:1px solid var(--bad);border-radius:6px;padding:14px;margin:14px 0;
+    background:rgba(255,118,112,.08);color:#ffd9d6}
+  .changelog{max-height:220px;overflow:auto;font-size:12.5px;color:var(--muted)}
+  .changelog div{padding:5px 0;border-bottom:1px solid var(--line)}
+  footer{margin-top:40px;color:var(--muted);font-size:12.5px;border-top:1px solid var(--edge);padding-top:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kicker">Исследовательский стенд · центр матчей</div>
+  <h1>Матчи, розыгрыши и <span>данные обучения</span></h1>
+  <p class="sub">Каждая карточка — завершённый матч из хранилища. Внутри — полное видео матча,
+    список розыгрышей с таймкодами, отметки многоударных розыгрышей и слой данных, который можно
+    включать и выключать.</p>
+
+  <div class="stats" id="stats"></div>
+
+  <div class="bar">
+    <input type="search" id="q" placeholder="Поиск: стратегия, сложность, правила…" aria-label="Поиск матчей">
+    <select id="fRules" aria-label="Фильтр по правилам"></select>
+    <select id="fDiff" aria-label="Фильтр по сложности"></select>
+    <button class="chip" id="fLong" aria-pressed="false">только с многоударными</button>
+    <button class="chip" id="fWin" aria-pressed="false">только победы</button>
+  </div>
+
+  <div id="stage-list"></div>
+
+  <section class="stage" id="stage-match" aria-live="polite">
+    <div class="layout">
+      <div>
+        <div class="video-wrap" id="videoWrap">
+          <video id="player" playsinline preload="metadata" controls></video>
+          <div class="ov" id="overlays">
+            <div class="box score" id="ovScore">—</div>
+            <div class="box rally" id="ovRally">—</div>
+            <div class="box tl" id="ovTimeline">
+              <div class="tl-track" id="tlTrack">
+                <div class="tl-fill" id="tlFill"></div>
+                <div id="tlMarks"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="controls">
+          <button class="btn primary" id="btnPlay">▶ Играть</button>
+          <button class="btn" id="btnPrev" title="Предыдущий розыгрыш (←)">⏮ Розыгрыш</button>
+          <button class="btn" id="btnNext" title="Следующий розыгрыш (→)">Розыгрыш ⏭</button>
+          <button class="btn" id="btnLong" title="Показать только многоударные">◆ Многоударные</button>
+          <button class="btn" id="btnOv">Слой данных: вкл</button>
+          <button class="btn" id="btnBack">← Все матчи</button>
+        </div>
+        <div id="playerErr"></div>
+      </div>
+      <div>
+        <div class="list">
+          <h3>Розыгрыши</h3>
+          <div id="rallyList"></div>
+        </div>
+        <div class="panel" style="margin-top:14px">
+          <h3 style="margin:0 0 8px;font-size:13px;color:var(--cyan);letter-spacing:.12em;text-transform:uppercase">Журнал изменений</h3>
+          <div class="changelog" id="changelog"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>Страница самодостаточна: данные встроены, видео лежит рядом файлом.
+    Сборка: <code>python build_match_center.py</code>.</footer>
+</div>
+
+<script>
+const DATA = {"matches": [{"rules": "table_tennis", "best_of": 5, "strategy": "thompson", "difficulty": "easy", "seed": 42, "winner": "A", "we_won": true, "score": {"points": [0, 0], "games": [3, 0], "sets": [0, 0], "text": "games 3:0"}, "stats": {"points_played": 55, "mean_rally_length": 3.6545454545454548, "max_rally_length": 9, "reasons": {"return_error": 9, "ace": 8, "out": 23, "double_fault": 4, "net": 11}, "our_serve_points": 28, "our_serve_wins": 21, "our_serve_win_rate": 0.75, "serve_selection_share": [0.14285714285714285, 0.35714285714285715, 0.14285714285714285, 0.21428571428571427, 0.0, 0.14285714285714285], "opponent_read_accuracy": 0.0}, "events_tail": ["point A (8:5)", "point A (9:5)", "serve -> A", "point B (9:6)", "point A (10:6)", "serve -> B", "point B (10:7)", "point B (10:8)", "serve -> A", "point A (11:8)", "GAME A (11:8) - games 3:0", "MATCH A (sets/games 3:0)"], "timestamp": "2026-09-20T23:28:37"}, {"rules": "table_tennis", "best_of": 5, "strategy": "thompson", "difficulty": "medium", "seed": 42, "winner": "A", "we_won": true, "score": {"points": [0, 0], "games": [3, 1], "sets": [0, 0], "text": "games 3:1"}, "stats": {"points_played": 73, "mean_rally_length": 3.6027397260273974, "max_rally_length": 14, "reasons": {"return_error": 18, "ace": 10, "net": 19, "double_fault": 4, "out": 22}, "our_serve_points": 38, "our_serve_wins": 25, "our_serve_win_rate": 0.6578947368421053, "serve_selection_share": [0.05263157894736842, 0.21052631578947367, 0.05263157894736842, 0.15789473684210525, 0.34210526315789475, 0.18421052631578946], "opponent_read_accuracy": 0.3333333333333333}, "events_tail": ["point A (6:4)", "serve -> A", "point A (7:4)", "point B (7:5)", "serve -> B", "point A (8:5)", "point A (9:5)", "serve -> A", "point A (10:5)", "point A (11:5)", "GAME A (11:5) - games 3:1", "MATCH A (sets/games 3:1)"], "timestamp": "2026-09-20T23:28:37"}, {"rules": "table_tennis", "best_of": 5, "strategy": "thompson", "difficulty": "pro", "seed": 42, "winner": "B", "we_won": false, "score": {"points": [0, 0], "games": [2, 3], "sets": [0, 0], "text": "games 2:3"}, "stats": {"points_played": 86, "mean_rally_length": 5.151162790697675, "max_rally_length": 25, "reasons": {"net": 27, "double_fault": 3, "out": 36, "return_error": 12, "ace": 8}, "our_serve_points": 43, "our_serve_wins": 21, "our_serve_win_rate": 0.4883720930232558, "serve_selection_share": [0.2558139534883721, 0.23255813953488372, 0.13953488372093023, 0.09302325581395349, 0.046511627906976744, 0.23255813953488372], "opponent_read_accuracy": 0.23529411764705882}, "events_tail": ["point A (3:7)", "serve -> B", "point B (3:8)", "point B (3:9)", "serve -> A", "point A (4:9)", "point A (5:9)", "serve -> B", "point B (5:10)", "point B (5:11)", "GAME B (5:11) - games 2:3", "MATCH B (sets/games 2:3)"], "timestamp": "2026-09-20T23:28:37"}, {"rules": "table_tennis", "best_of": 3, "strategy": "thompson", "difficulty": "hard", "seed": 42, "winner": "B", "we_won": false, "score": {"points": [0, 0], "games": [1, 2], "sets": [0, 0], "text": "games 1:2"}, "stats": {"points_played": 79, "mean_rally_length": 4.455696202531645, "max_rally_length": 13, "reasons": {"return_error": 17, "out": 33, "net": 21, "double_fault": 4, "ace": 4}, "our_serve_points": 40, "our_serve_wins": 22, "our_serve_win_rate": 0.55, "serve_selection_share": [0.1, 0.225, 0.15, 0.05, 0.075, 0.4], "opponent_read_accuracy": 0.375}, "events_tail": ["point B (7:7)", "serve -> B", "point A (8:7)", "point B (8:8)", "serve -> A", "point B (8:9)", "point B (8:10)", "serve -> B", "point A (9:10)", "point B (9:11)", "GAME B (9:11) - games 1:2", "MATCH B (sets/games 1:2)"], "timestamp": "2026-09-20T23:33:32"}, {"rules": "table_tennis", "best_of": 3, "strategy": "thompson", "difficulty": "hard", "seed": 42, "winner": "B", "we_won": false, "score": {"points": [0, 0], "games": [1, 2], "sets": [0, 0], "text": "games 1:2"}, "stats": {"points_played": 79, "mean_rally_length": 4.455696202531645, "max_rally_length": 13, "reasons": {"return_error": 17, "out": 33, "net": 21, "double_fault": 4, "ace": 4}, "our_serve_points": 40, "our_serve_wins": 22, "our_serve_win_rate": 0.55, "serve_selection_share": [0.1, 0.225, 0.15, 0.05, 0.075, 0.4], "opponent_read_accuracy": 0.375}, "events_tail": ["point B (7:7)", "serve -> B", "point A (8:7)", "point B (8:8)", "serve -> A", "point B (8:9)", "point B (8:10)", "serve -> B", "point A (9:10)", "point B (9:11)", "GAME B (9:11) - games 1:2", "MATCH B (sets/games 1:2)"], "timestamp": "2026-09-20T23:33:43"}, {"rules": "table_tennis", "best_of": 3, "strategy": "thompson", "difficulty": "hard", "seed": 42, "winner": "B", "we_won": false, "score": {"points": [0, 0], "games": [1, 2], "sets": [0, 0], "text": "games 1:2"}, "stats": {"points_played": 79, "mean_rally_length": 4.455696202531645, "max_rally_length": 13, "reasons": {"return_error": 17, "out": 33, "net": 21, "double_fault": 4, "ace": 4}, "our_serve_points": 40, "our_serve_wins": 22, "our_serve_win_rate": 0.55, "serve_selection_share": [0.1, 0.225, 0.15, 0.05, 0.075, 0.4], "opponent_read_accuracy": 0.375}, "events_tail": ["point B (7:7)", "serve -> B", "point A (8:7)", "point B (8:8)", "serve -> A", "point B (8:9)", "point B (8:10)", "serve -> B", "point A (9:10)", "point B (9:11)", "GAME B (9:11) - games 1:2", "MATCH B (sets/games 1:2)"], "timestamp": "2026-09-20T23:34:39"}, {"rules": "table_tennis", "best_of": 3, "strategy": "thompson", "difficulty": "hard", "seed": 42, "winner": "B", "we_won": false, "score": {"points": [0, 0], "games": [1, 2], "sets": [0, 0], "text": "games 1:2"}, "stats": {"points_played": 79, "mean_rally_length": 4.455696202531645, "max_rally_length": 13, "reasons": {"return_error": 17, "out": 33, "net": 21, "double_fault": 4, "ace": 4}, "our_serve_points": 40, "our_serve_wins": 22, "our_serve_win_rate": 0.55, "serve_selection_share": [0.1, 0.225, 0.15, 0.05, 0.075, 0.4], "opponent_read_accuracy": 0.375}, "events_tail": ["point B (7:7)", "serve -> B", "point A (8:7)", "point B (8:8)", "serve -> A", "point B (8:9)", "point B (8:10)", "serve -> B", "point A (9:10)", "point B (9:11)", "GAME B (9:11) - games 1:2", "MATCH B (sets/games 1:2)"], "timestamp": "2026-09-20T23:35:55"}], "aggregate": {"matches": 7, "server_wins": 2, "server_win_rate": 0.2857142857142857, "mean_rally_length": 4.3187475401995865, "strategies": ["thompson"], "difficulties": ["easy", "hard", "medium", "pro"]}, "index": {"schema": "pingpong.rally_index/v1", "match_id": "full_match", "generated_at": "2026-09-20T23:36:33", "video": {"path": "full_match.mp4", "duration_s": 133.033, "fps": 30, "size": [1280, 720]}, "thresholds": {"long_rally_strokes": 4}, "fps": 30, "rally_count": 79, "long_rally_count": 38, "rallies": [{"id": "p001", "start_s": 0.0, "end_s": 1.3, "server": "A", "serve_arm": 1, "serve_name": "Backspin", "expected_arm": null, "strokes": 3, "winner": "A", "reason": "return_error", "long": false, "score_before": [1, 0], "games": [0, 0], "index": 1, "duration_s": 1.3}, {"id": "p002", "start_s": 1.3, "end_s": 3.767, "server": "A", "serve_arm": 3, "serve_name": "Short push", "expected_arm": null, "strokes": 8, "winner": "B", "reason": "out", "long": true, "score_before": [1, 1], "games": [0, 0], "index": 2, "duration_s": 2.467, "clip": "clips/p002.mp4"}, {"id": "p003", "start_s": 3.767, "end_s": 5.067, "server": "B", "serve_arm": 1, "serve_name": "Backspin", "expected_arm": null, "strokes": 3, "winner": "A", "reason": "net", "long": false, "score_before": [2, 1], "games": [0, 0], "index": 3, "duration_s": 1.3}, {"id": "p004", "start_s": 5.067, "end_s": 7.767, "server": "B", "serve_arm": 4, "serve_name": "Long fast", "expected_arm": null, "strokes": 9, "winner": "A", "reason": "net", "long": true, "score_before": [3, 1], "games": [0, 0], "index": 4, "duration_s": 2.7, "clip": "clips/p004.mp4"}, {"id": "p005", "start_s": 7.767, "end_s": 9.067, "server": "A", "serve_arm": 0, "serve_name": "Topspin", "expected_arm": null, "strokes": 3, "winner": "B", "reason": "out", "long": false, "score_before": [3, 2], "games": [0, 0], "index": 5, "duration_s": 1.3}, {"id": "p006", "start_s": 9.067, "end_s": 10.833, "server": "A", "serve_arm": 1, "serve_name": "Backspin", "expected_arm": null, "strokes": 5, "winner": "B", "reason": "out", "long": true, "score_before": [3, 3], "games": [0, 0], "index": 6, "duration_s": 1.766, "clip": "clips/p006.mp4"}, {"id": "p007", "start_s": 10.833, "end_s": 12.133, "server": "B", "serve_arm": 0, "serve_name": "Topspin", "expected_arm": null, "strokes": 3, "winner": "A", "reason": "out", "long": false, "score_before": [4, 3], "games": [0, 0], "index": 7, "duration_s": 1.3}, {"id": "p008", "start_s": 12.133, "end_s": 13.9, "server": "B", "serve_arm": 3, "serve_name": "Short push", "expected_arm": null, "strokes": 5, "winner": "A", "reason": "net", "long": true, "score_before": [5, 3], "games": [0, 0], "index": 8, "duration_s": 1.767, "clip": "clips/p008.mp4"}, {"id": "p009", "start_s": 13.9, "end_s": 15.9, "server": "A", "serve_arm": 5, "serve_name": "No-spin", "expected_arm": null, "strokes": 6, "winner": "A", "reason": "out", "long": true, "score_before": [6, 3], "games": [0, 0], "index": 9, "duration_s": 2.0, "clip": "clips/p009.mp4"}, {"id": "p010", "start_s": 15.9, "end_s": 17.433, "server": "A", "serve_arm": 5, "serve_name": "No-spin", "expected_arm": null, "strokes": 4, "winner": "A", "reason": "net", "long": true, "score_before": [7, 3], "games": [0, 0], "index": 10, "duration_s": 1.533, "clip": "clips/p010.mp4"}, {"id": "p011", "start_s": 17.433, "end_s": 19.2, "server": "B", "serve_arm": 5, "serve_name": "No-spin", "expected_arm": null, "strokes": 5, "winner": "B", "reason": "net", "long": true, "score_before": [7, 4], "games": [0, 0], "index": 11, "duration_s": 1.767, "clip": "clips/p011.mp4"}, {"id": "p012", "start_s": 19.2, "end_s": 20.5, "server": "B", "serve_arm": 1, "serve_name": "Backspin", "expected_arm": null, "strokes": 3, "winner": "A", "reason": "net", "long": false, "score_before": [8, 4], "games": [0, 0], "index": 12, "duration_s": 1.3}, {"id": "p013", "start_s": 20.5, "end_s": 22.033, "server": "A", "serve_arm": 5, "serve_name": "No-spin", "expected_arm": null, "strokes": 4, "winner": "A", "reason": "out", "long": true, "score_before": [9, 4], "games": [0, 0], "index": 13, "duration_s": 1.533, "clip": "clips/p013.mp4"}, {"id": "p014", "start_s": 22.033, "end_s": 24.733, "server": "A", "serve_arm": 4, "serve_name": "Long fast", "expected_arm": null, "strokes": 9, "winner": "B", "reason": "net", "long": true, "score_before": [9, 5], "games": [0, 0], "index": 14, "duration_s": 2.7}, {"id": "p015", "start_s": 24.733, "end_s": 28.133, "server": "B", "serve_arm": 2, "serve_name": "Side-spin", "expected_arm": null, "strokes": 12, "winner": "B", "reason": "out", "long": true, "score_before": [9, 6], "games": [0, 0], "index": 15, "duration_s": 3.4}, {"id": "p016", "start_s": 28.133, "end_s": 30.6, "server": "B", "serve_arm": 3, "serve_name": "Short push", "expected_arm": null, "strokes": 8, "winner": "B", "reason": "out", "long": true, "score_before": [9, 7], "games": [0, 0], "index": 16, "duration_s": 2.467}, {"id": "p017", "start_s": 30.6, "end_s": 31.9, "server": "A", "serve_arm": 5, "serve_name": "No-spin", "expected_arm": 5, "strokes": 3, "winner": "B", "reason": "net", "long": false, "score_before": [9, 8], "games": [0, 0], "index": 17, "duration_s": 1.3}, {"id": "p018", "start_s": 31.9, "end_s": 32.967, "server": "A", "serve_arm": 5, "serve_name": "No-spin", "expected_arm": null, "strokes": 2, "winner": "A", "reason": "return_error", "long": false, "score_before": [10, 8], "games": [0, 0], "index": 18, "duration_s": 1.067}, {"id": "p019", "start_s": 32.967, "end_s": 34.5, "server": "B", "serve_arm": 0, "serve_name": "Topspin", "expected_arm": null, "strokes": 4, "winner": "B", "reason": "out", "long": true, "score_before": [10, 9], "games": [0, 0], "index": 19, "duration_s": 1.533}, {"id": "p020", "start_s": 34.5, "end_s": 35.567, "server": "B", "serve_arm": 4, "serve_name": "Long fast", "expected_arm": null, "strokes": 2, "winner": "B", "reason": "return_error", "long": false, "score_before": [10, 10], "games": [0, 0], "index": 20, "duration_s": 1.067}, {"id": "p021", "start_s": 35.567, "end_s": 38.033, "server": "A", "serve_arm": 2, "serve_name": "Side-spin", "expected_arm": 5, "strokes": 8, "winner": "A", "reason": "out", "long": true, "score_before": [11, 10], "games": [0, 0], "index": 21, "duration_s": 2.466}, {"id": "p022", "start_s": 38.033, "end_s": 41.433, "server": "B", "serve_arm": 3, "serve_name": "Short push", "expected_arm": null, "strokes": 12, "winner": "B", "reason": "out", "long": true, "score_before": [11, 11], "games": [0, 0], "index": 22, "duration_s": 3.4}, {"id": "p023", "start_s": 41.433, "end_s": 43.433, "server": "A", "serve_arm": 2, "serve_name": "Side-spin", "expected_arm": null, "strokes": 6, "winner": "B", "reason": "out", "long": true, "score_before": [11, 12], "games": [0, 0], "index": 23, "duration_s": 2.0}, {"id": "p024", "start_s": 43.433, "end_s": 44.5, "server": "B", "serve_arm": 0, "serve_name": "Topspin", "expected_arm": null, "strokes": 2, "winner": "A", "reason": "double_fault", "long": false, "score_before": [12, 12], "games": [0, 0], "index": 24, "duration_s": 1.067}, {"id": "p025", "start_s": 44.5, "end_s": 47.433, "server": "A", "serve_arm": 5, "serve_name": "No-spin", "expected_arm": null, "strokes": 10, "winner": "A", "reason": "out", "long": true, "score_before": [13, 12], "games": [0, 0], "index": 25, "duration_s": 2.933}, {"id": "p026", "start_s": 47.433, "end_s": 49.667, "server": "B", "serve_arm": 0, "serve_name": "Topspin", "expected_arm": null, "strokes": 7, "winner": "B", "reason": "net", "long": true, "score_before": [13, 13], "games": [0, 0], "index": 26, "duration_s": 2.234}, {"id": "p027", "start_s": 49.667, "end_s": 50.733, "server": "A", "serve_arm": 4, "serve_name": "Long fast", "expected_arm": null, "strokes": 2, "winner": "A", "reason": "ace", "long": false, "score_before": [14, 13], "games": [0, 0], "index": 27, "duration_s": 1.066}, {"id": "p028", "start_s": 50.733, "end_s": 51.8, "server": "B", "serve_arm": 5, "serve_name": "No-spin", "expected_arm": null, "strokes": 2, "winner": "B", "reason": "return_error", "long": false, "score_before": [14, 14], "games": [0, 0], "index": 28, "duration_s": 1.067}, {"id": "p029", "start_s": 51.8, "end_s": 52.867, "server": "A", "serve_arm": 1, "serve_name": "Backspin", "expected_arm": null, "strokes": 2, "winner": "A", "reason": "return_error", "long": false, "score_before": [15, 14], "games": [0, 0], "index": 29, "duration_s": 1.067}, {"id": "p030", "start_s": 52.867, "end_s": 53.933, "server": "B", "serve_arm": 3, "serve_name": "Short push", "expected_arm": null, "strokes": 2, "winner": "B", "reason": "return_error", "long": false, "score_before": [15, 15], "games": [0, 0], "index": 30, "duration_s": 1.066}, {"id": "p031", "start_s": 53.933, "end_s": 55.0, "server": "A", "serve_arm": 0, "serve_name": "Topspin", "expected_arm": null, "strokes": 2, "winner": "A", "reason": "return_error", "long": false, "score_before": [16, 15], "games": [0, 0], "index": 31, "duration_s": 1.067}, {"id": "p032", "start_s": 55.0, "end_s": 56.3, "server": "B", "serve_arm": 3, "serve_name": "Short push", "expected_arm": null, "strokes": 3, "winner": "B", "reason": "return_error", "long": false, "score_before": [16, 16], "games": [0, 0], "index": 32, "duration_s": 1.3}, {"id": "p033", "start_s": 56.3, "end_s": 59.0, "server": "A", "serve_arm": 5, "serve_name": "No-spin", "expected_arm": 5, "strokes": 9, "winner": "A", "reason": "out", "long": true, "score_before": [17, 16], "games": [0, 0], "index": 33, "duration_s": 2.7}, {"id": "p034", "start_s": 59.0, "end_s": 61.0, "server": "B", "serve_arm": 4, "serve_name": "Long fast", "expected_arm": null, "strokes": 6, "winner": "B", "reason": "out", "long": true, "score_before": [17, 17], "games": [0, 0], "index": 34, "duration_s": 2.0}, {"id": "p035", "start_s": 61.0, "end_s": 62.3, "server": "A", "serve_arm": 5, "serve_name": "No-spin", "expected_arm": 5, "strokes": 3, "winner": "B", "reason": "net", "long": false, "score_before": [17, 18], "games": [0, 0], "index": 35, "duration_s": 1.3}, {"id": "p036", "start_s": 62.3, "end_s": 63.6, "server": "B", "serve_arm": 0, "serve_name": "Topspin", "expected_arm": null, "strokes": 3, "winner": "A", "reason": "out", "long": false, "score_before": [18, 18], "games": [0, 0], "index": 36, "duration_s": 1.3}, {"id": "p037", "start_s": 63.6, "end_s": 66.3, "server": "A", "serve_arm": 0, "serve_name": "Topspin", "expected_arm": null, "strokes": 9, "winner": "B", "reason": "net", "long": true, "score_before": [18, 19], "games": [0, 0], "index": 37, "duration_s": 2.7}, {"id": "p038", "start_s": 66.3, "end_s": 67.367, "server": "B", "serve_arm": 1, "serve_name": "Backspin", "expected_arm": null, "strokes": 2, "winner": "A", "reason": "double_fault", "long": false, "score_before": [19, 19], "games": [0, 0], "index": 38, "duration_s": 1.067}, {"id": "p039", "start_s": 67.367, "end_s": 68.667, "server": "A", "serve_arm": 5, "serve_name": "No-spin", "expected_arm": null, "strokes": 3, "winner": "B", "reason": "out", "long": false, "score_before": [19, 20], "games": [0, 0], "index": 39, "duration_s": 1.3}, {"id": "p040", "start_s": 68.667, "end_s": 72.067, "server": "B", "serve_arm": 1, "serve_name": "Backspin", "expected_arm": null, "strokes": 12, "winner": "B", "reason": "out", "long": true, "score_before": [0, 0], "games": [0, 1], "index": 40, "duration_s": 3.4}, {"id": "p041", "start_s": 72.067, "end_s": 74.067, "server": "A", "serve_arm": 5, "serve_name": "No-spin", "expected_arm": null, "strokes": 6, "winner": "A", "reason": "net", "long": true, "score_before": [1, 0], "games": [0, 1], "index": 41, "duration_s": 2.0}, {"id": "p042", "start_s": 74.067, "end_s": 75.133, "server": "A", "serve_arm": 1, "serve_name": "Backspin", "expected_arm": 5, "strokes": 2, "winner": "A", "reason": "return_error", "long": false, "score_before": [2, 0], "games": [0, 1], "index": 42, "duration_s": 1.066}, {"id": "p043", "start_s": 75.133, "end_s": 78.767, "server": "B", "serve_arm": 4, "serve_name": "Long fast", "expected_arm": null, "strokes": 13, "winner": "A", "reason": "net", "long": true, "score_before": [3, 0], "games": [0, 1], "index": 43, "duration_s": 3.634}, {"id": "p044", "start_s": 78.767, "end_s": 80.767, "server": "B", "serve_arm": 0, "serve_name": "Topspin", "expected_arm": null, "strokes": 6, "winner": "A", "reason": "out", "long": true, "score_before": [4, 0], "games": [0, 1], "index": 44, "duration_s": 2.0}, {"id": "p045", "start_s": 80.767, "end_s": 81.833, "server": "A", "serve_arm": 3, "serve_name": "Short push", "expected_arm": 5, "strokes": 2, "winner": "A", "reason": "ace", "long": false, "score_before": [5, 0], "games": [0, 1], "index": 45, "duration_s": 1.066}, {"id": "p046", "start_s": 81.833, "end_s": 83.367, "server": "A", "serve_arm": 5, "serve_name": "No-spin", "expected_arm": null, "strokes": 4, "winner": "A", "reason": "out", "long": true, "score_before": [6, 0], "games": [0, 1], "index": 46, "duration_s": 1.534}, {"id": "p047", "start_s": 83.367, "end_s": 84.433, "server": "B", "serve_arm": 2, "serve_name": "Side-spin", "expected_arm": null, "strokes": 2, "winner": "A", "reason": "double_fault", "long": false, "score_before": [7, 0], "games": [0, 1], "index": 47, "duration_s": 1.066}, {"id": "p048", "start_s": 84.433, "end_s": 86.433, "server": "B", "serve_arm": 3, "serve_name": "Short push", "expected_arm": null, "strokes": 6, "winner": "B", "reason": "out", "long": true, "score_before": [7, 1], "games": [0, 1], "index": 48, "duration_s": 2.0}, {"id": "p049", "start_s": 86.433, "end_s": 87.5, "server": "A", "serve_arm": 2, "serve_name": "Side-spin", "expected_arm": 5, "strokes": 2, "winner": "A", "reason": "ace", "long": false, "score_before": [8, 1], "games": [0, 1], "index": 49, "duration_s": 1.067}, {"id": "p050", "start_s": 87.5, "end_s": 89.733, "server": "A", "serve_arm": 1, "serve_name": "Backspin", "expected_arm": 5, "strokes": 7, "winner": "B", "reason": "net", "long": true, "score_before": [8, 2], "games": [0, 1], "index": 50, "duration_s": 2.233}, {"id": "p051", "start_s": 89.733, "end_s": 90.8, "server": "B", "serve_arm": 5, "serve_name": "No-spin", "expected_arm": null, "strokes": 2, "winner": "B", "reason": "return_error", "long": false, "score_before": [8, 3], "games": [0, 1], "index": 51, "duration_s": 1.067}, {"id": "p052", "start_s": 90.8, "end_s": 92.1, "server": "B", "serve_arm": 5, "serve_name": "No-spin", "expected_arm": null, "strokes": 3, "winner": "A", "reason": "out", "long": false, "score_before": [9, 3], "games": [0, 1], "index": 52, "duration_s": 1.3}, {"id": "p053", "start_s": 92.1, "end_s": 93.4, "server": "A", "serve_arm": 0, "serve_name": "Topspin", "expected_arm": 5, "strokes": 3, "winner": "B", "reason": "net", "long": false, "score_before": [9, 4], "games": [0, 1], "index": 53, "duration_s": 1.3}, {"id": "p054", "start_s": 93.4, "end_s": 95.167, "server": "A", "serve_arm": 5, "serve_name": "No-spin", "expected_arm": 5, "strokes": 5, "winner": "B", "reason": "net", "long": true, "score_before": [9, 5], "games": [0, 1], "index": 54, "duration_s": 1.767}, {"id": "p055", "start_s": 95.167, "end_s": 96.233, "server": "B", "serve_arm": 5, "serve_name": "No-spin", "expected_arm": null, "strokes": 2, "winner": "B", "reason": "return_error", "long": false, "score_before": [9, 6], "games": [0, 1], "index": 55, "duration_s": 1.066}, {"id": "p056", "start_s": 96.233, "end_s": 98.7, "server": "B", "serve_arm": 1, "serve_name": "Backspin", "expected_arm": null, "strokes": 8, "winner": "B", "reason": "net", "long": true, "score_before": [9, 7], "games": [0, 1], "index": 56, "duration_s": 2.467}, {"id": "p057", "start_s": 98.7, "end_s": 99.767, "server": "A", "serve_arm": 1, "serve_name": "Backspin", "expected_arm": 5, "strokes": 2, "winner": "A", "reason": "return_error", "long": false, "score_before": [10, 7], "games": [0, 1], "index": 57, "duration_s": 1.067}, {"id": "p058", "start_s": 99.767, "end_s": 101.067, "server": "A", "serve_arm": 2, "serve_name": "Side-spin", "expected_arm": null, "strokes": 3, "winner": "B", "reason": "out", "long": false, "score_before": [10, 8], "games": [0, 1], "index": 58, "duration_s": 1.3}, {"id": "p059", "start_s": 101.067, "end_s": 102.367, "server": "B", "serve_arm": 3, "serve_name": "Short push", "expected_arm": null, "strokes": 3, "winner": "A", "reason": "net", "long": false, "score_before": [0, 0], "games": [1, 1], "index": 59, "duration_s": 1.3}, {"id": "p060", "start_s": 102.367, "end_s": 103.433, "server": "A", "serve_arm": 5, "serve_name": "No-spin", "expected_arm": 5, "strokes": 2, "winner": "A", "reason": "ace", "long": false, "score_before": [1, 0], "games": [1, 1], "index": 60, "duration_s": 1.066}, {"id": "p061", "start_s": 103.433, "end_s": 104.967, "server": "A", "serve_arm": 4, "serve_name": "Long fast", "expected_arm": 5, "strokes": 4, "winner": "B", "reason": "out", "long": true, "score_before": [1, 1], "games": [1, 1], "index": 61, "duration_s": 1.534}, {"id": "p062", "start_s": 104.967, "end_s": 106.033, "server": "B", "serve_arm": 1, "serve_name": "Backspin", "expected_arm": null, "strokes": 2, "winner": "B", "reason": "return_error", "long": false, "score_before": [1, 2], "games": [1, 1], "index": 62, "duration_s": 1.066}, {"id": "p063", "start_s": 106.033, "end_s": 107.567, "server": "B", "serve_arm": 0, "serve_name": "Topspin", "expected_arm": null, "strokes": 4, "winner": "A", "reason": "out", "long": true, "score_before": [2, 2], "games": [1, 1], "index": 63, "duration_s": 1.534}, {"id": "p064", "start_s": 107.567, "end_s": 108.633, "server": "A", "serve_arm": 2, "serve_name": "Side-spin", "expected_arm": null, "strokes": 2, "winner": "A", "reason": "return_error", "long": false, "score_before": [3, 2], "games": [1, 1], "index": 64, "duration_s": 1.066}, {"id": "p065", "start_s": 108.633, "end_s": 109.7, "server": "A", "serve_arm": 5, "serve_name": "No-spin", "expected_arm": 5, "strokes": 2, "winner": "A", "reason": "return_error", "long": false, "score_before": [4, 2], "games": [1, 1], "index": 65, "duration_s": 1.067}, {"id": "p066", "start_s": 109.7, "end_s": 111.233, "server": "B", "serve_arm": 1, "serve_name": "Backspin", "expected_arm": null, "strokes": 4, "winner": "B", "reason": "out", "long": true, "score_before": [4, 3], "games": [1, 1], "index": 66, "duration_s": 1.533}, {"id": "p067", "start_s": 111.233, "end_s": 112.3, "server": "B", "serve_arm": 0, "serve_name": "Topspin", "expected_arm": null, "strokes": 2, "winner": "A", "reason": "double_fault", "long": false, "score_before": [5, 3], "games": [1, 1], "index": 67, "duration_s": 1.067}, {"id": "p068", "start_s": 112.3, "end_s": 113.367, "server": "A", "serve_arm": 1, "serve_name": "Backspin", "expected_arm": null, "strokes": 2, "winner": "A", "reason": "return_error", "long": false, "score_before": [6, 3], "games": [1, 1], "index": 68, "duration_s": 1.067}, {"id": "p069", "start_s": 113.367, "end_s": 114.433, "server": "A", "serve_arm": 1, "serve_name": "Backspin", "expected_arm": 5, "strokes": 2, "winner": "A", "reason": "return_error", "long": false, "score_before": [7, 3], "games": [1, 1], "index": 69, "duration_s": 1.066}, {"id": "p070", "start_s": 114.433, "end_s": 115.967, "server": "B", "serve_arm": 2, "serve_name": "Side-spin", "expected_arm": null, "strokes": 4, "winner": "B", "reason": "out", "long": true, "score_before": [7, 4], "games": [1, 1], "index": 70, "duration_s": 1.534}, {"id": "p071", "start_s": 115.967, "end_s": 117.967, "server": "B", "serve_arm": 4, "serve_name": "Long fast", "expected_arm": null, "strokes": 6, "winner": "B", "reason": "out", "long": true, "score_before": [7, 5], "games": [1, 1], "index": 71, "duration_s": 2.0}, {"id": "p072", "start_s": 117.967, "end_s": 119.267, "server": "A", "serve_arm": 5, "serve_name": "No-spin", "expected_arm": null, "strokes": 3, "winner": "B", "reason": "out", "long": false, "score_before": [7, 6], "games": [1, 1], "index": 72, "duration_s": 1.3}, {"id": "p073", "start_s": 119.267, "end_s": 120.567, "server": "A", "serve_arm": 2, "serve_name": "Side-spin", "expected_arm": null, "strokes": 3, "winner": "B", "reason": "out", "long": false, "score_before": [7, 7], "games": [1, 1], "index": 73, "duration_s": 1.3}, {"id": "p074", "start_s": 120.567, "end_s": 121.867, "server": "B", "serve_arm": 4, "serve_name": "Long fast", "expected_arm": null, "strokes": 3, "winner": "A", "reason": "out", "long": false, "score_before": [8, 7], "games": [1, 1], "index": 74, "duration_s": 1.3}, {"id": "p075", "start_s": 121.867, "end_s": 123.4, "server": "B", "serve_arm": 5, "serve_name": "No-spin", "expected_arm": null, "strokes": 4, "winner": "B", "reason": "out", "long": true, "score_before": [8, 8], "games": [1, 1], "index": 75, "duration_s": 1.533}, {"id": "p076", "start_s": 123.4, "end_s": 125.167, "server": "A", "serve_arm": 5, "serve_name": "No-spin", "expected_arm": null, "strokes": 5, "winner": "B", "reason": "net", "long": true, "score_before": [8, 9], "games": [1, 1], "index": 76, "duration_s": 1.767}, {"id": "p077", "start_s": 125.167, "end_s": 126.467, "server": "A", "serve_arm": 1, "serve_name": "Backspin", "expected_arm": 5, "strokes": 3, "winner": "B", "reason": "net", "long": false, "score_before": [8, 10], "games": [1, 1], "index": 77, "duration_s": 1.3}, {"id": "p078", "start_s": 126.467, "end_s": 128.0, "server": "B", "serve_arm": 1, "serve_name": "Backspin", "expected_arm": null, "strokes": 4, "winner": "A", "reason": "out", "long": true, "score_before": [9, 10], "games": [1, 1], "index": 78, "duration_s": 1.533}, {"id": "p079", "start_s": 128.0, "end_s": 129.533, "server": "B", "serve_arm": 4, "serve_name": "Long fast", "expected_arm": null, "strokes": 4, "winner": "B", "reason": "net", "long": true, "score_before": [0, 0], "games": [1, 2], "index": 79, "duration_s": 1.533}], "match": {"rules": "table_tennis", "best_of": 3, "strategy": "thompson", "difficulty": "hard", "seed": 42, "winner": "B", "we_won": false, "score": {"points": [0, 0], "games": [1, 2], "sets": [0, 0], "text": "games 1:2"}, "stats": {"points_played": 79, "mean_rally_length": 4.455696202531645, "max_rally_length": 13, "reasons": {"return_error": 17, "out": 33, "net": 21, "double_fault": 4, "ace": 4}, "our_serve_points": 40, "our_serve_wins": 22, "our_serve_win_rate": 0.55, "serve_selection_share": [0.1, 0.225, 0.15, 0.05, 0.075, 0.4], "opponent_read_accuracy": 0.375}, "events_tail": ["point B (7:7)", "serve -> B", "point A (8:7)", "point B (8:8)", "serve -> A", "point B (8:9)", "point B (8:10)", "serve -> B", "point A (9:10)", "point B (9:11)", "GAME B (9:11) - games 1:2", "MATCH B (sets/games 1:2)"]}, "overlays": {"baked": ["score", "stroke counter", "rally length", "timeline", "long-rally marks"], "interactive": ["data panels", "rally list", "statistics", "toggle"]}}, "index_report": {"ok": true, "problems": [], "rallies": 79, "long_rallies": 38, "duration_s": 133.033}, "changelog": [{"timestamp": "2026-09-20T23:35:22", "actor": "build-pipeline", "action": "match_center_built", "detail": {"path": "results\\match_center.html", "matches": 6, "rallies": 0}}, {"timestamp": "2026-09-20T23:36:33", "actor": "build-pipeline", "action": "clips_cut", "detail": {"count": 8, "ids": ["p002", "p004", "p006", "p008", "p009", "p010", "p011", "p013"]}}, {"timestamp": "2026-09-20T23:36:33", "actor": "build-pipeline", "action": "index_written", "detail": {"path": "results\\rally_index.json", "rallies": 79, "long": 38}}], "video": {"path": "full_match.mp4", "duration_s": 133.033, "fps": 30, "size": [1280, 720]}};
+const $ = (id) => document.getElementById(id);
+const fmt = (s) => `${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`;
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+let state = {query:'', rules:'', diff:'', longOnly:false, winOnly:false, rallyFilter:'all', current:null};
+
+/* ------------------------------------------------------------ match list */
+function matchesFiltered(){
+  const q = state.query.trim().toLowerCase();
+  return DATA.matches.filter(m => {
+    if (state.rules && m.rules !== state.rules) return false;
+    if (state.diff && m.difficulty !== state.diff) return false;
+    if (state.winOnly && !m.we_won) return false;
+    if (state.longOnly && !(m.stats && m.stats.max_rally_length >= (DATA.index?.thresholds?.long_rally_strokes || 4))) return false;
+    if (!q) return true;
+    return [m.strategy, m.difficulty, m.rules, m.score?.text, m.seed].join(' ').toLowerCase().includes(q);
+  });
+}
+
+function renderStats(){
+  const a = DATA.aggregate || {};
+  const cards = [
+    ['матчей в хранилище', a.matches ?? 0],
+    ['побед нашей стороны', a.matches ? `${a.server_wins} (${(a.server_win_rate*100).toFixed(0)}%)` : '—'],
+    ['средняя длина розыгрыша', a.matches ? a.mean_rally_length.toFixed(2) : '—'],
+    ['розыгрышей в индексе', DATA.index ? `${DATA.index.rally_count} (многоударных ${DATA.index.long_rally_count})` : '—'],
+  ];
+  $('stats').innerHTML = cards.map(([l,v]) =>
+    `<div class="panel"><b>${esc(v)}</b><small>${esc(l)}</small></div>`).join('');
+}
+
+function renderFilters(){
+  const rules = [...new Set(DATA.matches.map(m => m.rules))];
+  const diffs = [...new Set(DATA.matches.map(m => m.difficulty))];
+  $('fRules').innerHTML = '<option value="">все правила</option>' +
+    rules.map(r => `<option value="${esc(r)}">${esc(r)}</option>`).join('');
+  $('fDiff').innerHTML = '<option value="">все сложности</option>' +
+    diffs.map(d => `<option value="${esc(d)}">${esc(d)}</option>`).join('');
+}
+
+function renderList(){
+  const list = matchesFiltered();
+  if (!DATA.matches.length){
+    $('stage-list').innerHTML = `<div class="empty">Матчей пока нет. Сыграйте матч:<br>
+      <code>python run_full_match.py --strategy thompson --difficulty hard</code></div>`;
+    return;
+  }
+  if (!list.length){
+    $('stage-list').innerHTML = `<div class="empty">Ничего не найдено по текущим фильтрам.
+      <button class="chip" onclick="resetFilters()" style="margin-left:8px">Сбросить фильтры</button></div>`;
+    return;
+  }
+  $('stage-list').innerHTML = `<div class="cards">` + list.map(m => {
+    const idx = DATA.index;
+    const longCount = idx && m.rules === (DATA.index?.match?.rules) ? idx.long_rally_count : null;
+    return `<article class="card" tabindex="0" data-ts="${esc(m.timestamp)}" role="button"
+              aria-label="Открыть матч от ${esc(m.timestamp)}">
+      <div class="row">
+        <span>${esc(m.strategy)} <span class="pill">${esc(m.difficulty)}</span></span>
+        <span class="score">${esc(m.score?.text || '')}</span>
+      </div>
+      <div class="meta">
+        ${esc(m.timestamp)} · ${esc(m.rules)} · до ${esc(m.best_of)}<br>
+        очков ${esc(m.stats?.points_played ?? '—')} ·
+        средняя длина ${(m.stats?.mean_rally_length ?? 0).toFixed(2)} ·
+        макс ${esc(m.stats?.max_rally_length ?? '—')}<br>
+        исход: <b style="color:${m.we_won ? 'var(--ok)' : 'var(--bad)'}">
+          ${m.we_won ? 'победа' : 'поражение'}</b>${longCount !== null ? ` ·
+          многоударных в видео: ${longCount}` : ''}
+      </div>
+    </article>`;
+  }).join('') + `</div>`;
+
+  document.querySelectorAll('.card').forEach(el => {
+    const open = () => openMatch(el.dataset.ts);
+    el.addEventListener('click', open);
+    el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); }});
+  });
+}
+
+function resetFilters(){
+  state = {...state, query:'', rules:'', diff:'', longOnly:false, winOnly:false};
+  $('q').value=''; $('fRules').value=''; $('fDiff').value='';
+  $('fLong').setAttribute('aria-pressed','false'); $('fWin').setAttribute('aria-pressed','false');
+  renderList();
+}
+
+/* -------------------------------------------------------------- match view */
+function openMatch(timestamp){
+  const match = DATA.matches.find(m => m.timestamp === timestamp);
+  if (!match) return;
+  state.current = match;
+  state.rallyFilter = 'all';
+  $('stage-list').style.display = 'none';
+  $('stage-match').classList.add('active');
+
+  const idx = DATA.index;
+  const video = $('player');
+  $('playerErr').innerHTML = '';
+  if (idx && idx.video && idx.video.path){
+    video.src = idx.video.path.split('/').pop();
+    video.poster = '';
+  } else {
+    video.removeAttribute('src');
+    $('playerErr').innerHTML = `<div class="err">Видео недоступно: индекс розыгрышей не найден
+      или ещё не собран. Соберите его командой
+      <code>python render_full_match.py</code>, либо выберите другой матч.</div>`;
+  }
+  renderRallyList();
+  renderOverlays();
+  video.currentTime = 0;
+}
+
+function backToList(){
+  $('player').pause();
+  $('stage-match').classList.remove('active');
+  $('stage-list').style.display = '';
+}
+
+function rallyListData(){
+  const idx = DATA.index;
+  if (!idx) return [];
+  return idx.rallies.filter(r => state.rallyFilter === 'all' || r.long);
+}
+
+function renderRallyList(){
+  const rallies = rallyListData();
+  if (!rallies.length){
+    $('rallyList').innerHTML = `<div class="empty" style="border:0">
+      ${state.rallyFilter === 'long' ? 'В этом матче нет многоударных розыгрышей.' : 'Индекс розыгрышей пуст.'}</div>`;
+    return;
+  }
+  $('rallyList').innerHTML = rallies.map(r => `
+    <div class="rally" data-id="${esc(r.id)}" data-start="${r.start_s}" tabindex="0" role="button">
+      <span class="n">${fmt(r.start_s)}</span>
+      <span>${esc(r.serve_name)} · ${r.strokes} уд.
+        ${r.long ? '<span class="long">◆</span>' : ''}</span>
+      <span class="n">${r.winner === 'A' ? 'нам' : 'сопер.'}</span>
+    </div>`).join('');
+  document.querySelectorAll('.rally').forEach(el => {
+    const seek = () => seekToRally(el.dataset.id);
+    el.addEventListener('click', seek);
+    el.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); seek(); }});
+  });
+}
+
+function seekToRally(id){
+  const idx = DATA.index;
+  if (!idx) return;
+  const r = idx.rallies.find(x => x.id === id);
+  if (!r) return;
+  const v = $('player');
+  v.currentTime = Number(r.start_s) + 0.01;
+  v.play().catch(() => {});
+  highlightActive(r);
+}
+
+function highlightActive(r){
+  document.querySelectorAll('.rally').forEach(el =>
+    el.classList.toggle('active', el.dataset.id === r.id));
+  const el = document.querySelector(`.rally[data-id="${r.id}"]`);
+  if (el && el.scrollIntoView) el.scrollIntoView({block:'nearest', behavior:'smooth'});
+}
+
+function currentRally(t){
+  const idx = DATA.index;
+  if (!idx) return null;
+  return idx.rallies.find(r => t >= r.start_s && t < r.end_s) || null;
+}
+
+function renderOverlays(){
+  const idx = DATA.index;
+  $('ovScore').innerHTML = `<b style="color:var(--amber);font-size:18px">${
+    esc(state.current?.score?.text || '—')}</b><br>
+    <span style="color:var(--muted)">${esc(state.current?.strategy || '')} ·
+    ${esc(state.current?.difficulty || '')}</span>`;
+  if (!idx){ $('ovTimeline').style.display='none'; $('ovRally').style.display='none'; return; }
+  $('ovTimeline').style.display=''; $('ovRally').style.display='';
+  const total = idx.video.duration_s || 1;
+  $('tlMarks').innerHTML = idx.rallies.map(r => {
+    const left = (r.start_s / total * 100).toFixed(3);
+    const width = Math.max(0.12, (r.duration_s / total * 100)).toFixed(3);
+    return `<div class="tl-rally ${r.long ? 'long' : ''}" style="left:${left}%;width:${width}%"></div>`;
+  }).join('');
+  updateTelemetry(0);
+}
+
+function updateTelemetry(t){
+  const idx = DATA.index;
+  if (!idx) return;
+  const total = idx.video.duration_s || 1;
+  $('tlFill').style.width = `${Math.min(100, t / total * 100)}%`;
+  const r = currentRally(t);
+  if (!r){ $('ovRally').innerHTML = `<span style="color:var(--muted)">вне розыгрыша</span>`; return; }
+  const done = idx.rallies.filter(x => x.end_s <= t);
+  const avg = done.length ? (done.reduce((s,x)=>s+x.strokes,0)/done.length).toFixed(2) : '—';
+  $('ovRally').innerHTML = `
+    <b style="color:var(--cyan)">РОЗЫГРЫШ ${esc(r.id)}</b><br>
+    ${esc(r.serve_name)} · ${r.strokes} уд. ${r.long ? '<span style="color:var(--ok)">◆</span>' : ''}<br>
+    <span style="color:var(--muted)">подача: ${r.server === 'A' ? 'наша' : 'соперника'} ·
+    очко: ${r.winner === 'A' ? 'нам' : 'сопернику'}<br>
+    средняя длина к этому месту: ${avg} уд.</span>`;
+  highlightActive(r);
+}
+
+/* ------------------------------------------------------------------ events */
+['q','fRules','fDiff'].forEach(id => {
+  const el = $(id);
+  el.addEventListener('input', () => {
+    if (id === 'q') state.query = el.value;
+    if (id === 'fRules') state.rules = el.value;
+    if (id === 'fDiff') state.diff = el.value;
+    renderList();
+  });
+});
+$('fLong').addEventListener('click', e => {
+  state.longOnly = !state.longOnly; e.target.setAttribute('aria-pressed', String(state.longOnly)); renderList();
+});
+$('fWin').addEventListener('click', e => {
+  state.winOnly = !state.winOnly; e.target.setAttribute('aria-pressed', String(state.winOnly)); renderList();
+});
+$('btnBack').addEventListener('click', backToList);
+$('btnPlay').addEventListener('click', () => {
+  const v = $('player');
+  if (v.paused) v.play().catch(() => {}); else v.pause();
+});
+$('btnOv').addEventListener('click', e => {
+  const ov = $('overlays');
+  ov.classList.toggle('off');
+  e.target.textContent = ov.classList.contains('off') ? 'Слой данных: выкл' : 'Слой данных: вкл';
+});
+$('btnLong').addEventListener('click', () => {
+  state.rallyFilter = state.rallyFilter === 'long' ? 'all' : 'long';
+  renderRallyList();
+});
+$('btnPrev').addEventListener('click', () => stepRally(-1));
+$('btnNext').addEventListener('click', () => stepRally(1));
+
+function stepRally(dir){
+  const idx = DATA.index; if (!idx) return;
+  const t = $('player').currentTime;
+  const list = rallyListData();
+  if (!list.length) return;
+  let target;
+  if (dir > 0) target = list.find(r => r.start_s > t + 0.05);
+  else target = [...list].reverse().find(r => r.start_s < t - 0.05);
+  seekToRally((target || list[0]).id);
+}
+
+document.addEventListener('keydown', e => {
+  if (!$('stage-match').classList.contains('active')) return;
+  if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
+  const v = $('player');
+  if (e.key === ' '){ e.preventDefault(); v.paused ? v.play() : v.pause(); }
+  if (e.key === 'ArrowRight'){ e.preventDefault(); stepRally(1); }
+  if (e.key === 'ArrowLeft'){ e.preventDefault(); stepRally(-1); }
+  if (e.key === 'Escape'){ backToList(); }
+});
+
+$('player').addEventListener('timeupdate', e => updateTelemetry(e.target.currentTime));
+$('player').addEventListener('error', () => {
+  $('playerErr').innerHTML = `<div class="err">Не удалось загрузить видео.
+    Проверьте, что файл <code>${esc(DATA.index?.video?.path || 'results/full_match.mp4')}</code>
+    лежит рядом со страницей, или соберите его заново:
+    <code>python render_full_match.py</code>.</div>`;
+});
+$('player').addEventListener('play', () => $('btnPlay').textContent = '⏸ Пауза');
+$('player').addEventListener('pause', () => $('btnPlay').textContent = '▶ Играть');
+
+/* ------------------------------------------------------------------- boot */
+renderStats();
+renderFilters();
+renderList();
+$('changelog').innerHTML = (DATA.changelog || []).reverse().map(c =>
+  `<div>${esc(c.timestamp)} · <b style="color:var(--muted)">${esc(c.actor)}</b> ·
+   ${esc(c.action)} · ${esc(JSON.stringify(c.detail))}</div>`).join('') ||
+  '<div>журнал пуст</div>';
+if (!DATA.index_report.ok){
+  const p = (DATA.index_report.problems || []).slice(0,3).join('; ');
+  $('playerErr').innerHTML = `<div class="err" style="display:none">индекс: ${esc(p)}</div>`;
+}
+</script>
+</body>
+</html>

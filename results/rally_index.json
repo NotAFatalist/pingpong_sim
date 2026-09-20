@@ -1,0 +1,1924 @@
+{
+  "schema": "pingpong.rally_index/v1",
+  "match_id": "full_match",
+  "generated_at": "2026-09-20T23:36:33",
+  "video": {
+    "path": "full_match.mp4",
+    "duration_s": 133.033,
+    "fps": 30,
+    "size": [
+      1280,
+      720
+    ]
+  },
+  "thresholds": {
+    "long_rally_strokes": 4
+  },
+  "fps": 30,
+  "rally_count": 79,
+  "long_rally_count": 38,
+  "rallies": [
+    {
+      "id": "p001",
+      "start_s": 0.0,
+      "end_s": 1.3,
+      "server": "A",
+      "serve_arm": 1,
+      "serve_name": "Backspin",
+      "expected_arm": null,
+      "strokes": 3,
+      "winner": "A",
+      "reason": "return_error",
+      "long": false,
+      "score_before": [
+        1,
+        0
+      ],
+      "games": [
+        0,
+        0
+      ],
+      "index": 1,
+      "duration_s": 1.3
+    },
+    {
+      "id": "p002",
+      "start_s": 1.3,
+      "end_s": 3.767,
+      "server": "A",
+      "serve_arm": 3,
+      "serve_name": "Short push",
+      "expected_arm": null,
+      "strokes": 8,
+      "winner": "B",
+      "reason": "out",
+      "long": true,
+      "score_before": [
+        1,
+        1
+      ],
+      "games": [
+        0,
+        0
+      ],
+      "index": 2,
+      "duration_s": 2.467,
+      "clip": "clips/p002.mp4"
+    },
+    {
+      "id": "p003",
+      "start_s": 3.767,
+      "end_s": 5.067,
+      "server": "B",
+      "serve_arm": 1,
+      "serve_name": "Backspin",
+      "expected_arm": null,
+      "strokes": 3,
+      "winner": "A",
+      "reason": "net",
+      "long": false,
+      "score_before": [
+        2,
+        1
+      ],
+      "games": [
+        0,
+        0
+      ],
+      "index": 3,
+      "duration_s": 1.3
+    },
+    {
+      "id": "p004",
+      "start_s": 5.067,
+      "end_s": 7.767,
+      "server": "B",
+      "serve_arm": 4,
+      "serve_name": "Long fast",
+      "expected_arm": null,
+      "strokes": 9,
+      "winner": "A",
+      "reason": "net",
+      "long": true,
+      "score_before": [
+        3,
+        1
+      ],
+      "games": [
+        0,
+        0
+      ],
+      "index": 4,
+      "duration_s": 2.7,
+      "clip": "clips/p004.mp4"
+    },
+    {
+      "id": "p005",
+      "start_s": 7.767,
+      "end_s": 9.067,
+      "server": "A",
+      "serve_arm": 0,
+      "serve_name": "Topspin",
+      "expected_arm": null,
+      "strokes": 3,
+      "winner": "B",
+      "reason": "out",
+      "long": false,
+      "score_before": [
+        3,
+        2
+      ],
+      "games": [
+        0,
+        0
+      ],
+      "index": 5,
+      "duration_s": 1.3
+    },
+    {
+      "id": "p006",
+      "start_s": 9.067,
+      "end_s": 10.833,
+      "server": "A",
+      "serve_arm": 1,
+      "serve_name": "Backspin",
+      "expected_arm": null,
+      "strokes": 5,
+      "winner": "B",
+      "reason": "out",
+      "long": true,
+      "score_before": [
+        3,
+        3
+      ],
+      "games": [
+        0,
+        0
+      ],
+      "index": 6,
+      "duration_s": 1.766,
+      "clip": "clips/p006.mp4"
+    },
+    {
+      "id": "p007",
+      "start_s": 10.833,
+      "end_s": 12.133,
+      "server": "B",
+      "serve_arm": 0,
+      "serve_name": "Topspin",
+      "expected_arm": null,
+      "strokes": 3,
+      "winner": "A",
+      "reason": "out",
+      "long": false,
+      "score_before": [
+        4,
+        3
+      ],
+      "games": [
+        0,
+        0
+      ],
+      "index": 7,
+      "duration_s": 1.3
+    },
+    {
+      "id": "p008",
+      "start_s": 12.133,
+      "end_s": 13.9,
+      "server": "B",
+      "serve_arm": 3,
+      "serve_name": "Short push",
+      "expected_arm": null,
+      "strokes": 5,
+      "winner": "A",
+      "reason": "net",
+      "long": true,
+      "score_before": [
+        5,
+        3
+      ],
+      "games": [
+        0,
+        0
+      ],
+      "index": 8,
+      "duration_s": 1.767,
+      "clip": "clips/p008.mp4"
+    },
+    {
+      "id": "p009",
+      "start_s": 13.9,
+      "end_s": 15.9,
+      "server": "A",
+      "serve_arm": 5,
+      "serve_name": "No-spin",
+      "expected_arm": null,
+      "strokes": 6,
+      "winner": "A",
+      "reason": "out",
+      "long": true,
+      "score_before": [
+        6,
+        3
+      ],
+      "games": [
+        0,
+        0
+      ],
+      "index": 9,
+      "duration_s": 2.0,
+      "clip": "clips/p009.mp4"
+    },
+    {
+      "id": "p010",
+      "start_s": 15.9,
+      "end_s": 17.433,
+      "server": "A",
+      "serve_arm": 5,
+      "serve_name": "No-spin",
+      "expected_arm": null,
+      "strokes": 4,
+      "winner": "A",
+      "reason": "net",
+      "long": true,
+      "score_before": [
+        7,
+        3
+      ],
+      "games": [
+        0,
+        0
+      ],
+      "index": 10,
+      "duration_s": 1.533,
+      "clip": "clips/p010.mp4"
+    },
+    {
+      "id": "p011",
+      "start_s": 17.433,
+      "end_s": 19.2,
+      "server": "B",
+      "serve_arm": 5,
+      "serve_name": "No-spin",
+      "expected_arm": null,
+      "strokes": 5,
+      "winner": "B",
+      "reason": "net",
+      "long": true,
+      "score_before": [
+        7,
+        4
+      ],
+      "games": [
+        0,
+        0
+      ],
+      "index": 11,
+      "duration_s": 1.767,
+      "clip": "clips/p011.mp4"
+    },
+    {
+      "id": "p012",
+      "start_s": 19.2,
+      "end_s": 20.5,
+      "server": "B",
+      "serve_arm": 1,
+      "serve_name": "Backspin",
+      "expected_arm": null,
+      "strokes": 3,
+      "winner": "A",
+      "reason": "net",
+      "long": false,
+      "score_before": [
+        8,
+        4
+      ],
+      "games": [
+        0,
+        0
+      ],
+      "index": 12,
+      "duration_s": 1.3
+    },
+    {
+      "id": "p013",
+      "start_s": 20.5,
+      "end_s": 22.033,
+      "server": "A",
+      "serve_arm": 5,
+      "serve_name": "No-spin",
+      "expected_arm": null,
+      "strokes": 4,
+      "winner": "A",
+      "reason": "out",
+      "long": true,
+      "score_before": [
+        9,
+        4
+      ],
+      "games": [
+        0,
+        0
+      ],
+      "index": 13,
+      "duration_s": 1.533,
+      "clip": "clips/p013.mp4"
+    },
+    {
+      "id": "p014",
+      "start_s": 22.033,
+      "end_s": 24.733,
+      "server": "A",
+      "serve_arm": 4,
+      "serve_name": "Long fast",
+      "expected_arm": null,
+      "strokes": 9,
+      "winner": "B",
+      "reason": "net",
+      "long": true,
+      "score_before": [
+        9,
+        5
+      ],
+      "games": [
+        0,
+        0
+      ],
+      "index": 14,
+      "duration_s": 2.7
+    },
+    {
+      "id": "p015",
+      "start_s": 24.733,
+      "end_s": 28.133,
+      "server": "B",
+      "serve_arm": 2,
+      "serve_name": "Side-spin",
+      "expected_arm": null,
+      "strokes": 12,
+      "winner": "B",
+      "reason": "out",
+      "long": true,
+      "score_before": [
+        9,
+        6
+      ],
+      "games": [
+        0,
+        0
+      ],
+      "index": 15,
+      "duration_s": 3.4
+    },
+    {
+      "id": "p016",
+      "start_s": 28.133,
+      "end_s": 30.6,
+      "server": "B",
+      "serve_arm": 3,
+      "serve_name": "Short push",
+      "expected_arm": null,
+      "strokes": 8,
+      "winner": "B",
+      "reason": "out",
+      "long": true,
+      "score_before": [
+        9,
+        7
+      ],
+      "games": [
+        0,
+        0
+      ],
+      "index": 16,
+      "duration_s": 2.467
+    },
+    {
+      "id": "p017",
+      "start_s": 30.6,
+      "end_s": 31.9,
+      "server": "A",
+      "serve_arm": 5,
+      "serve_name": "No-spin",
+      "expected_arm": 5,
+      "strokes": 3,
+      "winner": "B",
+      "reason": "net",
+      "long": false,
+      "score_before": [
+        9,
+        8
+      ],
+      "games": [
+        0,
+        0
+      ],
+      "index": 17,
+      "duration_s": 1.3
+    },
+    {
+      "id": "p018",
+      "start_s": 31.9,
+      "end_s": 32.967,
+      "server": "A",
+      "serve_arm": 5,
+      "serve_name": "No-spin",
+      "expected_arm": null,
+      "strokes": 2,
+      "winner": "A",
+      "reason": "return_error",
+      "long": false,
+      "score_before": [
+        10,
+        8
+      ],
+      "games": [
+        0,
+        0
+      ],
+      "index": 18,
+      "duration_s": 1.067
+    },
+    {
+      "id": "p019",
+      "start_s": 32.967,
+      "end_s": 34.5,
+      "server": "B",
+      "serve_arm": 0,
+      "serve_name": "Topspin",
+      "expected_arm": null,
+      "strokes": 4,
+      "winner": "B",
+      "reason": "out",
+      "long": true,
+      "score_before": [
+        10,
+        9
+      ],
+      "games": [
+        0,
+        0
+      ],
+      "index": 19,
+      "duration_s": 1.533
+    },
+    {
+      "id": "p020",
+      "start_s": 34.5,
+      "end_s": 35.567,
+      "server": "B",
+      "serve_arm": 4,
+      "serve_name": "Long fast",
+      "expected_arm": null,
+      "strokes": 2,
+      "winner": "B",
+      "reason": "return_error",
+      "long": false,
+      "score_before": [
+        10,
+        10
+      ],
+      "games": [
+        0,
+        0
+      ],
+      "index": 20,
+      "duration_s": 1.067
+    },
+    {
+      "id": "p021",
+      "start_s": 35.567,
+      "end_s": 38.033,
+      "server": "A",
+      "serve_arm": 2,
+      "serve_name": "Side-spin",
+      "expected_arm": 5,
+      "strokes": 8,
+      "winner": "A",
+      "reason": "out",
+      "long": true,
+      "score_before": [
+        11,
+        10
+      ],
+      "games": [
+        0,
+        0
+      ],
+      "index": 21,
+      "duration_s": 2.466
+    },
+    {
+      "id": "p022",
+      "start_s": 38.033,
+      "end_s": 41.433,
+      "server": "B",
+      "serve_arm": 3,
+      "serve_name": "Short push",
+      "expected_arm": null,
+      "strokes": 12,
+      "winner": "B",
+      "reason": "out",
+      "long": true,
+      "score_before": [
+        11,
+        11
+      ],
+      "games": [
+        0,
+        0
+      ],
+      "index": 22,
+      "duration_s": 3.4
+    },
+    {
+      "id": "p023",
+      "start_s": 41.433,
+      "end_s": 43.433,
+      "server": "A",
+      "serve_arm": 2,
+      "serve_name": "Side-spin",
+      "expected_arm": null,
+      "strokes": 6,
+      "winner": "B",
+      "reason": "out",
+      "long": true,
+      "score_before": [
+        11,
+        12
+      ],
+      "games": [
+        0,
+        0
+      ],
+      "index": 23,
+      "duration_s": 2.0
+    },
+    {
+      "id": "p024",
+      "start_s": 43.433,
+      "end_s": 44.5,
+      "server": "B",
+      "serve_arm": 0,
+      "serve_name": "Topspin",
+      "expected_arm": null,
+      "strokes": 2,
+      "winner": "A",
+      "reason": "double_fault",
+      "long": false,
+      "score_before": [
+        12,
+        12
+      ],
+      "games": [
+        0,
+        0
+      ],
+      "index": 24,
+      "duration_s": 1.067
+    },
+    {
+      "id": "p025",
+      "start_s": 44.5,
+      "end_s": 47.433,
+      "server": "A",
+      "serve_arm": 5,
+      "serve_name": "No-spin",
+      "expected_arm": null,
+      "strokes": 10,
+      "winner": "A",
+      "reason": "out",
+      "long": true,
+      "score_before": [
+        13,
+        12
+      ],
+      "games": [
+        0,
+        0
+      ],
+      "index": 25,
+      "duration_s": 2.933
+    },
+    {
+      "id": "p026",
+      "start_s": 47.433,
+      "end_s": 49.667,
+      "server": "B",
+      "serve_arm": 0,
+      "serve_name": "Topspin",
+      "expected_arm": null,
+      "strokes": 7,
+      "winner": "B",
+      "reason": "net",
+      "long": true,
+      "score_before": [
+        13,
+        13
+      ],
+      "games": [
+        0,
+        0
+      ],
+      "index": 26,
+      "duration_s": 2.234
+    },
+    {
+      "id": "p027",
+      "start_s": 49.667,
+      "end_s": 50.733,
+      "server": "A",
+      "serve_arm": 4,
+      "serve_name": "Long fast",
+      "expected_arm": null,
+      "strokes": 2,
+      "winner": "A",
+      "reason": "ace",
+      "long": false,
+      "score_before": [
+        14,
+        13
+      ],
+      "games": [
+        0,
+        0
+      ],
+      "index": 27,
+      "duration_s": 1.066
+    },
+    {
+      "id": "p028",
+      "start_s": 50.733,
+      "end_s": 51.8,
+      "server": "B",
+      "serve_arm": 5,
+      "serve_name": "No-spin",
+      "expected_arm": null,
+      "strokes": 2,
+      "winner": "B",
+      "reason": "return_error",
+      "long": false,
+      "score_before": [
+        14,
+        14
+      ],
+      "games": [
+        0,
+        0
+      ],
+      "index": 28,
+      "duration_s": 1.067
+    },
+    {
+      "id": "p029",
+      "start_s": 51.8,
+      "end_s": 52.867,
+      "server": "A",
+      "serve_arm": 1,
+      "serve_name": "Backspin",
+      "expected_arm": null,
+      "strokes": 2,
+      "winner": "A",
+      "reason": "return_error",
+      "long": false,
+      "score_before": [
+        15,
+        14
+      ],
+      "games": [
+        0,
+        0
+      ],
+      "index": 29,
+      "duration_s": 1.067
+    },
+    {
+      "id": "p030",
+      "start_s": 52.867,
+      "end_s": 53.933,
+      "server": "B",
+      "serve_arm": 3,
+      "serve_name": "Short push",
+      "expected_arm": null,
+      "strokes": 2,
+      "winner": "B",
+      "reason": "return_error",
+      "long": false,
+      "score_before": [
+        15,
+        15
+      ],
+      "games": [
+        0,
+        0
+      ],
+      "index": 30,
+      "duration_s": 1.066
+    },
+    {
+      "id": "p031",
+      "start_s": 53.933,
+      "end_s": 55.0,
+      "server": "A",
+      "serve_arm": 0,
+      "serve_name": "Topspin",
+      "expected_arm": null,
+      "strokes": 2,
+      "winner": "A",
+      "reason": "return_error",
+      "long": false,
+      "score_before": [
+        16,
+        15
+      ],
+      "games": [
+        0,
+        0
+      ],
+      "index": 31,
+      "duration_s": 1.067
+    },
+    {
+      "id": "p032",
+      "start_s": 55.0,
+      "end_s": 56.3,
+      "server": "B",
+      "serve_arm": 3,
+      "serve_name": "Short push",
+      "expected_arm": null,
+      "strokes": 3,
+      "winner": "B",
+      "reason": "return_error",
+      "long": false,
+      "score_before": [
+        16,
+        16
+      ],
+      "games": [
+        0,
+        0
+      ],
+      "index": 32,
+      "duration_s": 1.3
+    },
+    {
+      "id": "p033",
+      "start_s": 56.3,
+      "end_s": 59.0,
+      "server": "A",
+      "serve_arm": 5,
+      "serve_name": "No-spin",
+      "expected_arm": 5,
+      "strokes": 9,
+      "winner": "A",
+      "reason": "out",
+      "long": true,
+      "score_before": [
+        17,
+        16
+      ],
+      "games": [
+        0,
+        0
+      ],
+      "index": 33,
+      "duration_s": 2.7
+    },
+    {
+      "id": "p034",
+      "start_s": 59.0,
+      "end_s": 61.0,
+      "server": "B",
+      "serve_arm": 4,
+      "serve_name": "Long fast",
+      "expected_arm": null,
+      "strokes": 6,
+      "winner": "B",
+      "reason": "out",
+      "long": true,
+      "score_before": [
+        17,
+        17
+      ],
+      "games": [
+        0,
+        0
+      ],
+      "index": 34,
+      "duration_s": 2.0
+    },
+    {
+      "id": "p035",
+      "start_s": 61.0,
+      "end_s": 62.3,
+      "server": "A",
+      "serve_arm": 5,
+      "serve_name": "No-spin",
+      "expected_arm": 5,
+      "strokes": 3,
+      "winner": "B",
+      "reason": "net",
+      "long": false,
+      "score_before": [
+        17,
+        18
+      ],
+      "games": [
+        0,
+        0
+      ],
+      "index": 35,
+      "duration_s": 1.3
+    },
+    {
+      "id": "p036",
+      "start_s": 62.3,
+      "end_s": 63.6,
+      "server": "B",
+      "serve_arm": 0,
+      "serve_name": "Topspin",
+      "expected_arm": null,
+      "strokes": 3,
+      "winner": "A",
+      "reason": "out",
+      "long": false,
+      "score_before": [
+        18,
+        18
+      ],
+      "games": [
+        0,
+        0
+      ],
+      "index": 36,
+      "duration_s": 1.3
+    },
+    {
+      "id": "p037",
+      "start_s": 63.6,
+      "end_s": 66.3,
+      "server": "A",
+      "serve_arm": 0,
+      "serve_name": "Topspin",
+      "expected_arm": null,
+      "strokes": 9,
+      "winner": "B",
+      "reason": "net",
+      "long": true,
+      "score_before": [
+        18,
+        19
+      ],
+      "games": [
+        0,
+        0
+      ],
+      "index": 37,
+      "duration_s": 2.7
+    },
+    {
+      "id": "p038",
+      "start_s": 66.3,
+      "end_s": 67.367,
+      "server": "B",
+      "serve_arm": 1,
+      "serve_name": "Backspin",
+      "expected_arm": null,
+      "strokes": 2,
+      "winner": "A",
+      "reason": "double_fault",
+      "long": false,
+      "score_before": [
+        19,
+        19
+      ],
+      "games": [
+        0,
+        0
+      ],
+      "index": 38,
+      "duration_s": 1.067
+    },
+    {
+      "id": "p039",
+      "start_s": 67.367,
+      "end_s": 68.667,
+      "server": "A",
+      "serve_arm": 5,
+      "serve_name": "No-spin",
+      "expected_arm": null,
+      "strokes": 3,
+      "winner": "B",
+      "reason": "out",
+      "long": false,
+      "score_before": [
+        19,
+        20
+      ],
+      "games": [
+        0,
+        0
+      ],
+      "index": 39,
+      "duration_s": 1.3
+    },
+    {
+      "id": "p040",
+      "start_s": 68.667,
+      "end_s": 72.067,
+      "server": "B",
+      "serve_arm": 1,
+      "serve_name": "Backspin",
+      "expected_arm": null,
+      "strokes": 12,
+      "winner": "B",
+      "reason": "out",
+      "long": true,
+      "score_before": [
+        0,
+        0
+      ],
+      "games": [
+        0,
+        1
+      ],
+      "index": 40,
+      "duration_s": 3.4
+    },
+    {
+      "id": "p041",
+      "start_s": 72.067,
+      "end_s": 74.067,
+      "server": "A",
+      "serve_arm": 5,
+      "serve_name": "No-spin",
+      "expected_arm": null,
+      "strokes": 6,
+      "winner": "A",
+      "reason": "net",
+      "long": true,
+      "score_before": [
+        1,
+        0
+      ],
+      "games": [
+        0,
+        1
+      ],
+      "index": 41,
+      "duration_s": 2.0
+    },
+    {
+      "id": "p042",
+      "start_s": 74.067,
+      "end_s": 75.133,
+      "server": "A",
+      "serve_arm": 1,
+      "serve_name": "Backspin",
+      "expected_arm": 5,
+      "strokes": 2,
+      "winner": "A",
+      "reason": "return_error",
+      "long": false,
+      "score_before": [
+        2,
+        0
+      ],
+      "games": [
+        0,
+        1
+      ],
+      "index": 42,
+      "duration_s": 1.066
+    },
+    {
+      "id": "p043",
+      "start_s": 75.133,
+      "end_s": 78.767,
+      "server": "B",
+      "serve_arm": 4,
+      "serve_name": "Long fast",
+      "expected_arm": null,
+      "strokes": 13,
+      "winner": "A",
+      "reason": "net",
+      "long": true,
+      "score_before": [
+        3,
+        0
+      ],
+      "games": [
+        0,
+        1
+      ],
+      "index": 43,
+      "duration_s": 3.634
+    },
+    {
+      "id": "p044",
+      "start_s": 78.767,
+      "end_s": 80.767,
+      "server": "B",
+      "serve_arm": 0,
+      "serve_name": "Topspin",
+      "expected_arm": null,
+      "strokes": 6,
+      "winner": "A",
+      "reason": "out",
+      "long": true,
+      "score_before": [
+        4,
+        0
+      ],
+      "games": [
+        0,
+        1
+      ],
+      "index": 44,
+      "duration_s": 2.0
+    },
+    {
+      "id": "p045",
+      "start_s": 80.767,
+      "end_s": 81.833,
+      "server": "A",
+      "serve_arm": 3,
+      "serve_name": "Short push",
+      "expected_arm": 5,
+      "strokes": 2,
+      "winner": "A",
+      "reason": "ace",
+      "long": false,
+      "score_before": [
+        5,
+        0
+      ],
+      "games": [
+        0,
+        1
+      ],
+      "index": 45,
+      "duration_s": 1.066
+    },
+    {
+      "id": "p046",
+      "start_s": 81.833,
+      "end_s": 83.367,
+      "server": "A",
+      "serve_arm": 5,
+      "serve_name": "No-spin",
+      "expected_arm": null,
+      "strokes": 4,
+      "winner": "A",
+      "reason": "out",
+      "long": true,
+      "score_before": [
+        6,
+        0
+      ],
+      "games": [
+        0,
+        1
+      ],
+      "index": 46,
+      "duration_s": 1.534
+    },
+    {
+      "id": "p047",
+      "start_s": 83.367,
+      "end_s": 84.433,
+      "server": "B",
+      "serve_arm": 2,
+      "serve_name": "Side-spin",
+      "expected_arm": null,
+      "strokes": 2,
+      "winner": "A",
+      "reason": "double_fault",
+      "long": false,
+      "score_before": [
+        7,
+        0
+      ],
+      "games": [
+        0,
+        1
+      ],
+      "index": 47,
+      "duration_s": 1.066
+    },
+    {
+      "id": "p048",
+      "start_s": 84.433,
+      "end_s": 86.433,
+      "server": "B",
+      "serve_arm": 3,
+      "serve_name": "Short push",
+      "expected_arm": null,
+      "strokes": 6,
+      "winner": "B",
+      "reason": "out",
+      "long": true,
+      "score_before": [
+        7,
+        1
+      ],
+      "games": [
+        0,
+        1
+      ],
+      "index": 48,
+      "duration_s": 2.0
+    },
+    {
+      "id": "p049",
+      "start_s": 86.433,
+      "end_s": 87.5,
+      "server": "A",
+      "serve_arm": 2,
+      "serve_name": "Side-spin",
+      "expected_arm": 5,
+      "strokes": 2,
+      "winner": "A",
+      "reason": "ace",
+      "long": false,
+      "score_before": [
+        8,
+        1
+      ],
+      "games": [
+        0,
+        1
+      ],
+      "index": 49,
+      "duration_s": 1.067
+    },
+    {
+      "id": "p050",
+      "start_s": 87.5,
+      "end_s": 89.733,
+      "server": "A",
+      "serve_arm": 1,
+      "serve_name": "Backspin",
+      "expected_arm": 5,
+      "strokes": 7,
+      "winner": "B",
+      "reason": "net",
+      "long": true,
+      "score_before": [
+        8,
+        2
+      ],
+      "games": [
+        0,
+        1
+      ],
+      "index": 50,
+      "duration_s": 2.233
+    },
+    {
+      "id": "p051",
+      "start_s": 89.733,
+      "end_s": 90.8,
+      "server": "B",
+      "serve_arm": 5,
+      "serve_name": "No-spin",
+      "expected_arm": null,
+      "strokes": 2,
+      "winner": "B",
+      "reason": "return_error",
+      "long": false,
+      "score_before": [
+        8,
+        3
+      ],
+      "games": [
+        0,
+        1
+      ],
+      "index": 51,
+      "duration_s": 1.067
+    },
+    {
+      "id": "p052",
+      "start_s": 90.8,
+      "end_s": 92.1,
+      "server": "B",
+      "serve_arm": 5,
+      "serve_name": "No-spin",
+      "expected_arm": null,
+      "strokes": 3,
+      "winner": "A",
+      "reason": "out",
+      "long": false,
+      "score_before": [
+        9,
+        3
+      ],
+      "games": [
+        0,
+        1
+      ],
+      "index": 52,
+      "duration_s": 1.3
+    },
+    {
+      "id": "p053",
+      "start_s": 92.1,
+      "end_s": 93.4,
+      "server": "A",
+      "serve_arm": 0,
+      "serve_name": "Topspin",
+      "expected_arm": 5,
+      "strokes": 3,
+      "winner": "B",
+      "reason": "net",
+      "long": false,
+      "score_before": [
+        9,
+        4
+      ],
+      "games": [
+        0,
+        1
+      ],
+      "index": 53,
+      "duration_s": 1.3
+    },
+    {
+      "id": "p054",
+      "start_s": 93.4,
+      "end_s": 95.167,
+      "server": "A",
+      "serve_arm": 5,
+      "serve_name": "No-spin",
+      "expected_arm": 5,
+      "strokes": 5,
+      "winner": "B",
+      "reason": "net",
+      "long": true,
+      "score_before": [
+        9,
+        5
+      ],
+      "games": [
+        0,
+        1
+      ],
+      "index": 54,
+      "duration_s": 1.767
+    },
+    {
+      "id": "p055",
+      "start_s": 95.167,
+      "end_s": 96.233,
+      "server": "B",
+      "serve_arm": 5,
+      "serve_name": "No-spin",
+      "expected_arm": null,
+      "strokes": 2,
+      "winner": "B",
+      "reason": "return_error",
+      "long": false,
+      "score_before": [
+        9,
+        6
+      ],
+      "games": [
+        0,
+        1
+      ],
+      "index": 55,
+      "duration_s": 1.066
+    },
+    {
+      "id": "p056",
+      "start_s": 96.233,
+      "end_s": 98.7,
+      "server": "B",
+      "serve_arm": 1,
+      "serve_name": "Backspin",
+      "expected_arm": null,
+      "strokes": 8,
+      "winner": "B",
+      "reason": "net",
+      "long": true,
+      "score_before": [
+        9,
+        7
+      ],
+      "games": [
+        0,
+        1
+      ],
+      "index": 56,
+      "duration_s": 2.467
+    },
+    {
+      "id": "p057",
+      "start_s": 98.7,
+      "end_s": 99.767,
+      "server": "A",
+      "serve_arm": 1,
+      "serve_name": "Backspin",
+      "expected_arm": 5,
+      "strokes": 2,
+      "winner": "A",
+      "reason": "return_error",
+      "long": false,
+      "score_before": [
+        10,
+        7
+      ],
+      "games": [
+        0,
+        1
+      ],
+      "index": 57,
+      "duration_s": 1.067
+    },
+    {
+      "id": "p058",
+      "start_s": 99.767,
+      "end_s": 101.067,
+      "server": "A",
+      "serve_arm": 2,
+      "serve_name": "Side-spin",
+      "expected_arm": null,
+      "strokes": 3,
+      "winner": "B",
+      "reason": "out",
+      "long": false,
+      "score_before": [
+        10,
+        8
+      ],
+      "games": [
+        0,
+        1
+      ],
+      "index": 58,
+      "duration_s": 1.3
+    },
+    {
+      "id": "p059",
+      "start_s": 101.067,
+      "end_s": 102.367,
+      "server": "B",
+      "serve_arm": 3,
+      "serve_name": "Short push",
+      "expected_arm": null,
+      "strokes": 3,
+      "winner": "A",
+      "reason": "net",
+      "long": false,
+      "score_before": [
+        0,
+        0
+      ],
+      "games": [
+        1,
+        1
+      ],
+      "index": 59,
+      "duration_s": 1.3
+    },
+    {
+      "id": "p060",
+      "start_s": 102.367,
+      "end_s": 103.433,
+      "server": "A",
+      "serve_arm": 5,
+      "serve_name": "No-spin",
+      "expected_arm": 5,
+      "strokes": 2,
+      "winner": "A",
+      "reason": "ace",
+      "long": false,
+      "score_before": [
+        1,
+        0
+      ],
+      "games": [
+        1,
+        1
+      ],
+      "index": 60,
+      "duration_s": 1.066
+    },
+    {
+      "id": "p061",
+      "start_s": 103.433,
+      "end_s": 104.967,
+      "server": "A",
+      "serve_arm": 4,
+      "serve_name": "Long fast",
+      "expected_arm": 5,
+      "strokes": 4,
+      "winner": "B",
+      "reason": "out",
+      "long": true,
+      "score_before": [
+        1,
+        1
+      ],
+      "games": [
+        1,
+        1
+      ],
+      "index": 61,
+      "duration_s": 1.534
+    },
+    {
+      "id": "p062",
+      "start_s": 104.967,
+      "end_s": 106.033,
+      "server": "B",
+      "serve_arm": 1,
+      "serve_name": "Backspin",
+      "expected_arm": null,
+      "strokes": 2,
+      "winner": "B",
+      "reason": "return_error",
+      "long": false,
+      "score_before": [
+        1,
+        2
+      ],
+      "games": [
+        1,
+        1
+      ],
+      "index": 62,
+      "duration_s": 1.066
+    },
+    {
+      "id": "p063",
+      "start_s": 106.033,
+      "end_s": 107.567,
+      "server": "B",
+      "serve_arm": 0,
+      "serve_name": "Topspin",
+      "expected_arm": null,
+      "strokes": 4,
+      "winner": "A",
+      "reason": "out",
+      "long": true,
+      "score_before": [
+        2,
+        2
+      ],
+      "games": [
+        1,
+        1
+      ],
+      "index": 63,
+      "duration_s": 1.534
+    },
+    {
+      "id": "p064",
+      "start_s": 107.567,
+      "end_s": 108.633,
+      "server": "A",
+      "serve_arm": 2,
+      "serve_name": "Side-spin",
+      "expected_arm": null,
+      "strokes": 2,
+      "winner": "A",
+      "reason": "return_error",
+      "long": false,
+      "score_before": [
+        3,
+        2
+      ],
+      "games": [
+        1,
+        1
+      ],
+      "index": 64,
+      "duration_s": 1.066
+    },
+    {
+      "id": "p065",
+      "start_s": 108.633,
+      "end_s": 109.7,
+      "server": "A",
+      "serve_arm": 5,
+      "serve_name": "No-spin",
+      "expected_arm": 5,
+      "strokes": 2,
+      "winner": "A",
+      "reason": "return_error",
+      "long": false,
+      "score_before": [
+        4,
+        2
+      ],
+      "games": [
+        1,
+        1
+      ],
+      "index": 65,
+      "duration_s": 1.067
+    },
+    {
+      "id": "p066",
+      "start_s": 109.7,
+      "end_s": 111.233,
+      "server": "B",
+      "serve_arm": 1,
+      "serve_name": "Backspin",
+      "expected_arm": null,
+      "strokes": 4,
+      "winner": "B",
+      "reason": "out",
+      "long": true,
+      "score_before": [
+        4,
+        3
+      ],
+      "games": [
+        1,
+        1
+      ],
+      "index": 66,
+      "duration_s": 1.533
+    },
+    {
+      "id": "p067",
+      "start_s": 111.233,
+      "end_s": 112.3,
+      "server": "B",
+      "serve_arm": 0,
+      "serve_name": "Topspin",
+      "expected_arm": null,
+      "strokes": 2,
+      "winner": "A",
+      "reason": "double_fault",
+      "long": false,
+      "score_before": [
+        5,
+        3
+      ],
+      "games": [
+        1,
+        1
+      ],
+      "index": 67,
+      "duration_s": 1.067
+    },
+    {
+      "id": "p068",
+      "start_s": 112.3,
+      "end_s": 113.367,
+      "server": "A",
+      "serve_arm": 1,
+      "serve_name": "Backspin",
+      "expected_arm": null,
+      "strokes": 2,
+      "winner": "A",
+      "reason": "return_error",
+      "long": false,
+      "score_before": [
+        6,
+        3
+      ],
+      "games": [
+        1,
+        1
+      ],
+      "index": 68,
+      "duration_s": 1.067
+    },
+    {
+      "id": "p069",
+      "start_s": 113.367,
+      "end_s": 114.433,
+      "server": "A",
+      "serve_arm": 1,
+      "serve_name": "Backspin",
+      "expected_arm": 5,
+      "strokes": 2,
+      "winner": "A",
+      "reason": "return_error",
+      "long": false,
+      "score_before": [
+        7,
+        3
+      ],
+      "games": [
+        1,
+        1
+      ],
+      "index": 69,
+      "duration_s": 1.066
+    },
+    {
+      "id": "p070",
+      "start_s": 114.433,
+      "end_s": 115.967,
+      "server": "B",
+      "serve_arm": 2,
+      "serve_name": "Side-spin",
+      "expected_arm": null,
+      "strokes": 4,
+      "winner": "B",
+      "reason": "out",
+      "long": true,
+      "score_before": [
+        7,
+        4
+      ],
+      "games": [
+        1,
+        1
+      ],
+      "index": 70,
+      "duration_s": 1.534
+    },
+    {
+      "id": "p071",
+      "start_s": 115.967,
+      "end_s": 117.967,
+      "server": "B",
+      "serve_arm": 4,
+      "serve_name": "Long fast",
+      "expected_arm": null,
+      "strokes": 6,
+      "winner": "B",
+      "reason": "out",
+      "long": true,
+      "score_before": [
+        7,
+        5
+      ],
+      "games": [
+        1,
+        1
+      ],
+      "index": 71,
+      "duration_s": 2.0
+    },
+    {
+      "id": "p072",
+      "start_s": 117.967,
+      "end_s": 119.267,
+      "server": "A",
+      "serve_arm": 5,
+      "serve_name": "No-spin",
+      "expected_arm": null,
+      "strokes": 3,
+      "winner": "B",
+      "reason": "out",
+      "long": false,
+      "score_before": [
+        7,
+        6
+      ],
+      "games": [
+        1,
+        1
+      ],
+      "index": 72,
+      "duration_s": 1.3
+    },
+    {
+      "id": "p073",
+      "start_s": 119.267,
+      "end_s": 120.567,
+      "server": "A",
+      "serve_arm": 2,
+      "serve_name": "Side-spin",
+      "expected_arm": null,
+      "strokes": 3,
+      "winner": "B",
+      "reason": "out",
+      "long": false,
+      "score_before": [
+        7,
+        7
+      ],
+      "games": [
+        1,
+        1
+      ],
+      "index": 73,
+      "duration_s": 1.3
+    },
+    {
+      "id": "p074",
+      "start_s": 120.567,
+      "end_s": 121.867,
+      "server": "B",
+      "serve_arm": 4,
+      "serve_name": "Long fast",
+      "expected_arm": null,
+      "strokes": 3,
+      "winner": "A",
+      "reason": "out",
+      "long": false,
+      "score_before": [
+        8,
+        7
+      ],
+      "games": [
+        1,
+        1
+      ],
+      "index": 74,
+      "duration_s": 1.3
+    },
+    {
+      "id": "p075",
+      "start_s": 121.867,
+      "end_s": 123.4,
+      "server": "B",
+      "serve_arm": 5,
+      "serve_name": "No-spin",
+      "expected_arm": null,
+      "strokes": 4,
+      "winner": "B",
+      "reason": "out",
+      "long": true,
+      "score_before": [
+        8,
+        8
+      ],
+      "games": [
+        1,
+        1
+      ],
+      "index": 75,
+      "duration_s": 1.533
+    },
+    {
+      "id": "p076",
+      "start_s": 123.4,
+      "end_s": 125.167,
+      "server": "A",
+      "serve_arm": 5,
+      "serve_name": "No-spin",
+      "expected_arm": null,
+      "strokes": 5,
+      "winner": "B",
+      "reason": "net",
+      "long": true,
+      "score_before": [
+        8,
+        9
+      ],
+      "games": [
+        1,
+        1
+      ],
+      "index": 76,
+      "duration_s": 1.767
+    },
+    {
+      "id": "p077",
+      "start_s": 125.167,
+      "end_s": 126.467,
+      "server": "A",
+      "serve_arm": 1,
+      "serve_name": "Backspin",
+      "expected_arm": 5,
+      "strokes": 3,
+      "winner": "B",
+      "reason": "net",
+      "long": false,
+      "score_before": [
+        8,
+        10
+      ],
+      "games": [
+        1,
+        1
+      ],
+      "index": 77,
+      "duration_s": 1.3
+    },
+    {
+      "id": "p078",
+      "start_s": 126.467,
+      "end_s": 128.0,
+      "server": "B",
+      "serve_arm": 1,
+      "serve_name": "Backspin",
+      "expected_arm": null,
+      "strokes": 4,
+      "winner": "A",
+      "reason": "out",
+      "long": true,
+      "score_before": [
+        9,
+        10
+      ],
+      "games": [
+        1,
+        1
+      ],
+      "index": 78,
+      "duration_s": 1.533
+    },
+    {
+      "id": "p079",
+      "start_s": 128.0,
+      "end_s": 129.533,
+      "server": "B",
+      "serve_arm": 4,
+      "serve_name": "Long fast",
+      "expected_arm": null,
+      "strokes": 4,
+      "winner": "B",
+      "reason": "net",
+      "long": true,
+      "score_before": [
+        0,
+        0
+      ],
+      "games": [
+        1,
+        2
+      ],
+      "index": 79,
+      "duration_s": 1.533
+    }
+  ],
+  "match": {
+    "rules": "table_tennis",
+    "best_of": 3,
+    "strategy": "thompson",
+    "difficulty": "hard",
+    "seed": 42,
+    "winner": "B",
+    "we_won": false,
+    "score": {
+      "points": [
+        0,
+        0
+      ],
+      "games": [
+        1,
+        2
+      ],
+      "sets": [
+        0,
+        0
+      ],
+      "text": "games 1:2"
+    },
+    "stats": {
+      "points_played": 79,
+      "mean_rally_length": 4.455696202531645,
+      "max_rally_length": 13,
+      "reasons": {
+        "return_error": 17,
+        "out": 33,
+        "net": 21,
+        "double_fault": 4,
+        "ace": 4
+      },
+      "our_serve_points": 40,
+      "our_serve_wins": 22,
+      "our_serve_win_rate": 0.55,
+      "serve_selection_share": [
+        0.1,
+        0.225,
+        0.15,
+        0.05,
+        0.075,
+        0.4
+      ],
+      "opponent_read_accuracy": 0.375
+    },
+    "events_tail": [
+      "point B (7:7)",
+      "serve -> B",
+      "point A (8:7)",
+      "point B (8:8)",
+      "serve -> A",
+      "point B (8:9)",
+      "point B (8:10)",
+      "serve -> B",
+      "point A (9:10)",
+      "point B (9:11)",
+      "GAME B (9:11) - games 1:2",
+      "MATCH B (sets/games 1:2)"
+    ]
+  },
+  "overlays": {
+    "baked": [
+      "score",
+      "stroke counter",
+      "rally length",
+      "timeline",
+      "long-rally marks"
+    ],
+    "interactive": [
+      "data panels",
+      "rally list",
+      "statistics",
+      "toggle"
+    ]
+  }
+}
