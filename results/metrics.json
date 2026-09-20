@@ -1,0 +1,400 @@
+{
+  "config": {
+    "seed": 42,
+    "n_serve_types": 6,
+    "n_anticipation_profiles": 6,
+    "prob_min": 0.2,
+    "prob_max": 0.9,
+    "n_rallies": 1000000,
+    "checkpoint_every": 1000,
+    "epsilon": 0.1,
+    "ucb_c": 1.4142135623730951,
+    "replications": 1
+  },
+  "probability_matrix_file": "data/probability_matrix.csv",
+  "probability_matrix": [
+    [
+      0.7418,
+      0.5072,
+      0.801,
+      0.6882,
+      0.2659,
+      0.8829
+    ],
+    [
+      0.7328,
+      0.7502,
+      0.2897,
+      0.5153,
+      0.4596,
+      0.8487
+    ],
+    [
+      0.6507,
+      0.7759,
+      0.5104,
+      0.3591,
+      0.5882,
+      0.2447
+    ],
+    [
+      0.7793,
+      0.6422,
+      0.7307,
+      0.4482,
+      0.8795,
+      0.8252
+    ],
+    [
+      0.7449,
+      0.3362,
+      0.5267,
+      0.2307,
+      0.308,
+      0.6781
+    ],
+    [
+      0.7213,
+      0.8773,
+      0.4281,
+      0.4593,
+      0.5287,
+      0.3326
+    ]
+  ],
+  "oracle": {
+    "best_serve_index": 4,
+    "best_serve": 5,
+    "best_serve_name": "Long fast",
+    "oracle_win_rate": 0.5292333333333334,
+    "serve_true_win_rates": [
+      0.35216666666666663,
+      0.4006166666666666,
+      0.47850000000000004,
+      0.2824833333333334,
+      0.5292333333333334,
+      0.4421166666666667
+    ]
+  },
+  "strategies": {
+    "uniform": {
+      "total_rallies": 1000000,
+      "total_wins": 414328,
+      "win_rate": 0.414328,
+      "oracle_win_rate": 0.5292333333333334,
+      "total_pseudo_regret": 114982.3556672192,
+      "total_realized_regret": 114905.3333343548,
+      "avg_pseudo_regret": 0.1149823556672192,
+      "avg_realized_regret": 0.1149053333343548,
+      "best_arm": 1,
+      "best_arm_share": 0.167289,
+      "pull_counts": [
+        166575,
+        167289,
+        166748,
+        166182,
+        166691,
+        166515
+      ],
+      "pull_share": [
+        0.166575,
+        0.167289,
+        0.166748,
+        0.166182,
+        0.166691,
+        0.166515
+      ],
+      "win_rate_ci95": [
+        0.4133628416057635,
+        0.41529381660262826
+      ]
+    },
+    "epsilon_greedy": {
+      "total_rallies": 1000000,
+      "total_wins": 517841,
+      "win_rate": 0.517841,
+      "oracle_win_rate": 0.5292333333333334,
+      "total_pseudo_regret": 11533.118400014144,
+      "total_realized_regret": 11392.333333240322,
+      "avg_pseudo_regret": 0.011533118400014144,
+      "avg_realized_regret": 0.011392333333240322,
+      "best_arm": 4,
+      "best_arm_share": 0.916122,
+      "pull_counts": [
+        16658,
+        16778,
+        17078,
+        16617,
+        916122,
+        16747
+      ],
+      "pull_share": [
+        0.016658,
+        0.016778,
+        0.017078,
+        0.016617,
+        0.916122,
+        0.016747
+      ],
+      "win_rate_ci95": [
+        0.5168615754089533,
+        0.5188202875206397
+      ]
+    },
+    "ucb1": {
+      "total_rallies": 1000000,
+      "total_wins": 528287,
+      "win_rate": 0.528287,
+      "oracle_win_rate": 0.5292333333333334,
+      "total_pseudo_regret": 1013.2927666668135,
+      "total_realized_regret": 946.3333333764448,
+      "avg_pseudo_regret": 0.0010132927666668134,
+      "avg_realized_regret": 0.0009463333333764448,
+      "best_arm": 4,
+      "best_arm_share": 0.986792,
+      "pull_counts": [
+        868,
+        1112,
+        8896,
+        389,
+        986792,
+        1943
+      ],
+      "pull_share": [
+        0.000868,
+        0.001112,
+        0.008896,
+        0.000389,
+        0.986792,
+        0.001943
+      ],
+      "win_rate_ci95": [
+        0.5273084807486464,
+        0.529265301925497
+      ]
+    },
+    "thompson": {
+      "total_rallies": 1000000,
+      "total_wins": 528611,
+      "win_rate": 0.528611,
+      "oracle_win_rate": 0.5292333333333334,
+      "total_pseudo_regret": 256.08923333333934,
+      "total_realized_regret": 622.3333333139309,
+      "avg_pseudo_regret": 0.00025608923333333934,
+      "avg_realized_regret": 0.0006223333333139309,
+      "best_arm": 4,
+      "best_arm_share": 0.99694,
+      "pull_counts": [
+        179,
+        395,
+        1585,
+        92,
+        996940,
+        809
+      ],
+      "pull_share": [
+        0.000179,
+        0.000395,
+        0.001585,
+        9.2e-05,
+        0.99694,
+        0.000809
+      ],
+      "win_rate_ci95": [
+        0.5276325156942825,
+        0.5295892644906055
+      ]
+    }
+  },
+  "pairwise_independent": {
+    "uniform|epsilon_greedy": {
+      "p1": 0.414328,
+      "p2": 0.517841,
+      "diff": -0.10351300000000002,
+      "se_diff": 0.0007016708680962892,
+      "ci_low": -0.10488824963046971,
+      "ci_high": -0.10213775036953034,
+      "z": -147.52358221860095,
+      "p_value": 0.0,
+      "conf": 0.95,
+      "verdict": "different",
+      "pair": [
+        "uniform",
+        "epsilon_greedy"
+      ]
+    },
+    "uniform|ucb1": {
+      "p1": 0.414328,
+      "p2": 0.528287,
+      "diff": -0.11395899999999998,
+      "se_diff": 0.0007013274228539762,
+      "ci_low": -0.11533357649016407,
+      "ci_high": -0.11258442350983588,
+      "z": -162.49043782753586,
+      "p_value": 0.0,
+      "conf": 0.95,
+      "verdict": "different",
+      "pair": [
+        "uniform",
+        "ucb1"
+      ]
+    },
+    "uniform|thompson": {
+      "p1": 0.414328,
+      "p2": 0.528611,
+      "diff": -0.11428300000000008,
+      "se_diff": 0.0007013142798310897,
+      "ci_low": -0.11565755073031266,
+      "ci_high": -0.1129084492696875,
+      "z": -162.9554727268992,
+      "p_value": 0.0,
+      "conf": 0.95,
+      "verdict": "different",
+      "pair": [
+        "uniform",
+        "thompson"
+      ]
+    },
+    "epsilon_greedy|ucb1": {
+      "p1": 0.517841,
+      "p2": 0.528287,
+      "diff": -0.010445999999999955,
+      "se_diff": 0.0007063154708414648,
+      "ci_low": -0.011830352884572676,
+      "ci_high": -0.009061647115427235,
+      "z": -14.789425449728823,
+      "p_value": 1.7141072924500534e-49,
+      "conf": 0.95,
+      "verdict": "different",
+      "pair": [
+        "epsilon_greedy",
+        "ucb1"
+      ]
+    },
+    "epsilon_greedy|thompson": {
+      "p1": 0.517841,
+      "p2": 0.528611,
+      "diff": -0.010770000000000057,
+      "se_diff": 0.0007063024206372224,
+      "ci_low": -0.012154327306642473,
+      "ci_high": -0.009385672693357642,
+      "z": -15.248425724328424,
+      "p_value": 1.6865047033079224e-52,
+      "conf": 0.95,
+      "verdict": "different",
+      "pair": [
+        "epsilon_greedy",
+        "thompson"
+      ]
+    },
+    "ucb1|thompson": {
+      "p1": 0.528287,
+      "p2": 0.528611,
+      "diff": -0.000324000000000102,
+      "se_diff": 0.0007059612286166996,
+      "ci_low": -0.0017076585825704803,
+      "ci_high": 0.0010596585825702763,
+      "z": -0.4589487168225455,
+      "p_value": 0.6462709934984407,
+      "conf": 0.95,
+      "verdict": "indistinguishable",
+      "pair": [
+        "ucb1",
+        "thompson"
+      ]
+    }
+  },
+  "pairwise_paired": {
+    "uniform|epsilon_greedy": {
+      "n": 200000,
+      "mean_diff": -0.101135,
+      "se_diff": 0.0009379411276167604,
+      "ci_low": -0.10297333082974774,
+      "ci_high": -0.09929666917025226,
+      "z": -107.82659702424672,
+      "p_value": 0.0,
+      "conf": 0.95,
+      "verdict": "different",
+      "pair": [
+        "uniform",
+        "epsilon_greedy"
+      ]
+    },
+    "uniform|ucb1": {
+      "n": 200000,
+      "mean_diff": -0.111415,
+      "se_diff": 0.0009336533022889171,
+      "ci_low": -0.11324492684653316,
+      "ci_high": -0.10958507315346684,
+      "z": -119.33230432202001,
+      "p_value": 0.0,
+      "conf": 0.95,
+      "verdict": "different",
+      "pair": [
+        "uniform",
+        "ucb1"
+      ]
+    },
+    "uniform|thompson": {
+      "n": 200000,
+      "mean_diff": -0.114505,
+      "se_diff": 0.000933363822351713,
+      "ci_low": -0.116334359476282,
+      "ci_high": -0.112675640523718,
+      "z": -122.6799210103216,
+      "p_value": 0.0,
+      "conf": 0.95,
+      "verdict": "different",
+      "pair": [
+        "uniform",
+        "thompson"
+      ]
+    },
+    "epsilon_greedy|ucb1": {
+      "n": 200000,
+      "mean_diff": -0.01028,
+      "se_diff": 0.0004146945960583523,
+      "ci_low": -0.011092786472857755,
+      "ci_high": -0.009467213527142243,
+      "z": -24.789327128230735,
+      "p_value": 1.1685837207439462e-135,
+      "conf": 0.95,
+      "verdict": "different",
+      "pair": [
+        "epsilon_greedy",
+        "ucb1"
+      ]
+    },
+    "epsilon_greedy|thompson": {
+      "n": 200000,
+      "mean_diff": -0.01337,
+      "se_diff": 0.00038898099632244244,
+      "ci_low": -0.014132388743462494,
+      "ci_high": -0.012607611256537506,
+      "z": -34.37185910469789,
+      "p_value": 6.641353240031382e-259,
+      "conf": 0.95,
+      "verdict": "different",
+      "pair": [
+        "epsilon_greedy",
+        "thompson"
+      ]
+    },
+    "ucb1|thompson": {
+      "n": 200000,
+      "mean_diff": -0.00309,
+      "se_diff": 0.0002468851139700407,
+      "ci_low": -0.003573885931700346,
+      "ci_high": -0.0026061140682996538,
+      "z": -12.515942943303452,
+      "p_value": 6.10782020946902e-36,
+      "conf": 0.95,
+      "verdict": "different",
+      "pair": [
+        "ucb1",
+        "thompson"
+      ]
+    }
+  },
+  "headline": "At 10^6 rallies Thompson and UCB1 are statistically indistinguishable on win rate; they are clearly separated on cumulative regret."
+}

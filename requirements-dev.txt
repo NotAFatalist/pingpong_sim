@@ -1,0 +1,6 @@
+# Development dependencies
+pytest>=8.0
+ruff>=0.4
+
+# Optional: enables mp4 export for the animations (GIF works without it)
+imageio-ffmpeg>=0.4

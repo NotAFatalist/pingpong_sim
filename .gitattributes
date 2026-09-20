@@ -1,0 +1,11 @@
+# Normalise line endings: LF in the repository, native in the working tree.
+* text=auto eol=lf
+
+# Binary artefacts must never be line-ending converted.
+*.gif binary
+*.png binary
+*.jpg binary
+*.ico binary
+
+# Generated / vendored files that Git should treat as-is.
+*.csv text eol=lf

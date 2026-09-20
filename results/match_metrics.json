@@ -1,0 +1,53 @@
+{
+  "config": {
+    "seed": 42,
+    "games_per_strategy": 2000,
+    "points_to_win": 11,
+    "serve_rotation": 2,
+    "deuce_from": 10,
+    "win_by": 2
+  },
+  "game_win_probability": {
+    "uniform": {
+      "games": 2000,
+      "wins": 1029,
+      "game_win_prob": 0.5145,
+      "game_win_ci95": [
+        0.4925893434535915,
+        0.536355062175252
+      ],
+      "avg_points_per_game": 18.872
+    },
+    "epsilon_greedy": {
+      "games": 2000,
+      "wins": 1343,
+      "game_win_prob": 0.6715,
+      "game_win_ci95": [
+        0.6506046214575139,
+        0.6917378313250164
+      ],
+      "avg_points_per_game": 18.5795
+    },
+    "ucb1": {
+      "games": 2000,
+      "wins": 1305,
+      "game_win_prob": 0.6525,
+      "game_win_ci95": [
+        0.6313566561207027,
+        0.6730586444585152
+      ],
+      "avg_points_per_game": 18.5715
+    },
+    "thompson": {
+      "games": 2000,
+      "wins": 1436,
+      "game_win_prob": 0.718,
+      "game_win_ci95": [
+        0.697875975011395,
+        0.7372881923739787
+      ],
+      "avg_points_per_game": 18.464
+    }
+  },
+  "assumption": "The opponent serves uniformly and never adapts; the strategy keeps its learning state across games, i.e. this measures a learned server over a season of games."
+}
