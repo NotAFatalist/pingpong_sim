@@ -116,6 +116,52 @@ def test_cut_clips_is_optional(tmp_path, monkeypatch):
     assert "clip" not in doc["rallies"][0]
 
 
+import numpy as np
+
+
+def _path(xs, ys):
+    return (np.array(xs, dtype=float), np.array(ys, dtype=float))
+
+
+def test_stroke_gap_measures_the_jump():
+    a = _path([0.0, 0.5, 1.0], [0.0, 0.1, 0.2])
+    b = _path([-1.4, -0.5, 0.3], [0.2, 0.1, 0.0])
+    assert media.stroke_gap(a, b) > 2.0            # the ball jumps back to the striker
+    c = _path([1.0, 0.5, 0.0], [0.2, 0.1, 0.0])
+    assert media.stroke_gap(a, c) < 1e-9           # continuous hand-over
+
+
+def test_detect_trajectory_gaps_flags_broken_paths():
+    a = _path([0.0, 0.5, 1.0], [0.0, 0.1, 0.2])
+    b = _path([-1.4, -0.5, 0.3], [0.2, 0.1, 0.0])
+    gaps = media.detect_trajectory_gaps([a, b], rally_id="p007")
+    assert len(gaps) == 1
+    assert gaps[0]["rally"] == "p007"
+    assert gaps[0]["from_stroke"] == 1 and gaps[0]["to_stroke"] == 2
+    assert gaps[0]["gap_m"] > 2.0
+    assert gaps[0]["repair"]
+
+
+def test_detect_trajectory_gaps_clean_paths():
+    a = _path([0.0, 0.5, 1.0], [0.0, 0.1, 0.2])
+    b = _path([1.0, 0.5, 0.0], [0.2, 0.1, 0.0])
+    c = _path([0.0, 0.6, 1.1], [0.0, 0.2, 0.3])
+    assert media.detect_trajectory_gaps([a, b, c]) == []
+
+
+def test_trajectory_report_counts_max_gap():
+    clean_a = _path([0.0, 1.0], [0.0, 0.1])
+    clean_b = _path([1.0, 0.0], [0.1, 0.0])
+    broken_a = _path([0.0, 1.0], [0.0, 0.1])
+    broken_b = _path([-1.3, 0.0], [0.1, 0.0])
+    report = media.trajectory_report({"p001": [clean_a, clean_b],
+                                      "p002": [broken_a, broken_b]})
+    assert report["rallies_checked"] == 2
+    assert report["gaps_found"] == 1
+    assert report["max_gap_m"] > 2.0
+    assert report["threshold_m"] == media.DEFAULT_GAP_THRESHOLD
+
+
 def test_page_builder_produces_self_contained_html(tmp_path):
     from build_match_center import build
     ledger = str(tmp_path / "matches.jsonl")

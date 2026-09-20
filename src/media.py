@@ -138,12 +138,18 @@ def validate_index(doc, tolerance=0.05):
 
 
 def save_index(doc, path=None):
+    """Write the index; the change log always sits next to the index it describes.
+
+    Keeping the log beside the index means tests and scratch builds never touch
+    the shipped ``results/media_changelog.jsonl``.
+    """
     target = path or DEFAULT_INDEX
     os.makedirs(os.path.dirname(target) or ".", exist_ok=True)
     with open(target, "w", encoding="utf-8") as fh:
         json.dump(doc, fh, ensure_ascii=False, indent=2)
     log_change("index_written", {"path": target, "rallies": doc.get("rally_count"),
-                                 "long": doc.get("long_rally_count")})
+                                 "long": doc.get("long_rally_count")},
+               path=os.path.join(os.path.dirname(target) or ".", "media_changelog.jsonl"))
     return target
 
 
@@ -196,3 +202,60 @@ def index_summary(doc):
             f"из них многоударных {doc.get('long_rally_count', 0)} "
             f"(порог {doc['thresholds']['long_rally_strokes']} ударов), "
             f"видео {doc.get('video', {}).get('duration_s', '?')} с")
+
+
+# ------------------------------------------------- trajectory continuity
+DEFAULT_GAP_THRESHOLD = 0.15     # metres between the end of one stroke and the start of the next
+
+
+def stroke_gap(path_a, path_b):
+    """Distance between the end of one stroke path and the start of the next."""
+    import math
+    ex, ey = float(path_a[0][-1]), float(path_a[1][-1])
+    sx, sy = float(path_b[0][0]), float(path_b[1][0])
+    return math.hypot(ex - sx, ey - sy)
+
+
+def detect_trajectory_gaps(paths, threshold=DEFAULT_GAP_THRESHOLD, rally_id=None):
+    """Find discontinuities between consecutive stroke paths of one rally.
+
+    A gap means the ball would disappear at one point and reappear at another.
+    The renderer stitches strokes by construction (each stroke starts exactly at
+    the previous landing point), so this function is the audit: it reports what
+    a broken input would have produced.
+    """
+    gaps = []
+    for i in range(len(paths) - 1):
+        d = stroke_gap(paths[i], paths[i + 1])
+        if d > threshold:
+            gaps.append({
+                "rally": rally_id,
+                "from_stroke": i + 1,
+                "to_stroke": i + 2,
+                "gap_m": round(d, 4),
+                "repair": "сшивка: следующий удар начинается в точке приземления",
+            })
+    return gaps
+
+
+def trajectory_report(paths_by_rally, threshold=DEFAULT_GAP_THRESHOLD):
+    """Audit every rally's paths; returns a report plus a written log entry."""
+    all_gaps = []
+    rallies_checked = 0
+    max_gap = 0.0
+    for rally_id, paths in paths_by_rally.items():
+        rallies_checked += 1
+        for i in range(len(paths) - 1):
+            max_gap = max(max_gap, stroke_gap(paths[i], paths[i + 1]))
+        all_gaps.extend(detect_trajectory_gaps(paths, threshold, rally_id))
+    report = {
+        "threshold_m": threshold,
+        "rallies_checked": rallies_checked,
+        "gaps_found": len(all_gaps),
+        "max_gap_m": round(max_gap, 4),
+        "gaps": all_gaps,
+    }
+    log_change("trajectory_audit",
+               {"rallies": rallies_checked, "gaps": len(all_gaps),
+                "max_gap_m": report["max_gap_m"]})
+    return report

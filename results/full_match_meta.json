@@ -61,13 +61,13 @@
       "MATCH B (sets/games 1:2)"
     ]
   },
-  "index_summary": "full_match: 79 розыгрышей, из них многоударных 38 (порог 4 ударов), видео 133.033 с",
+  "index_summary": "full_match: 79 розыгрышей, из них многоударных 38 (порог 4 ударов), видео 168.233 с",
   "validation": {
     "ok": true,
     "problems": [],
     "rallies": 79,
     "long_rallies": 38,
-    "duration_s": 133.033
+    "duration_s": 168.233
   },
-  "render_seconds": 38.2
+  "render_seconds": 52.4
 }

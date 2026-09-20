@@ -62,7 +62,9 @@ def build(out_path=DEFAULT_OUT, ledger=None, index_path=None):
         fh.write(html)
     media.log_change("match_center_built",
                      {"path": out_path, "matches": len(matches),
-                      "rallies": (index or {}).get("rally_count", 0)})
+                      "rallies": (index or {}).get("rally_count", 0)},
+                     path=os.path.join(os.path.dirname(out_path) or ".",
+                                       "media_changelog.jsonl"))
     return out_path, payload
 
 

@@ -2,9 +2,22 @@
 {"timestamp": "2026-09-20T23:36:33", "actor": "build-pipeline", "action": "clips_cut", "detail": {"count": 8, "ids": ["p002", "p004", "p006", "p008", "p009", "p010", "p011", "p013"]}}
 {"timestamp": "2026-09-20T23:36:33", "actor": "build-pipeline", "action": "index_written", "detail": {"path": "results\\rally_index.json", "rallies": 79, "long": 38}}
 {"timestamp": "2026-09-20T23:36:33", "actor": "build-pipeline", "action": "match_center_built", "detail": {"path": "results\\match_center.html", "matches": 7, "rallies": 79}}
-{"timestamp": "2026-09-20T23:36:48", "actor": "build-pipeline", "action": "index_written", "detail": {"path": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\pytest-of-Lenovo\\pytest-13\\test_index_roundtrip_and_summa0\\rally_index.json", "rallies": 1, "long": 1}}
-{"timestamp": "2026-09-20T23:36:49", "actor": "build-pipeline", "action": "index_written", "detail": {"path": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\pytest-of-Lenovo\\pytest-13\\test_page_builder_produces_sel0\\rally_index.json", "rallies": 1, "long": 1}}
-{"timestamp": "2026-09-20T23:36:49", "actor": "build-pipeline", "action": "match_center_built", "detail": {"path": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\pytest-of-Lenovo\\pytest-13\\test_page_builder_produces_sel0\\match_center.html", "matches": 1, "rallies": 1}}
-{"timestamp": "2026-09-20T23:37:25", "actor": "build-pipeline", "action": "index_written", "detail": {"path": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\pytest-of-Lenovo\\pytest-14\\test_index_roundtrip_and_summa0\\rally_index.json", "rallies": 1, "long": 1}}
-{"timestamp": "2026-09-20T23:37:25", "actor": "build-pipeline", "action": "index_written", "detail": {"path": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\pytest-of-Lenovo\\pytest-14\\test_page_builder_produces_sel0\\rally_index.json", "rallies": 1, "long": 1}}
-{"timestamp": "2026-09-20T23:37:25", "actor": "build-pipeline", "action": "match_center_built", "detail": {"path": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\pytest-of-Lenovo\\pytest-14\\test_page_builder_produces_sel0\\match_center.html", "matches": 1, "rallies": 1}}
+{"timestamp": "2026-09-20T23:46:55", "actor": "build-pipeline", "action": "clips_cut", "detail": {"count": 8, "ids": ["p002", "p004", "p006", "p008", "p009", "p010", "p011", "p013"]}}
+{"timestamp": "2026-09-20T23:46:55", "actor": "build-pipeline", "action": "index_written", "detail": {"path": "results\\rally_index.json", "rallies": 79, "long": 38}}
+{"timestamp": "2026-09-20T23:47:04", "actor": "build-pipeline", "action": "continuity_check", "detail": {"rallies": 6, "max_jump_px": 250.4, "verdict": "требует проверки"}}
+{"timestamp": "2026-09-20T23:48:36", "actor": "build-pipeline", "action": "clips_cut", "detail": {"count": 8, "ids": ["p002", "p004", "p006", "p008", "p009", "p010", "p011", "p013"]}}
+{"timestamp": "2026-09-20T23:48:36", "actor": "build-pipeline", "action": "index_written", "detail": {"path": "results\\rally_index.json", "rallies": 79, "long": 38}}
+{"timestamp": "2026-09-20T23:48:43", "actor": "build-pipeline", "action": "continuity_check", "detail": {"rallies": 6, "max_jump_px": 561.0, "verdict": "требует проверки"}}
+{"timestamp": "2026-09-20T23:48:58", "actor": "build-pipeline", "action": "trajectory_audit", "detail": {"rallies": 2, "gaps": 1, "max_gap_m": 2.3}}
+{"timestamp": "2026-09-20T23:48:59", "actor": "build-pipeline", "action": "match_center_built", "detail": {"path": "results\\match_center.html", "matches": 9, "rallies": 79}}
+{"timestamp": "2026-09-20T23:50:12", "actor": "build-pipeline", "action": "clips_cut", "detail": {"count": 8, "ids": ["p002", "p004", "p006", "p008", "p009", "p010", "p011", "p013"]}}
+{"timestamp": "2026-09-20T23:50:12", "actor": "build-pipeline", "action": "index_written", "detail": {"path": "results\\rally_index.json", "rallies": 79, "long": 38}}
+{"timestamp": "2026-09-20T23:50:23", "actor": "build-pipeline", "action": "continuity_check", "detail": {"rallies": 8, "max_jump_px": 523.7, "verdict": "требует проверки"}}
+{"timestamp": "2026-09-20T23:51:38", "actor": "build-pipeline", "action": "clips_cut", "detail": {"count": 8, "ids": ["p002", "p004", "p006", "p008", "p009", "p010", "p011", "p013"]}}
+{"timestamp": "2026-09-20T23:51:38", "actor": "build-pipeline", "action": "index_written", "detail": {"path": "results\\rally_index.json", "rallies": 79, "long": 38}}
+{"timestamp": "2026-09-20T23:51:49", "actor": "build-pipeline", "action": "continuity_check", "detail": {"rallies": 8, "max_jump_px": 98.6, "verdict": "непрерывно"}}
+{"timestamp": "2026-09-20T23:51:57", "actor": "build-pipeline", "action": "match_center_built", "detail": {"path": "results\\match_center.html", "matches": 11, "rallies": 79}}
+{"timestamp": "2026-09-20T23:52:12", "actor": "build-pipeline", "action": "trajectory_audit", "detail": {"rallies": 2, "gaps": 1, "max_gap_m": 2.3}}
+{"timestamp": "2026-09-20T23:55:00", "actor": "build-pipeline", "action": "changelog_cleaned", "detail": {"removed": "записи тестов, попадавшие в журнал из-за ошибки пути"}}
+{"timestamp": "2026-09-20T23:52:56", "actor": "build-pipeline", "action": "trajectory_audit", "detail": {"rallies": 2, "gaps": 1, "max_gap_m": 2.3}}
+{"timestamp": "2026-09-20T23:52:56", "actor": "build-pipeline", "action": "match_center_built", "detail": {"path": "results\\match_center.html", "matches": 11, "rallies": 79}}

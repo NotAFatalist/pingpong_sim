@@ -54,13 +54,13 @@ FELT = (13, 42, 33)
 FELT_EDGE = (40, 92, 74)
 NET = (206, 220, 232)
 
-SCALE = 300.0
+SCALE = 280.0                     # px per metre; keeps the table clear of the HUD panels
 TABLE_L = 302
 TABLE_T = 138
 TABLE_W_PX = C.TABLE_LENGTH * SCALE
 TABLE_H_PX = C.TABLE_WIDTH * SCALE
 
-FLIGHT_FRAMES = 7          # frames per stroke
+FLIGHT_FRAMES = 10         # frames per stroke (smoother ball motion)
 SERVE_CARD_FRAMES = 6
 RESULT_FRAMES = 12
 GAME_CARD_FRAMES = 22
@@ -119,10 +119,14 @@ def base_frame():
     return img, d
 
 
-def draw_players(d, active_side=None):
+def draw_players(d, active_side=None, active_pos=None):
+    """Draw both players; the active one stands where the ball is."""
     for side, x, colour, label in (("A", -C.TABLE_LENGTH / 2 - 0.18, CYAN, "A · strategy"),
                                    ("B", C.TABLE_LENGTH / 2 + 0.18, RED, "B · opponent")):
-        px, py = m2px(x, 0)
+        if side == active_side and active_pos is not None:
+            px, py = m2px(active_pos[0], active_pos[1])
+        else:
+            px, py = m2px(x, 0)
         r = 10 if side == active_side else 7
         d.ellipse([px - r, py - r, px + r, py + r], fill=colour)
         d.text((px, py + 18), label, font=font(11, True), fill=colour, anchor="mm")
@@ -190,22 +194,38 @@ def hud(img, d, ctx):
 
 # ------------------------------------------------------------- trajectory
 def stroke_paths(point):
-    """Turn the stroke log of one point into drawable paths."""
-    paths, sides = [], []
-    prev = (0.0, 0.0)
+    """Turn the stroke log of one point into drawable, *continuous* paths.
+
+    Every stroke starts exactly where the previous one finished (the landing
+    point the opponent has to reach), so the ball never jumps between strokes.
+    The serve is the only stroke that starts from the server's own end line.
+    """
+    paths, sides, starts = [], [], []
+    prev_end = None
     for s in point["strokes"]:
         striker = s["player"]
-        start = (-C.TABLE_LENGTH / 2 - 0.06, prev[1]) if striker == "A" \
-            else (C.TABLE_LENGTH / 2 + 0.06, prev[1])
-        landing = tuple(s["landing"])
-        x, y, h = stroke_trajectory(landing, s["speed"], s["spin"], n=40,
-                                    start=(start[0], start[1]))
+        if prev_end is None:
+            start = (-C.TABLE_LENGTH / 2 - 0.06, 0.0) if striker == "A" \
+                else (C.TABLE_LENGTH / 2 + 0.06, 0.0)
+        else:
+            start = prev_end
+
+        landing = (float(s["landing"][0]), float(s["landing"][1]))
         if s["ok"] is False and s["reason"] == "net":
-            h = h * np.linspace(1.0, 0.35, len(h))       # the ball drops into the net
+            # the ball dies at the net instead of crossing it
+            stop_at_net = (0.0, float(landing[1]))
+            x, y, h = stroke_trajectory(stop_at_net, s["speed"], s["spin"], n=40,
+                                        start=start)
+            h = h * np.linspace(1.0, 0.12, len(h))
+            landing = stop_at_net
+        else:
+            x, y, h = stroke_trajectory(landing, s["speed"], s["spin"], n=40,
+                                        start=start)
         paths.append((x, y, h))
         sides.append(striker)
-        prev = landing
-    return paths, sides
+        starts.append(start)
+        prev_end = landing
+    return paths, sides, starts
 
 
 def render(args):
@@ -219,10 +239,12 @@ def render(args):
     plan, frame = [], 0
     for p in points:
         entry = dict(p)
-        entry["frame_start"] = frame
-        entry["stroke_paths"], entry["sides"] = stroke_paths(p)
+        # the intro card is baked before the first rally, so every timecode
+        # carries that offset - otherwise seeking lands 1.5 s early
+        entry["frame_start"] = frame + INTRO_FRAMES
+        entry["stroke_paths"], entry["sides"], entry["stroke_starts"] = stroke_paths(p)
         frame += SERVE_CARD_FRAMES + FLIGHT_FRAMES * max(1, len(p["strokes"])) + RESULT_FRAMES
-        entry["frame_end"] = frame
+        entry["frame_end"] = frame + INTRO_FRAMES
         plan.append(entry)
 
     frame_total = frame + INTRO_FRAMES + OUTRO_FRAMES
@@ -230,6 +252,7 @@ def render(args):
     duration = frame_total / fps
     marks = [{"frame": r["frame_start"], "long": len(r["strokes"]) >= media.LONG_RALLY_THRESHOLD}
              for r in plan]
+    frame = 0          # restart the render counter: the planning pass consumed it
 
     running_wins = 0
     running_strokes = 0
@@ -243,6 +266,7 @@ def render(args):
         for i in range(INTRO_FRAMES):
             img, d = base_frame()
             draw_players(d)
+            frame += 1
             a = min(1.0, i / 15.0)
             col = tuple(int(BG[j] + (AMBER[j] - BG[j]) * a) for j in range(3))
             d.text((W // 2, 300), "ПОЛНЫЙ МАТЧ", font=font(56, True), fill=col, anchor="mm")
@@ -258,6 +282,7 @@ def render(args):
 
         for idx, p in enumerate(plan, start=1):
             paths, sides = p["stroke_paths"], p["sides"]
+            starts = p["stroke_starts"]
             strokes = max(1, len(p["strokes"]))
             is_long = strokes >= media.LONG_RALLY_THRESHOLD
             serve_points += 1 if p["server"] == "A" else 0
@@ -285,12 +310,20 @@ def render(args):
                 frame += 1
 
             # rally
+            stroke_marks = []
             for si, (path, side) in enumerate(zip(paths, sides), start=1):
                 n = len(path[0])
                 for f in range(FLIGHT_FRAMES):
-                    k = int((f + 1) / FLIGHT_FRAMES * (n - 1))
+                    # cover the path exactly: f=0 sits on the previous landing,
+                    # the last frame sits on the new landing - no jump
+                    k = int(round(f / max(1, FLIGHT_FRAMES - 1) * (n - 1)))
+                    k = min(k, n - 1)
+                    if f == 0:
+                        stroke_marks.append({"stroke": si, "player": side,
+                                             "start_s": round(frame / fps, 3)})
+                    # the frame counter already includes the intro card here
                     img, d = base_frame()
-                    draw_players(d, side)
+                    draw_players(d, side, (path[0][k], path[1][k]))
                     draw_ball(img, d, path, k, AMBER if side == "A" else (255, 150, 120))
                     ctx = dict(base, frame=frame, stroke_no=si,
                                caption=f"ОЧКО {idx} · удар {si}/{strokes} · {p['serve_name']}",
@@ -336,6 +369,7 @@ def render(args):
                 "winner": p["winner"],
                 "reason": p["reason"],
                 "long": is_long,
+                "stroke_timecodes": stroke_marks,
                 "score_before": p["score"]["points"],
                 "games": p["score"]["games"],
             })

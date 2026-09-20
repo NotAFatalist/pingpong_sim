@@ -1,10 +1,10 @@
 {
   "schema": "pingpong.rally_index/v1",
   "match_id": "full_match",
-  "generated_at": "2026-09-20T23:36:33",
+  "generated_at": "2026-09-20T23:51:37",
   "video": {
     "path": "full_match.mp4",
-    "duration_s": 133.033,
+    "duration_s": 168.233,
     "fps": 30,
     "size": [
       1280,
@@ -20,8 +20,8 @@
   "rallies": [
     {
       "id": "p001",
-      "start_s": 0.0,
-      "end_s": 1.3,
+      "start_s": 1.5,
+      "end_s": 3.1,
       "server": "A",
       "serve_arm": 1,
       "serve_name": "Backspin",
@@ -30,6 +30,23 @@
       "winner": "A",
       "reason": "return_error",
       "long": false,
+      "stroke_timecodes": [
+        {
+          "stroke": 1,
+          "player": "A",
+          "start_s": 1.7
+        },
+        {
+          "stroke": 2,
+          "player": "A",
+          "start_s": 2.033
+        },
+        {
+          "stroke": 3,
+          "player": "B",
+          "start_s": 2.367
+        }
+      ],
       "score_before": [
         1,
         0
@@ -39,12 +56,12 @@
         0
       ],
       "index": 1,
-      "duration_s": 1.3
+      "duration_s": 1.6
     },
     {
       "id": "p002",
-      "start_s": 1.3,
-      "end_s": 3.767,
+      "start_s": 3.1,
+      "end_s": 6.367,
       "server": "A",
       "serve_arm": 3,
       "serve_name": "Short push",
@@ -53,6 +70,48 @@
       "winner": "B",
       "reason": "out",
       "long": true,
+      "stroke_timecodes": [
+        {
+          "stroke": 1,
+          "player": "A",
+          "start_s": 3.3
+        },
+        {
+          "stroke": 2,
+          "player": "A",
+          "start_s": 3.633
+        },
+        {
+          "stroke": 3,
+          "player": "B",
+          "start_s": 3.967
+        },
+        {
+          "stroke": 4,
+          "player": "A",
+          "start_s": 4.3
+        },
+        {
+          "stroke": 5,
+          "player": "B",
+          "start_s": 4.633
+        },
+        {
+          "stroke": 6,
+          "player": "A",
+          "start_s": 4.967
+        },
+        {
+          "stroke": 7,
+          "player": "B",
+          "start_s": 5.3
+        },
+        {
+          "stroke": 8,
+          "player": "A",
+          "start_s": 5.633
+        }
+      ],
       "score_before": [
         1,
         1
@@ -62,13 +121,13 @@
         0
       ],
       "index": 2,
-      "duration_s": 2.467,
+      "duration_s": 3.267,
       "clip": "clips/p002.mp4"
     },
     {
       "id": "p003",
-      "start_s": 3.767,
-      "end_s": 5.067,
+      "start_s": 6.367,
+      "end_s": 7.967,
       "server": "B",
       "serve_arm": 1,
       "serve_name": "Backspin",
@@ -77,6 +136,23 @@
       "winner": "A",
       "reason": "net",
       "long": false,
+      "stroke_timecodes": [
+        {
+          "stroke": 1,
+          "player": "B",
+          "start_s": 6.567
+        },
+        {
+          "stroke": 2,
+          "player": "A",
+          "start_s": 6.9
+        },
+        {
+          "stroke": 3,
+          "player": "B",
+          "start_s": 7.233
+        }
+      ],
       "score_before": [
         2,
         1
@@ -86,12 +162,12 @@
         0
       ],
       "index": 3,
-      "duration_s": 1.3
+      "duration_s": 1.6
     },
     {
       "id": "p004",
-      "start_s": 5.067,
-      "end_s": 7.767,
+      "start_s": 7.967,
+      "end_s": 11.567,
       "server": "B",
       "serve_arm": 4,
       "serve_name": "Long fast",
@@ -100,6 +176,53 @@
       "winner": "A",
       "reason": "net",
       "long": true,
+      "stroke_timecodes": [
+        {
+          "stroke": 1,
+          "player": "B",
+          "start_s": 8.167
+        },
+        {
+          "stroke": 2,
+          "player": "A",
+          "start_s": 8.5
+        },
+        {
+          "stroke": 3,
+          "player": "B",
+          "start_s": 8.833
+        },
+        {
+          "stroke": 4,
+          "player": "A",
+          "start_s": 9.167
+        },
+        {
+          "stroke": 5,
+          "player": "B",
+          "start_s": 9.5
+        },
+        {
+          "stroke": 6,
+          "player": "A",
+          "start_s": 9.833
+        },
+        {
+          "stroke": 7,
+          "player": "B",
+          "start_s": 10.167
+        },
+        {
+          "stroke": 8,
+          "player": "A",
+          "start_s": 10.5
+        },
+        {
+          "stroke": 9,
+          "player": "B",
+          "start_s": 10.833
+        }
+      ],
       "score_before": [
         3,
         1
@@ -109,13 +232,13 @@
         0
       ],
       "index": 4,
-      "duration_s": 2.7,
+      "duration_s": 3.6,
       "clip": "clips/p004.mp4"
     },
     {
       "id": "p005",
-      "start_s": 7.767,
-      "end_s": 9.067,
+      "start_s": 11.567,
+      "end_s": 13.167,
       "server": "A",
       "serve_arm": 0,
       "serve_name": "Topspin",
@@ -124,6 +247,23 @@
       "winner": "B",
       "reason": "out",
       "long": false,
+      "stroke_timecodes": [
+        {
+          "stroke": 1,
+          "player": "A",
+          "start_s": 11.767
+        },
+        {
+          "stroke": 2,
+          "player": "B",
+          "start_s": 12.1
+        },
+        {
+          "stroke": 3,
+          "player": "A",
+          "start_s": 12.433
+        }
+      ],
       "score_before": [
         3,
         2
@@ -133,12 +273,12 @@
         0
       ],
       "index": 5,
-      "duration_s": 1.3
+      "duration_s": 1.6
     },
     {
       "id": "p006",
-      "start_s": 9.067,
-      "end_s": 10.833,
+      "start_s": 13.167,
+      "end_s": 15.433,
       "server": "A",
       "serve_arm": 1,
       "serve_name": "Backspin",
@@ -147,6 +287,33 @@
       "winner": "B",
       "reason": "out",
       "long": true,
+      "stroke_timecodes": [
+        {
+          "stroke": 1,
+          "player": "A",
+          "start_s": 13.367
+        },
+        {
+          "stroke": 2,
+          "player": "B",
+          "start_s": 13.7
+        },
+        {
+          "stroke": 3,
+          "player": "A",
+          "start_s": 14.033
+        },
+        {
+          "stroke": 4,
+          "player": "B",
+          "start_s": 14.367
+        },
+        {
+          "stroke": 5,
+          "player": "A",
+          "start_s": 14.7
+        }
+      ],
       "score_before": [
         3,
         3
@@ -156,13 +323,13 @@
         0
       ],
       "index": 6,
-      "duration_s": 1.766,
+      "duration_s": 2.266,
       "clip": "clips/p006.mp4"
     },
     {
       "id": "p007",
-      "start_s": 10.833,
-      "end_s": 12.133,
+      "start_s": 15.433,
+      "end_s": 17.033,
       "server": "B",
       "serve_arm": 0,
       "serve_name": "Topspin",
@@ -171,6 +338,23 @@
       "winner": "A",
       "reason": "out",
       "long": false,
+      "stroke_timecodes": [
+        {
+          "stroke": 1,
+          "player": "B",
+          "start_s": 15.633
+        },
+        {
+          "stroke": 2,
+          "player": "A",
+          "start_s": 15.967
+        },
+        {
+          "stroke": 3,
+          "player": "B",
+          "start_s": 16.3
+        }
+      ],
       "score_before": [
         4,
         3
@@ -180,12 +364,12 @@
         0
       ],
       "index": 7,
-      "duration_s": 1.3
+      "duration_s": 1.6
     },
     {
       "id": "p008",
-      "start_s": 12.133,
-      "end_s": 13.9,
+      "start_s": 17.033,
+      "end_s": 19.3,
       "server": "B",
       "serve_arm": 3,
       "serve_name": "Short push",
@@ -194,6 +378,33 @@
       "winner": "A",
       "reason": "net",
       "long": true,
+      "stroke_timecodes": [
+        {
+          "stroke": 1,
+          "player": "B",
+          "start_s": 17.233
+        },
+        {
+          "stroke": 2,
+          "player": "A",
+          "start_s": 17.567
+        },
+        {
+          "stroke": 3,
+          "player": "B",
+          "start_s": 17.9
+        },
+        {
+          "stroke": 4,
+          "player": "A",
+          "start_s": 18.233
+        },
+        {
+          "stroke": 5,
+          "player": "B",
+          "start_s": 18.567
+        }
+      ],
       "score_before": [
         5,
         3
@@ -203,13 +414,13 @@
         0
       ],
       "index": 8,
-      "duration_s": 1.767,
+      "duration_s": 2.267,
       "clip": "clips/p008.mp4"
     },
     {
       "id": "p009",
-      "start_s": 13.9,
-      "end_s": 15.9,
+      "start_s": 19.3,
+      "end_s": 21.9,
       "server": "A",
       "serve_arm": 5,
       "serve_name": "No-spin",
@@ -218,6 +429,38 @@
       "winner": "A",
       "reason": "out",
       "long": true,
+      "stroke_timecodes": [
+        {
+          "stroke": 1,
+          "player": "A",
+          "start_s": 19.5
+        },
+        {
+          "stroke": 2,
+          "player": "B",
+          "start_s": 19.833
+        },
+        {
+          "stroke": 3,
+          "player": "A",
+          "start_s": 20.167
+        },
+        {
+          "stroke": 4,
+          "player": "B",
+          "start_s": 20.5
+        },
+        {
+          "stroke": 5,
+          "player": "A",
+          "start_s": 20.833
+        },
+        {
+          "stroke": 6,
+          "player": "B",
+          "start_s": 21.167
+        }
+      ],
       "score_before": [
         6,
         3
@@ -227,13 +470,13 @@
         0
       ],
       "index": 9,
-      "duration_s": 2.0,
+      "duration_s": 2.6,
       "clip": "clips/p009.mp4"
     },
     {
       "id": "p010",
-      "start_s": 15.9,
-      "end_s": 17.433,
+      "start_s": 21.9,
+      "end_s": 23.833,
       "server": "A",
       "serve_arm": 5,
       "serve_name": "No-spin",
@@ -242,6 +485,28 @@
       "winner": "A",
       "reason": "net",
       "long": true,
+      "stroke_timecodes": [
+        {
+          "stroke": 1,
+          "player": "A",
+          "start_s": 22.1
+        },
+        {
+          "stroke": 2,
+          "player": "B",
+          "start_s": 22.433
+        },
+        {
+          "stroke": 3,
+          "player": "A",
+          "start_s": 22.767
+        },
+        {
+          "stroke": 4,
+          "player": "B",
+          "start_s": 23.1
+        }
+      ],
       "score_before": [
         7,
         3
@@ -251,13 +516,13 @@
         0
       ],
       "index": 10,
-      "duration_s": 1.533,
+      "duration_s": 1.933,
       "clip": "clips/p010.mp4"
     },
     {
       "id": "p011",
-      "start_s": 17.433,
-      "end_s": 19.2,
+      "start_s": 23.833,
+      "end_s": 26.1,
       "server": "B",
       "serve_arm": 5,
       "serve_name": "No-spin",
@@ -266,6 +531,33 @@
       "winner": "B",
       "reason": "net",
       "long": true,
+      "stroke_timecodes": [
+        {
+          "stroke": 1,
+          "player": "B",
+          "start_s": 24.033
+        },
+        {
+          "stroke": 2,
+          "player": "B",
+          "start_s": 24.367
+        },
+        {
+          "stroke": 3,
+          "player": "A",
+          "start_s": 24.7
+        },
+        {
+          "stroke": 4,
+          "player": "B",
+          "start_s": 25.033
+        },
+        {
+          "stroke": 5,
+          "player": "A",
+          "start_s": 25.367
+        }
+      ],
       "score_before": [
         7,
         4
@@ -275,13 +567,13 @@
         0
       ],
       "index": 11,
-      "duration_s": 1.767,
+      "duration_s": 2.267,
       "clip": "clips/p011.mp4"
     },
     {
       "id": "p012",
-      "start_s": 19.2,
-      "end_s": 20.5,
+      "start_s": 26.1,
+      "end_s": 27.7,
       "server": "B",
       "serve_arm": 1,
       "serve_name": "Backspin",
@@ -290,6 +582,23 @@
       "winner": "A",
       "reason": "net",
       "long": false,
+      "stroke_timecodes": [
+        {
+          "stroke": 1,
+          "player": "B",
+          "start_s": 26.3
+        },
+        {
+          "stroke": 2,
+          "player": "A",
+          "start_s": 26.633
+        },
+        {
+          "stroke": 3,
+          "player": "B",
+          "start_s": 26.967
+        }
+      ],
       "score_before": [
         8,
         4
@@ -299,12 +608,12 @@
         0
       ],
       "index": 12,
-      "duration_s": 1.3
+      "duration_s": 1.6
     },
     {
       "id": "p013",
-      "start_s": 20.5,
-      "end_s": 22.033,
+      "start_s": 27.7,
+      "end_s": 29.633,
       "server": "A",
       "serve_arm": 5,
       "serve_name": "No-spin",
@@ -313,6 +622,28 @@
       "winner": "A",
       "reason": "out",
       "long": true,
+      "stroke_timecodes": [
+        {
+          "stroke": 1,
+          "player": "A",
+          "start_s": 27.9
+        },
+        {
+          "stroke": 2,
+          "player": "B",
+          "start_s": 28.233
+        },
+        {
+          "stroke": 3,
+          "player": "A",
+          "start_s": 28.567
+        },
+        {
+          "stroke": 4,
+          "player": "B",
+          "start_s": 28.9
+        }
+      ],
       "score_before": [
         9,
         4
@@ -322,13 +653,13 @@
         0
       ],
       "index": 13,
-      "duration_s": 1.533,
+      "duration_s": 1.933,
       "clip": "clips/p013.mp4"
     },
     {
       "id": "p014",
-      "start_s": 22.033,
-      "end_s": 24.733,
+      "start_s": 29.633,
+      "end_s": 33.233,
       "server": "A",
       "serve_arm": 4,
       "serve_name": "Long fast",
@@ -337,6 +668,53 @@
       "winner": "B",
       "reason": "net",
       "long": true,
+      "stroke_timecodes": [
+        {
+          "stroke": 1,
+          "player": "A",
+          "start_s": 29.833
+        },
+        {
+          "stroke": 2,
+          "player": "B",
+          "start_s": 30.167
+        },
+        {
+          "stroke": 3,
+          "player": "A",
+          "start_s": 30.5
+        },
+        {
+          "stroke": 4,
+          "player": "B",
+          "start_s": 30.833
+        },
+        {
+          "stroke": 5,
+          "player": "A",
+          "start_s": 31.167
+        },
+        {
+          "stroke": 6,
+          "player": "B",
+          "start_s": 31.5
+        },
+        {
+          "stroke": 7,
+          "player": "A",
+          "start_s": 31.833
+        },
+        {
+          "stroke": 8,
+          "player": "B",
+          "start_s": 32.167
+        },
+        {
+          "stroke": 9,
+          "player": "A",
+          "start_s": 32.5
+        }
+      ],
       "score_before": [
         9,
         5
@@ -346,12 +724,12 @@
         0
       ],
       "index": 14,
-      "duration_s": 2.7
+      "duration_s": 3.6
     },
     {
       "id": "p015",
-      "start_s": 24.733,
-      "end_s": 28.133,
+      "start_s": 33.233,
+      "end_s": 37.833,
       "server": "B",
       "serve_arm": 2,
       "serve_name": "Side-spin",
@@ -360,6 +738,68 @@
       "winner": "B",
       "reason": "out",
       "long": true,
+      "stroke_timecodes": [
+        {
+          "stroke": 1,
+          "player": "B",
+          "start_s": 33.433
+        },
+        {
+          "stroke": 2,
+          "player": "A",
+          "start_s": 33.767
+        },
+        {
+          "stroke": 3,
+          "player": "B",
+          "start_s": 34.1
+        },
+        {
+          "stroke": 4,
+          "player": "A",
+          "start_s": 34.433
+        },
+        {
+          "stroke": 5,
+          "player": "B",
+          "start_s": 34.767
+        },
+        {
+          "stroke": 6,
+          "player": "A",
+          "start_s": 35.1
+        },
+        {
+          "stroke": 7,
+          "player": "B",
+          "start_s": 35.433
+        },
+        {
+          "stroke": 8,
+          "player": "A",
+          "start_s": 35.767
+        },
+        {
+          "stroke": 9,
+          "player": "B",
+          "start_s": 36.1
+        },
+        {
+          "stroke": 10,
+          "player": "A",
+          "start_s": 36.433
+        },
+        {
+          "stroke": 11,
+          "player": "B",
+          "start_s": 36.767
+        },
+        {
+          "stroke": 12,
+          "player": "A",
+          "start_s": 37.1
+        }
+      ],
       "score_before": [
         9,
         6
@@ -369,12 +809,12 @@
         0
       ],
       "index": 15,
-      "duration_s": 3.4
+      "duration_s": 4.6
     },
     {
       "id": "p016",
-      "start_s": 28.133,
-      "end_s": 30.6,
+      "start_s": 37.833,
+      "end_s": 41.1,
       "server": "B",
       "serve_arm": 3,
       "serve_name": "Short push",
@@ -383,6 +823,48 @@
       "winner": "B",
       "reason": "out",
       "long": true,
+      "stroke_timecodes": [
+        {
+          "stroke": 1,
+          "player": "B",
+          "start_s": 38.033
+        },
+        {
+          "stroke": 2,
+          "player": "A",
+          "start_s": 38.367
+        },
+        {
+          "stroke": 3,
+          "player": "B",
+          "start_s": 38.7
+        },
+        {
+          "stroke": 4,
+          "player": "A",
+          "start_s": 39.033
+        },
+        {
+          "stroke": 5,
+          "player": "B",
+          "start_s": 39.367
+        },
+        {
+          "stroke": 6,
+          "player": "A",
+          "start_s": 39.7
+        },
+        {
+          "stroke": 7,
+          "player": "B",
+          "start_s": 40.033
+        },
+        {
+          "stroke": 8,
+          "player": "A",
+          "start_s": 40.367
+        }
+      ],
       "score_before": [
         9,
         7
@@ -392,12 +874,12 @@
         0
       ],
       "index": 16,
-      "duration_s": 2.467
+      "duration_s": 3.267
     },
     {
       "id": "p017",
-      "start_s": 30.6,
-      "end_s": 31.9,
+      "start_s": 41.1,
+      "end_s": 42.7,
       "server": "A",
       "serve_arm": 5,
       "serve_name": "No-spin",
@@ -406,6 +888,23 @@
       "winner": "B",
       "reason": "net",
       "long": false,
+      "stroke_timecodes": [
+        {
+          "stroke": 1,
+          "player": "A",
+          "start_s": 41.3
+        },
+        {
+          "stroke": 2,
+          "player": "B",
+          "start_s": 41.633
+        },
+        {
+          "stroke": 3,
+          "player": "A",
+          "start_s": 41.967
+        }
+      ],
       "score_before": [
         9,
         8
@@ -415,12 +914,12 @@
         0
       ],
       "index": 17,
-      "duration_s": 1.3
+      "duration_s": 1.6
     },
     {
       "id": "p018",
-      "start_s": 31.9,
-      "end_s": 32.967,
+      "start_s": 42.7,
+      "end_s": 43.967,
       "server": "A",
       "serve_arm": 5,
       "serve_name": "No-spin",
@@ -429,6 +928,18 @@
       "winner": "A",
       "reason": "return_error",
       "long": false,
+      "stroke_timecodes": [
+        {
+          "stroke": 1,
+          "player": "A",
+          "start_s": 42.9
+        },
+        {
+          "stroke": 2,
+          "player": "B",
+          "start_s": 43.233
+        }
+      ],
       "score_before": [
         10,
         8
@@ -438,12 +949,12 @@
         0
       ],
       "index": 18,
-      "duration_s": 1.067
+      "duration_s": 1.267
     },
     {
       "id": "p019",
-      "start_s": 32.967,
-      "end_s": 34.5,
+      "start_s": 43.967,
+      "end_s": 45.9,
       "server": "B",
       "serve_arm": 0,
       "serve_name": "Topspin",
@@ -452,6 +963,28 @@
       "winner": "B",
       "reason": "out",
       "long": true,
+      "stroke_timecodes": [
+        {
+          "stroke": 1,
+          "player": "B",
+          "start_s": 44.167
+        },
+        {
+          "stroke": 2,
+          "player": "A",
+          "start_s": 44.5
+        },
+        {
+          "stroke": 3,
+          "player": "B",
+          "start_s": 44.833
+        },
+        {
+          "stroke": 4,
+          "player": "A",
+          "start_s": 45.167
+        }
+      ],
       "score_before": [
         10,
         9
@@ -461,12 +994,12 @@
         0
       ],
       "index": 19,
-      "duration_s": 1.533
+      "duration_s": 1.933
     },
     {
       "id": "p020",
-      "start_s": 34.5,
-      "end_s": 35.567,
+      "start_s": 45.9,
+      "end_s": 47.167,
       "server": "B",
       "serve_arm": 4,
       "serve_name": "Long fast",
@@ -475,6 +1008,18 @@
       "winner": "B",
       "reason": "return_error",
       "long": false,
+      "stroke_timecodes": [
+        {
+          "stroke": 1,
+          "player": "B",
+          "start_s": 46.1
+        },
+        {
+          "stroke": 2,
+          "player": "A",
+          "start_s": 46.433
+        }
+      ],
       "score_before": [
         10,
         10
@@ -484,12 +1029,12 @@
         0
       ],
       "index": 20,
-      "duration_s": 1.067
+      "duration_s": 1.267
     },
     {
       "id": "p021",
-      "start_s": 35.567,
-      "end_s": 38.033,
+      "start_s": 47.167,
+      "end_s": 50.433,
       "server": "A",
       "serve_arm": 2,
       "serve_name": "Side-spin",
@@ -498,6 +1043,48 @@
       "winner": "A",
       "reason": "out",
       "long": true,
+      "stroke_timecodes": [
+        {
+          "stroke": 1,
+          "player": "A",
+          "start_s": 47.367
+        },
+        {
+          "stroke": 2,
+          "player": "B",
+          "start_s": 47.7
+        },
+        {
+          "stroke": 3,
+          "player": "A",
+          "start_s": 48.033
+        },
+        {
+          "stroke": 4,
+          "player": "B",
+          "start_s": 48.367
+        },
+        {
+          "stroke": 5,
+          "player": "A",
+          "start_s": 48.7
+        },
+        {
+          "stroke": 6,
+          "player": "B",
+          "start_s": 49.033
+        },
+        {
+          "stroke": 7,
+          "player": "A",
+          "start_s": 49.367
+        },
+        {
+          "stroke": 8,
+          "player": "B",
+          "start_s": 49.7
+        }
+      ],
       "score_before": [
         11,
         10
@@ -507,12 +1094,12 @@
         0
       ],
       "index": 21,
-      "duration_s": 2.466
+      "duration_s": 3.266
     },
     {
       "id": "p022",
-      "start_s": 38.033,
-      "end_s": 41.433,
+      "start_s": 50.433,
+      "end_s": 55.033,
       "server": "B",
       "serve_arm": 3,
       "serve_name": "Short push",
@@ -521,6 +1108,68 @@
       "winner": "B",
       "reason": "out",
       "long": true,
+      "stroke_timecodes": [
+        {
+          "stroke": 1,
+          "player": "B",
+          "start_s": 50.633
+        },
+        {
+          "stroke": 2,
+          "player": "A",
+          "start_s": 50.967
+        },
+        {
+          "stroke": 3,
+          "player": "B",
+          "start_s": 51.3
+        },
+        {
+          "stroke": 4,
+          "player": "A",
+          "start_s": 51.633
+        },
+        {
+          "stroke": 5,
+          "player": "B",
+          "start_s": 51.967
+        },
+        {
+          "stroke": 6,
+          "player": "A",
+          "start_s": 52.3
+        },
+        {
+          "stroke": 7,
+          "player": "B",
+          "start_s": 52.633
+        },
+        {
+          "stroke": 8,
+          "player": "A",
+          "start_s": 52.967
+        },
+        {
+          "stroke": 9,
+          "player": "B",
+          "start_s": 53.3
+        },
+        {
+          "stroke": 10,
+          "player": "A",
+          "start_s": 53.633
+        },
+        {
+          "stroke": 11,
+          "player": "B",
+          "start_s": 53.967
+        },
+        {
+          "stroke": 12,
+          "player": "A",
+          "start_s": 54.3
+        }
+      ],
       "score_before": [
         11,
         11
@@ -530,12 +1179,12 @@
         0
       ],
       "index": 22,
-      "duration_s": 3.4
+      "duration_s": 4.6
     },
     {
       "id": "p023",
-      "start_s": 41.433,
-      "end_s": 43.433,
+      "start_s": 55.033,
+      "end_s": 57.633,
       "server": "A",
       "serve_arm": 2,
       "serve_name": "Side-spin",
@@ -544,6 +1193,38 @@
       "winner": "B",
       "reason": "out",
       "long": true,
+      "stroke_timecodes": [
+        {
+          "stroke": 1,
+          "player": "A",
+          "start_s": 55.233
+        },
+        {
+          "stroke": 2,
+          "player": "A",
+          "start_s": 55.567
+        },
+        {
+          "stroke": 3,
+          "player": "B",
+          "start_s": 55.9
+        },
+        {
+          "stroke": 4,
+          "player": "A",
+          "start_s": 56.233
+        },
+        {
+          "stroke": 5,
+          "player": "B",
+          "start_s": 56.567
+        },
+        {
+          "stroke": 6,
+          "player": "A",
+          "start_s": 56.9
+        }
+      ],
       "score_before": [
         11,
         12
@@ -553,12 +1234,12 @@
         0
       ],
       "index": 23,
-      "duration_s": 2.0
+      "duration_s": 2.6
     },
     {
       "id": "p024",
-      "start_s": 43.433,
-      "end_s": 44.5,
+      "start_s": 57.633,
+      "end_s": 58.9,
       "server": "B",
       "serve_arm": 0,
       "serve_name": "Topspin",
@@ -567,6 +1248,18 @@
       "winner": "A",
       "reason": "double_fault",
       "long": false,
+      "stroke_timecodes": [
+        {
+          "stroke": 1,
+          "player": "B",
+          "start_s": 57.833
+        },
+        {
+          "stroke": 2,
+          "player": "B",
+          "start_s": 58.167
+        }
+      ],
       "score_before": [
         12,
         12
@@ -576,12 +1269,12 @@
         0
       ],
       "index": 24,
-      "duration_s": 1.067
+      "duration_s": 1.267
     },
     {
       "id": "p025",
-      "start_s": 44.5,
-      "end_s": 47.433,
+      "start_s": 58.9,
+      "end_s": 62.833,
       "server": "A",
       "serve_arm": 5,
       "serve_name": "No-spin",
@@ -590,6 +1283,58 @@
       "winner": "A",
       "reason": "out",
       "long": true,
+      "stroke_timecodes": [
+        {
+          "stroke": 1,
+          "player": "A",
+          "start_s": 59.1
+        },
+        {
+          "stroke": 2,
+          "player": "B",
+          "start_s": 59.433
+        },
+        {
+          "stroke": 3,
+          "player": "A",
+          "start_s": 59.767
+        },
+        {
+          "stroke": 4,
+          "player": "B",
+          "start_s": 60.1
+        },
+        {
+          "stroke": 5,
+          "player": "A",
+          "start_s": 60.433
+        },
+        {
+          "stroke": 6,
+          "player": "B",
+          "start_s": 60.767
+        },
+        {
+          "stroke": 7,
+          "player": "A",
+          "start_s": 61.1
+        },
+        {
+          "stroke": 8,
+          "player": "B",
+          "start_s": 61.433
+        },
+        {
+          "stroke": 9,
+          "player": "A",
+          "start_s": 61.767
+        },
+        {
+          "stroke": 10,
+          "player": "B",
+          "start_s": 62.1
+        }
+      ],
       "score_before": [
         13,
         12
@@ -599,12 +1344,12 @@
         0
       ],
       "index": 25,
-      "duration_s": 2.933
+      "duration_s": 3.933
     },
     {
       "id": "p026",
-      "start_s": 47.433,
-      "end_s": 49.667,
+      "start_s": 62.833,
+      "end_s": 65.767,
       "server": "B",
       "serve_arm": 0,
       "serve_name": "Topspin",
@@ -613,6 +1358,43 @@
       "winner": "B",
       "reason": "net",
       "long": true,
+      "stroke_timecodes": [
+        {
+          "stroke": 1,
+          "player": "B",
+          "start_s": 63.033
+        },
+        {
+          "stroke": 2,
+          "player": "B",
+          "start_s": 63.367
+        },
+        {
+          "stroke": 3,
+          "player": "A",
+          "start_s": 63.7
+        },
+        {
+          "stroke": 4,
+          "player": "B",
+          "start_s": 64.033
+        },
+        {
+          "stroke": 5,
+          "player": "A",
+          "start_s": 64.367
+        },
+        {
+          "stroke": 6,
+          "player": "B",
+          "start_s": 64.7
+        },
+        {
+          "stroke": 7,
+          "player": "A",
+          "start_s": 65.033
+        }
+      ],
       "score_before": [
         13,
         13
@@ -622,12 +1404,12 @@
         0
       ],
       "index": 26,
-      "duration_s": 2.234
+      "duration_s": 2.934
     },
     {
       "id": "p027",
-      "start_s": 49.667,
-      "end_s": 50.733,
+      "start_s": 65.767,
+      "end_s": 67.033,
       "server": "A",
       "serve_arm": 4,
       "serve_name": "Long fast",
@@ -636,6 +1418,18 @@
       "winner": "A",
       "reason": "ace",
       "long": false,
+      "stroke_timecodes": [
+        {
+          "stroke": 1,
+          "player": "A",
+          "start_s": 65.967
+        },
+        {
+          "stroke": 2,
+          "player": "B",
+          "start_s": 66.3
+        }
+      ],
       "score_before": [
         14,
         13
@@ -645,12 +1439,12 @@
         0
       ],
       "index": 27,
-      "duration_s": 1.066
+      "duration_s": 1.266
     },
     {
       "id": "p028",
-      "start_s": 50.733,
-      "end_s": 51.8,
+      "start_s": 67.033,
+      "end_s": 68.3,
       "server": "B",
       "serve_arm": 5,
       "serve_name": "No-spin",
@@ -659,6 +1453,18 @@
       "winner": "B",
       "reason": "return_error",
       "long": false,
+      "stroke_timecodes": [
+        {
+          "stroke": 1,
+          "player": "B",
+          "start_s": 67.233
+        },
+        {
+          "stroke": 2,
+          "player": "A",
+          "start_s": 67.567
+        }
+      ],
       "score_before": [
         14,
         14
@@ -668,12 +1474,12 @@
         0
       ],
       "index": 28,
-      "duration_s": 1.067
+      "duration_s": 1.267
     },
     {
       "id": "p029",
-      "start_s": 51.8,
-      "end_s": 52.867,
+      "start_s": 68.3,
+      "end_s": 69.567,
       "server": "A",
       "serve_arm": 1,
       "serve_name": "Backspin",
@@ -682,6 +1488,18 @@
       "winner": "A",
       "reason": "return_error",
       "long": false,
+      "stroke_timecodes": [
+        {
+          "stroke": 1,
+          "player": "A",
+          "start_s": 68.5
+        },
+        {
+          "stroke": 2,
+          "player": "B",
+          "start_s": 68.833
+        }
+      ],
       "score_before": [
         15,
         14
@@ -691,12 +1509,12 @@
         0
       ],
       "index": 29,
-      "duration_s": 1.067
+      "duration_s": 1.267
     },
     {
       "id": "p030",
-      "start_s": 52.867,
-      "end_s": 53.933,
+      "start_s": 69.567,
+      "end_s": 70.833,
       "server": "B",
       "serve_arm": 3,
       "serve_name": "Short push",
@@ -705,6 +1523,18 @@
       "winner": "B",
       "reason": "return_error",
       "long": false,
+      "stroke_timecodes": [
+        {
+          "stroke": 1,
+          "player": "B",
+          "start_s": 69.767
+        },
+        {
+          "stroke": 2,
+          "player": "A",
+          "start_s": 70.1
+        }
+      ],
       "score_before": [
         15,
         15
@@ -714,12 +1544,12 @@
         0
       ],
       "index": 30,
-      "duration_s": 1.066
+      "duration_s": 1.266
     },
     {
       "id": "p031",
-      "start_s": 53.933,
-      "end_s": 55.0,
+      "start_s": 70.833,
+      "end_s": 72.1,
       "server": "A",
       "serve_arm": 0,
       "serve_name": "Topspin",
@@ -728,6 +1558,18 @@
       "winner": "A",
       "reason": "return_error",
       "long": false,
+      "stroke_timecodes": [
+        {
+          "stroke": 1,
+          "player": "A",
+          "start_s": 71.033
+        },
+        {
+          "stroke": 2,
+          "player": "B",
+          "start_s": 71.367
+        }
+      ],
       "score_before": [
         16,
         15
@@ -737,12 +1579,12 @@
         0
       ],
       "index": 31,
-      "duration_s": 1.067
+      "duration_s": 1.267
     },
     {
       "id": "p032",
-      "start_s": 55.0,
-      "end_s": 56.3,
+      "start_s": 72.1,
+      "end_s": 73.7,
       "server": "B",
       "serve_arm": 3,
       "serve_name": "Short push",
@@ -751,6 +1593,23 @@
       "winner": "B",
       "reason": "return_error",
       "long": false,
+      "stroke_timecodes": [
+        {
+          "stroke": 1,
+          "player": "B",
+          "start_s": 72.3
+        },
+        {
+          "stroke": 2,
+          "player": "B",
+          "start_s": 72.633
+        },
+        {
+          "stroke": 3,
+          "player": "A",
+          "start_s": 72.967
+        }
+      ],
       "score_before": [
         16,
         16
@@ -760,12 +1619,12 @@
         0
       ],
       "index": 32,
-      "duration_s": 1.3
+      "duration_s": 1.6
     },
     {
       "id": "p033",
-      "start_s": 56.3,
-      "end_s": 59.0,
+      "start_s": 73.7,
+      "end_s": 77.3,
       "server": "A",
       "serve_arm": 5,
       "serve_name": "No-spin",
@@ -774,6 +1633,53 @@
       "winner": "A",
       "reason": "out",
       "long": true,
+      "stroke_timecodes": [
+        {
+          "stroke": 1,
+          "player": "A",
+          "start_s": 73.9
+        },
+        {
+          "stroke": 2,
+          "player": "A",
+          "start_s": 74.233
+        },
+        {
+          "stroke": 3,
+          "player": "B",
+          "start_s": 74.567
+        },
+        {
+          "stroke": 4,
+          "player": "A",
+          "start_s": 74.9
+        },
+        {
+          "stroke": 5,
+          "player": "B",
+          "start_s": 75.233
+        },
+        {
+          "stroke": 6,
+          "player": "A",
+          "start_s": 75.567
+        },
+        {
+          "stroke": 7,
+          "player": "B",
+          "start_s": 75.9
+        },
+        {
+          "stroke": 8,
+          "player": "A",
+          "start_s": 76.233
+        },
+        {
+          "stroke": 9,
+          "player": "B",
+          "start_s": 76.567
+        }
+      ],
       "score_before": [
         17,
         16
@@ -783,12 +1689,12 @@
         0
       ],
       "index": 33,
-      "duration_s": 2.7
+      "duration_s": 3.6
     },
     {
       "id": "p034",
-      "start_s": 59.0,
-      "end_s": 61.0,
+      "start_s": 77.3,
+      "end_s": 79.9,
       "server": "B",
       "serve_arm": 4,
       "serve_name": "Long fast",
@@ -797,6 +1703,38 @@
       "winner": "B",
       "reason": "out",
       "long": true,
+      "stroke_timecodes": [
+        {
+          "stroke": 1,
+          "player": "B",
+          "start_s": 77.5
+        },
+        {
+          "stroke": 2,
+          "player": "A",
+          "start_s": 77.833
+        },
+        {
+          "stroke": 3,
+          "player": "B",
+          "start_s": 78.167
+        },
+        {
+          "stroke": 4,
+          "player": "A",
+          "start_s": 78.5
+        },
+        {
+          "stroke": 5,
+          "player": "B",
+          "start_s": 78.833
+        },
+        {
+          "stroke": 6,
+          "player": "A",
+          "start_s": 79.167
+        }
+      ],
       "score_before": [
         17,
         17
@@ -806,12 +1744,12 @@
         0
       ],
       "index": 34,
-      "duration_s": 2.0
+      "duration_s": 2.6
     },
     {
       "id": "p035",
-      "start_s": 61.0,
-      "end_s": 62.3,
+      "start_s": 79.9,
+      "end_s": 81.5,
       "server": "A",
       "serve_arm": 5,
       "serve_name": "No-spin",
@@ -820,6 +1758,23 @@
       "winner": "B",
       "reason": "net",
       "long": false,
+      "stroke_timecodes": [
+        {
+          "stroke": 1,
+          "player": "A",
+          "start_s": 80.1
+        },
+        {
+          "stroke": 2,
+          "player": "B",
+          "start_s": 80.433
+        },
+        {
+          "stroke": 3,
+          "player": "A",
+          "start_s": 80.767
+        }
+      ],
       "score_before": [
         17,
         18
@@ -829,12 +1784,12 @@
         0
       ],
       "index": 35,
-      "duration_s": 1.3
+      "duration_s": 1.6
     },
     {
       "id": "p036",
-      "start_s": 62.3,
-      "end_s": 63.6,
+      "start_s": 81.5,
+      "end_s": 83.1,
       "server": "B",
       "serve_arm": 0,
       "serve_name": "Topspin",
@@ -843,6 +1798,23 @@
       "winner": "A",
       "reason": "out",
       "long": false,
+      "stroke_timecodes": [
+        {
+          "stroke": 1,
+          "player": "B",
+          "start_s": 81.7
+        },
+        {
+          "stroke": 2,
+          "player": "A",
+          "start_s": 82.033
+        },
+        {
+          "stroke": 3,
+          "player": "B",
+          "start_s": 82.367
+        }
+      ],
       "score_before": [
         18,
         18
@@ -852,12 +1824,12 @@
         0
       ],
       "index": 36,
-      "duration_s": 1.3
+      "duration_s": 1.6
     },
     {
       "id": "p037",
-      "start_s": 63.6,
-      "end_s": 66.3,
+      "start_s": 83.1,
+      "end_s": 86.7,
       "server": "A",
       "serve_arm": 0,
       "serve_name": "Topspin",
@@ -866,6 +1838,53 @@
       "winner": "B",
       "reason": "net",
       "long": true,
+      "stroke_timecodes": [
+        {
+          "stroke": 1,
+          "player": "A",
+          "start_s": 83.3
+        },
+        {
+          "stroke": 2,
+          "player": "B",
+          "start_s": 83.633
+        },
+        {
+          "stroke": 3,
+          "player": "A",
+          "start_s": 83.967
+        },
+        {
+          "stroke": 4,
+          "player": "B",
+          "start_s": 84.3
+        },
+        {
+          "stroke": 5,
+          "player": "A",
+          "start_s": 84.633
+        },
+        {
+          "stroke": 6,
+          "player": "B",
+          "start_s": 84.967
+        },
+        {
+          "stroke": 7,
+          "player": "A",
+          "start_s": 85.3
+        },
+        {
+          "stroke": 8,
+          "player": "B",
+          "start_s": 85.633
+        },
+        {
+          "stroke": 9,
+          "player": "A",
+          "start_s": 85.967
+        }
+      ],
       "score_before": [
         18,
         19
@@ -875,12 +1894,12 @@
         0
       ],
       "index": 37,
-      "duration_s": 2.7
+      "duration_s": 3.6
     },
     {
       "id": "p038",
-      "start_s": 66.3,
-      "end_s": 67.367,
+      "start_s": 86.7,
+      "end_s": 87.967,
       "server": "B",
       "serve_arm": 1,
       "serve_name": "Backspin",
@@ -889,6 +1908,18 @@
       "winner": "A",
       "reason": "double_fault",
       "long": false,
+      "stroke_timecodes": [
+        {
+          "stroke": 1,
+          "player": "B",
+          "start_s": 86.9
+        },
+        {
+          "stroke": 2,
+          "player": "B",
+          "start_s": 87.233
+        }
+      ],
       "score_before": [
         19,
         19
@@ -898,12 +1929,12 @@
         0
       ],
       "index": 38,
-      "duration_s": 1.067
+      "duration_s": 1.267
     },
     {
       "id": "p039",
-      "start_s": 67.367,
-      "end_s": 68.667,
+      "start_s": 87.967,
+      "end_s": 89.567,
       "server": "A",
       "serve_arm": 5,
       "serve_name": "No-spin",
@@ -912,6 +1943,23 @@
       "winner": "B",
       "reason": "out",
       "long": false,
+      "stroke_timecodes": [
+        {
+          "stroke": 1,
+          "player": "A",
+          "start_s": 88.167
+        },
+        {
+          "stroke": 2,
+          "player": "B",
+          "start_s": 88.5
+        },
+        {
+          "stroke": 3,
+          "player": "A",
+          "start_s": 88.833
+        }
+      ],
       "score_before": [
         19,
         20
@@ -921,12 +1969,12 @@
         0
       ],
       "index": 39,
-      "duration_s": 1.3
+      "duration_s": 1.6
     },
     {
       "id": "p040",
-      "start_s": 68.667,
-      "end_s": 72.067,
+      "start_s": 89.567,
+      "end_s": 94.167,
       "server": "B",
       "serve_arm": 1,
       "serve_name": "Backspin",
@@ -935,6 +1983,68 @@
       "winner": "B",
       "reason": "out",
       "long": true,
+      "stroke_timecodes": [
+        {
+          "stroke": 1,
+          "player": "B",
+          "start_s": 89.767
+        },
+        {
+          "stroke": 2,
+          "player": "A",
+          "start_s": 90.1
+        },
+        {
+          "stroke": 3,
+          "player": "B",
+          "start_s": 90.433
+        },
+        {
+          "stroke": 4,
+          "player": "A",
+          "start_s": 90.767
+        },
+        {
+          "stroke": 5,
+          "player": "B",
+          "start_s": 91.1
+        },
+        {
+          "stroke": 6,
+          "player": "A",
+          "start_s": 91.433
+        },
+        {
+          "stroke": 7,
+          "player": "B",
+          "start_s": 91.767
+        },
+        {
+          "stroke": 8,
+          "player": "A",
+          "start_s": 92.1
+        },
+        {
+          "stroke": 9,
+          "player": "B",
+          "start_s": 92.433
+        },
+        {
+          "stroke": 10,
+          "player": "A",
+          "start_s": 92.767
+        },
+        {
+          "stroke": 11,
+          "player": "B",
+          "start_s": 93.1
+        },
+        {
+          "stroke": 12,
+          "player": "A",
+          "start_s": 93.433
+        }
+      ],
       "score_before": [
         0,
         0
@@ -944,12 +2054,12 @@
         1
       ],
       "index": 40,
-      "duration_s": 3.4
+      "duration_s": 4.6
     },
     {
       "id": "p041",
-      "start_s": 72.067,
-      "end_s": 74.067,
+      "start_s": 94.167,
+      "end_s": 96.767,
       "server": "A",
       "serve_arm": 5,
       "serve_name": "No-spin",
@@ -958,6 +2068,38 @@
       "winner": "A",
       "reason": "net",
       "long": true,
+      "stroke_timecodes": [
+        {
+          "stroke": 1,
+          "player": "A",
+          "start_s": 94.367
+        },
+        {
+          "stroke": 2,
+          "player": "B",
+          "start_s": 94.7
+        },
+        {
+          "stroke": 3,
+          "player": "A",
+          "start_s": 95.033
+        },
+        {
+          "stroke": 4,
+          "player": "B",
+          "start_s": 95.367
+        },
+        {
+          "stroke": 5,
+          "player": "A",
+          "start_s": 95.7
+        },
+        {
+          "stroke": 6,
+          "player": "B",
+          "start_s": 96.033
+        }
+      ],
       "score_before": [
         1,
         0
@@ -967,12 +2109,12 @@
         1
       ],
       "index": 41,
-      "duration_s": 2.0
+      "duration_s": 2.6
     },
     {
       "id": "p042",
-      "start_s": 74.067,
-      "end_s": 75.133,
+      "start_s": 96.767,
+      "end_s": 98.033,
       "server": "A",
       "serve_arm": 1,
       "serve_name": "Backspin",
@@ -981,6 +2123,18 @@
       "winner": "A",
       "reason": "return_error",
       "long": false,
+      "stroke_timecodes": [
+        {
+          "stroke": 1,
+          "player": "A",
+          "start_s": 96.967
+        },
+        {
+          "stroke": 2,
+          "player": "B",
+          "start_s": 97.3
+        }
+      ],
       "score_before": [
         2,
         0
@@ -990,12 +2144,12 @@
         1
       ],
       "index": 42,
-      "duration_s": 1.066
+      "duration_s": 1.266
     },
     {
       "id": "p043",
-      "start_s": 75.133,
-      "end_s": 78.767,
+      "start_s": 98.033,
+      "end_s": 102.967,
       "server": "B",
       "serve_arm": 4,
       "serve_name": "Long fast",
@@ -1004,6 +2158,73 @@
       "winner": "A",
       "reason": "net",
       "long": true,
+      "stroke_timecodes": [
+        {
+          "stroke": 1,
+          "player": "B",
+          "start_s": 98.233
+        },
+        {
+          "stroke": 2,
+          "player": "A",
+          "start_s": 98.567
+        },
+        {
+          "stroke": 3,
+          "player": "B",
+          "start_s": 98.9
+        },
+        {
+          "stroke": 4,
+          "player": "A",
+          "start_s": 99.233
+        },
+        {
+          "stroke": 5,
+          "player": "B",
+          "start_s": 99.567
+        },
+        {
+          "stroke": 6,
+          "player": "A",
+          "start_s": 99.9
+        },
+        {
+          "stroke": 7,
+          "player": "B",
+          "start_s": 100.233
+        },
+        {
+          "stroke": 8,
+          "player": "A",
+          "start_s": 100.567
+        },
+        {
+          "stroke": 9,
+          "player": "B",
+          "start_s": 100.9
+        },
+        {
+          "stroke": 10,
+          "player": "A",
+          "start_s": 101.233
+        },
+        {
+          "stroke": 11,
+          "player": "B",
+          "start_s": 101.567
+        },
+        {
+          "stroke": 12,
+          "player": "A",
+          "start_s": 101.9
+        },
+        {
+          "stroke": 13,
+          "player": "B",
+          "start_s": 102.233
+        }
+      ],
       "score_before": [
         3,
         0
@@ -1013,12 +2234,12 @@
         1
       ],
       "index": 43,
-      "duration_s": 3.634
+      "duration_s": 4.934
     },
     {
       "id": "p044",
-      "start_s": 78.767,
-      "end_s": 80.767,
+      "start_s": 102.967,
+      "end_s": 105.567,
       "server": "B",
       "serve_arm": 0,
       "serve_name": "Topspin",
@@ -1027,6 +2248,38 @@
       "winner": "A",
       "reason": "out",
       "long": true,
+      "stroke_timecodes": [
+        {
+          "stroke": 1,
+          "player": "B",
+          "start_s": 103.167
+        },
+        {
+          "stroke": 2,
+          "player": "B",
+          "start_s": 103.5
+        },
+        {
+          "stroke": 3,
+          "player": "A",
+          "start_s": 103.833
+        },
+        {
+          "stroke": 4,
+          "player": "B",
+          "start_s": 104.167
+        },
+        {
+          "stroke": 5,
+          "player": "A",
+          "start_s": 104.5
+        },
+        {
+          "stroke": 6,
+          "player": "B",
+          "start_s": 104.833
+        }
+      ],
       "score_before": [
         4,
         0
@@ -1036,12 +2289,12 @@
         1
       ],
       "index": 44,
-      "duration_s": 2.0
+      "duration_s": 2.6
     },
     {
       "id": "p045",
-      "start_s": 80.767,
-      "end_s": 81.833,
+      "start_s": 105.567,
+      "end_s": 106.833,
       "server": "A",
       "serve_arm": 3,
       "serve_name": "Short push",
@@ -1050,6 +2303,18 @@
       "winner": "A",
       "reason": "ace",
       "long": false,
+      "stroke_timecodes": [
+        {
+          "stroke": 1,
+          "player": "A",
+          "start_s": 105.767
+        },
+        {
+          "stroke": 2,
+          "player": "B",
+          "start_s": 106.1
+        }
+      ],
       "score_before": [
         5,
         0
@@ -1059,12 +2324,12 @@
         1
       ],
       "index": 45,
-      "duration_s": 1.066
+      "duration_s": 1.266
     },
     {
       "id": "p046",
-      "start_s": 81.833,
-      "end_s": 83.367,
+      "start_s": 106.833,
+      "end_s": 108.767,
       "server": "A",
       "serve_arm": 5,
       "serve_name": "No-spin",
@@ -1073,6 +2338,28 @@
       "winner": "A",
       "reason": "out",
       "long": true,
+      "stroke_timecodes": [
+        {
+          "stroke": 1,
+          "player": "A",
+          "start_s": 107.033
+        },
+        {
+          "stroke": 2,
+          "player": "B",
+          "start_s": 107.367
+        },
+        {
+          "stroke": 3,
+          "player": "A",
+          "start_s": 107.7
+        },
+        {
+          "stroke": 4,
+          "player": "B",
+          "start_s": 108.033
+        }
+      ],
       "score_before": [
         6,
         0
@@ -1082,12 +2369,12 @@
         1
       ],
       "index": 46,
-      "duration_s": 1.534
+      "duration_s": 1.934
     },
     {
       "id": "p047",
-      "start_s": 83.367,
-      "end_s": 84.433,
+      "start_s": 108.767,
+      "end_s": 110.033,
       "server": "B",
       "serve_arm": 2,
       "serve_name": "Side-spin",
@@ -1096,6 +2383,18 @@
       "winner": "A",
       "reason": "double_fault",
       "long": false,
+      "stroke_timecodes": [
+        {
+          "stroke": 1,
+          "player": "B",
+          "start_s": 108.967
+        },
+        {
+          "stroke": 2,
+          "player": "B",
+          "start_s": 109.3
+        }
+      ],
       "score_before": [
         7,
         0
@@ -1105,12 +2404,12 @@
         1
       ],
       "index": 47,
-      "duration_s": 1.066
+      "duration_s": 1.266
     },
     {
       "id": "p048",
-      "start_s": 84.433,
-      "end_s": 86.433,
+      "start_s": 110.033,
+      "end_s": 112.633,
       "server": "B",
       "serve_arm": 3,
       "serve_name": "Short push",
@@ -1119,6 +2418,38 @@
       "winner": "B",
       "reason": "out",
       "long": true,
+      "stroke_timecodes": [
+        {
+          "stroke": 1,
+          "player": "B",
+          "start_s": 110.233
+        },
+        {
+          "stroke": 2,
+          "player": "A",
+          "start_s": 110.567
+        },
+        {
+          "stroke": 3,
+          "player": "B",
+          "start_s": 110.9
+        },
+        {
+          "stroke": 4,
+          "player": "A",
+          "start_s": 111.233
+        },
+        {
+          "stroke": 5,
+          "player": "B",
+          "start_s": 111.567
+        },
+        {
+          "stroke": 6,
+          "player": "A",
+          "start_s": 111.9
+        }
+      ],
       "score_before": [
         7,
         1
@@ -1128,12 +2459,12 @@
         1
       ],
       "index": 48,
-      "duration_s": 2.0
+      "duration_s": 2.6
     },
     {
       "id": "p049",
-      "start_s": 86.433,
-      "end_s": 87.5,
+      "start_s": 112.633,
+      "end_s": 113.9,
       "server": "A",
       "serve_arm": 2,
       "serve_name": "Side-spin",
@@ -1142,6 +2473,18 @@
       "winner": "A",
       "reason": "ace",
       "long": false,
+      "stroke_timecodes": [
+        {
+          "stroke": 1,
+          "player": "A",
+          "start_s": 112.833
+        },
+        {
+          "stroke": 2,
+          "player": "B",
+          "start_s": 113.167
+        }
+      ],
       "score_before": [
         8,
         1
@@ -1151,12 +2494,12 @@
         1
       ],
       "index": 49,
-      "duration_s": 1.067
+      "duration_s": 1.267
     },
     {
       "id": "p050",
-      "start_s": 87.5,
-      "end_s": 89.733,
+      "start_s": 113.9,
+      "end_s": 116.833,
       "server": "A",
       "serve_arm": 1,
       "serve_name": "Backspin",
@@ -1165,6 +2508,43 @@
       "winner": "B",
       "reason": "net",
       "long": true,
+      "stroke_timecodes": [
+        {
+          "stroke": 1,
+          "player": "A",
+          "start_s": 114.1
+        },
+        {
+          "stroke": 2,
+          "player": "B",
+          "start_s": 114.433
+        },
+        {
+          "stroke": 3,
+          "player": "A",
+          "start_s": 114.767
+        },
+        {
+          "stroke": 4,
+          "player": "B",
+          "start_s": 115.1
+        },
+        {
+          "stroke": 5,
+          "player": "A",
+          "start_s": 115.433
+        },
+        {
+          "stroke": 6,
+          "player": "B",
+          "start_s": 115.767
+        },
+        {
+          "stroke": 7,
+          "player": "A",
+          "start_s": 116.1
+        }
+      ],
       "score_before": [
         8,
         2
@@ -1174,12 +2554,12 @@
         1
       ],
       "index": 50,
-      "duration_s": 2.233
+      "duration_s": 2.933
     },
     {
       "id": "p051",
-      "start_s": 89.733,
-      "end_s": 90.8,
+      "start_s": 116.833,
+      "end_s": 118.1,
       "server": "B",
       "serve_arm": 5,
       "serve_name": "No-spin",
@@ -1188,6 +2568,18 @@
       "winner": "B",
       "reason": "return_error",
       "long": false,
+      "stroke_timecodes": [
+        {
+          "stroke": 1,
+          "player": "B",
+          "start_s": 117.033
+        },
+        {
+          "stroke": 2,
+          "player": "A",
+          "start_s": 117.367
+        }
+      ],
       "score_before": [
         8,
         3
@@ -1197,12 +2589,12 @@
         1
       ],
       "index": 51,
-      "duration_s": 1.067
+      "duration_s": 1.267
     },
     {
       "id": "p052",
-      "start_s": 90.8,
-      "end_s": 92.1,
+      "start_s": 118.1,
+      "end_s": 119.7,
       "server": "B",
       "serve_arm": 5,
       "serve_name": "No-spin",
@@ -1211,6 +2603,23 @@
       "winner": "A",
       "reason": "out",
       "long": false,
+      "stroke_timecodes": [
+        {
+          "stroke": 1,
+          "player": "B",
+          "start_s": 118.3
+        },
+        {
+          "stroke": 2,
+          "player": "A",
+          "start_s": 118.633
+        },
+        {
+          "stroke": 3,
+          "player": "B",
+          "start_s": 118.967
+        }
+      ],
       "score_before": [
         9,
         3
@@ -1220,12 +2629,12 @@
         1
       ],
       "index": 52,
-      "duration_s": 1.3
+      "duration_s": 1.6
     },
     {
       "id": "p053",
-      "start_s": 92.1,
-      "end_s": 93.4,
+      "start_s": 119.7,
+      "end_s": 121.3,
       "server": "A",
       "serve_arm": 0,
       "serve_name": "Topspin",
@@ -1234,6 +2643,23 @@
       "winner": "B",
       "reason": "net",
       "long": false,
+      "stroke_timecodes": [
+        {
+          "stroke": 1,
+          "player": "A",
+          "start_s": 119.9
+        },
+        {
+          "stroke": 2,
+          "player": "B",
+          "start_s": 120.233
+        },
+        {
+          "stroke": 3,
+          "player": "A",
+          "start_s": 120.567
+        }
+      ],
       "score_before": [
         9,
         4
@@ -1243,12 +2669,12 @@
         1
       ],
       "index": 53,
-      "duration_s": 1.3
+      "duration_s": 1.6
     },
     {
       "id": "p054",
-      "start_s": 93.4,
-      "end_s": 95.167,
+      "start_s": 121.3,
+      "end_s": 123.567,
       "server": "A",
       "serve_arm": 5,
       "serve_name": "No-spin",
@@ -1257,6 +2683,33 @@
       "winner": "B",
       "reason": "net",
       "long": true,
+      "stroke_timecodes": [
+        {
+          "stroke": 1,
+          "player": "A",
+          "start_s": 121.5
+        },
+        {
+          "stroke": 2,
+          "player": "B",
+          "start_s": 121.833
+        },
+        {
+          "stroke": 3,
+          "player": "A",
+          "start_s": 122.167
+        },
+        {
+          "stroke": 4,
+          "player": "B",
+          "start_s": 122.5
+        },
+        {
+          "stroke": 5,
+          "player": "A",
+          "start_s": 122.833
+        }
+      ],
       "score_before": [
         9,
         5
@@ -1266,12 +2719,12 @@
         1
       ],
       "index": 54,
-      "duration_s": 1.767
+      "duration_s": 2.267
     },
     {
       "id": "p055",
-      "start_s": 95.167,
-      "end_s": 96.233,
+      "start_s": 123.567,
+      "end_s": 124.833,
       "server": "B",
       "serve_arm": 5,
       "serve_name": "No-spin",
@@ -1280,6 +2733,18 @@
       "winner": "B",
       "reason": "return_error",
       "long": false,
+      "stroke_timecodes": [
+        {
+          "stroke": 1,
+          "player": "B",
+          "start_s": 123.767
+        },
+        {
+          "stroke": 2,
+          "player": "A",
+          "start_s": 124.1
+        }
+      ],
       "score_before": [
         9,
         6
@@ -1289,12 +2754,12 @@
         1
       ],
       "index": 55,
-      "duration_s": 1.066
+      "duration_s": 1.266
     },
     {
       "id": "p056",
-      "start_s": 96.233,
-      "end_s": 98.7,
+      "start_s": 124.833,
+      "end_s": 128.1,
       "server": "B",
       "serve_arm": 1,
       "serve_name": "Backspin",
@@ -1303,6 +2768,48 @@
       "winner": "B",
       "reason": "net",
       "long": true,
+      "stroke_timecodes": [
+        {
+          "stroke": 1,
+          "player": "B",
+          "start_s": 125.033
+        },
+        {
+          "stroke": 2,
+          "player": "A",
+          "start_s": 125.367
+        },
+        {
+          "stroke": 3,
+          "player": "B",
+          "start_s": 125.7
+        },
+        {
+          "stroke": 4,
+          "player": "A",
+          "start_s": 126.033
+        },
+        {
+          "stroke": 5,
+          "player": "B",
+          "start_s": 126.367
+        },
+        {
+          "stroke": 6,
+          "player": "A",
+          "start_s": 126.7
+        },
+        {
+          "stroke": 7,
+          "player": "B",
+          "start_s": 127.033
+        },
+        {
+          "stroke": 8,
+          "player": "A",
+          "start_s": 127.367
+        }
+      ],
       "score_before": [
         9,
         7
@@ -1312,12 +2819,12 @@
         1
       ],
       "index": 56,
-      "duration_s": 2.467
+      "duration_s": 3.267
     },
     {
       "id": "p057",
-      "start_s": 98.7,
-      "end_s": 99.767,
+      "start_s": 128.1,
+      "end_s": 129.367,
       "server": "A",
       "serve_arm": 1,
       "serve_name": "Backspin",
@@ -1326,6 +2833,18 @@
       "winner": "A",
       "reason": "return_error",
       "long": false,
+      "stroke_timecodes": [
+        {
+          "stroke": 1,
+          "player": "A",
+          "start_s": 128.3
+        },
+        {
+          "stroke": 2,
+          "player": "B",
+          "start_s": 128.633
+        }
+      ],
       "score_before": [
         10,
         7
@@ -1335,12 +2854,12 @@
         1
       ],
       "index": 57,
-      "duration_s": 1.067
+      "duration_s": 1.267
     },
     {
       "id": "p058",
-      "start_s": 99.767,
-      "end_s": 101.067,
+      "start_s": 129.367,
+      "end_s": 130.967,
       "server": "A",
       "serve_arm": 2,
       "serve_name": "Side-spin",
@@ -1349,6 +2868,23 @@
       "winner": "B",
       "reason": "out",
       "long": false,
+      "stroke_timecodes": [
+        {
+          "stroke": 1,
+          "player": "A",
+          "start_s": 129.567
+        },
+        {
+          "stroke": 2,
+          "player": "B",
+          "start_s": 129.9
+        },
+        {
+          "stroke": 3,
+          "player": "A",
+          "start_s": 130.233
+        }
+      ],
       "score_before": [
         10,
         8
@@ -1358,12 +2894,12 @@
         1
       ],
       "index": 58,
-      "duration_s": 1.3
+      "duration_s": 1.6
     },
     {
       "id": "p059",
-      "start_s": 101.067,
-      "end_s": 102.367,
+      "start_s": 130.967,
+      "end_s": 132.567,
       "server": "B",
       "serve_arm": 3,
       "serve_name": "Short push",
@@ -1372,6 +2908,23 @@
       "winner": "A",
       "reason": "net",
       "long": false,
+      "stroke_timecodes": [
+        {
+          "stroke": 1,
+          "player": "B",
+          "start_s": 131.167
+        },
+        {
+          "stroke": 2,
+          "player": "A",
+          "start_s": 131.5
+        },
+        {
+          "stroke": 3,
+          "player": "B",
+          "start_s": 131.833
+        }
+      ],
       "score_before": [
         0,
         0
@@ -1381,12 +2934,12 @@
         1
       ],
       "index": 59,
-      "duration_s": 1.3
+      "duration_s": 1.6
     },
     {
       "id": "p060",
-      "start_s": 102.367,
-      "end_s": 103.433,
+      "start_s": 132.567,
+      "end_s": 133.833,
       "server": "A",
       "serve_arm": 5,
       "serve_name": "No-spin",
@@ -1395,6 +2948,18 @@
       "winner": "A",
       "reason": "ace",
       "long": false,
+      "stroke_timecodes": [
+        {
+          "stroke": 1,
+          "player": "A",
+          "start_s": 132.767
+        },
+        {
+          "stroke": 2,
+          "player": "B",
+          "start_s": 133.1
+        }
+      ],
       "score_before": [
         1,
         0
@@ -1404,12 +2969,12 @@
         1
       ],
       "index": 60,
-      "duration_s": 1.066
+      "duration_s": 1.266
     },
     {
       "id": "p061",
-      "start_s": 103.433,
-      "end_s": 104.967,
+      "start_s": 133.833,
+      "end_s": 135.767,
       "server": "A",
       "serve_arm": 4,
       "serve_name": "Long fast",
@@ -1418,6 +2983,28 @@
       "winner": "B",
       "reason": "out",
       "long": true,
+      "stroke_timecodes": [
+        {
+          "stroke": 1,
+          "player": "A",
+          "start_s": 134.033
+        },
+        {
+          "stroke": 2,
+          "player": "A",
+          "start_s": 134.367
+        },
+        {
+          "stroke": 3,
+          "player": "B",
+          "start_s": 134.7
+        },
+        {
+          "stroke": 4,
+          "player": "A",
+          "start_s": 135.033
+        }
+      ],
       "score_before": [
         1,
         1
@@ -1427,12 +3014,12 @@
         1
       ],
       "index": 61,
-      "duration_s": 1.534
+      "duration_s": 1.934
     },
     {
       "id": "p062",
-      "start_s": 104.967,
-      "end_s": 106.033,
+      "start_s": 135.767,
+      "end_s": 137.033,
       "server": "B",
       "serve_arm": 1,
       "serve_name": "Backspin",
@@ -1441,6 +3028,18 @@
       "winner": "B",
       "reason": "return_error",
       "long": false,
+      "stroke_timecodes": [
+        {
+          "stroke": 1,
+          "player": "B",
+          "start_s": 135.967
+        },
+        {
+          "stroke": 2,
+          "player": "A",
+          "start_s": 136.3
+        }
+      ],
       "score_before": [
         1,
         2
@@ -1450,12 +3049,12 @@
         1
       ],
       "index": 62,
-      "duration_s": 1.066
+      "duration_s": 1.266
     },
     {
       "id": "p063",
-      "start_s": 106.033,
-      "end_s": 107.567,
+      "start_s": 137.033,
+      "end_s": 138.967,
       "server": "B",
       "serve_arm": 0,
       "serve_name": "Topspin",
@@ -1464,6 +3063,28 @@
       "winner": "A",
       "reason": "out",
       "long": true,
+      "stroke_timecodes": [
+        {
+          "stroke": 1,
+          "player": "B",
+          "start_s": 137.233
+        },
+        {
+          "stroke": 2,
+          "player": "B",
+          "start_s": 137.567
+        },
+        {
+          "stroke": 3,
+          "player": "A",
+          "start_s": 137.9
+        },
+        {
+          "stroke": 4,
+          "player": "B",
+          "start_s": 138.233
+        }
+      ],
       "score_before": [
         2,
         2
@@ -1473,12 +3094,12 @@
         1
       ],
       "index": 63,
-      "duration_s": 1.534
+      "duration_s": 1.934
     },
     {
       "id": "p064",
-      "start_s": 107.567,
-      "end_s": 108.633,
+      "start_s": 138.967,
+      "end_s": 140.233,
       "server": "A",
       "serve_arm": 2,
       "serve_name": "Side-spin",
@@ -1487,6 +3108,18 @@
       "winner": "A",
       "reason": "return_error",
       "long": false,
+      "stroke_timecodes": [
+        {
+          "stroke": 1,
+          "player": "A",
+          "start_s": 139.167
+        },
+        {
+          "stroke": 2,
+          "player": "B",
+          "start_s": 139.5
+        }
+      ],
       "score_before": [
         3,
         2
@@ -1496,12 +3129,12 @@
         1
       ],
       "index": 64,
-      "duration_s": 1.066
+      "duration_s": 1.266
     },
     {
       "id": "p065",
-      "start_s": 108.633,
-      "end_s": 109.7,
+      "start_s": 140.233,
+      "end_s": 141.5,
       "server": "A",
       "serve_arm": 5,
       "serve_name": "No-spin",
@@ -1510,6 +3143,18 @@
       "winner": "A",
       "reason": "return_error",
       "long": false,
+      "stroke_timecodes": [
+        {
+          "stroke": 1,
+          "player": "A",
+          "start_s": 140.433
+        },
+        {
+          "stroke": 2,
+          "player": "B",
+          "start_s": 140.767
+        }
+      ],
       "score_before": [
         4,
         2
@@ -1519,12 +3164,12 @@
         1
       ],
       "index": 65,
-      "duration_s": 1.067
+      "duration_s": 1.267
     },
     {
       "id": "p066",
-      "start_s": 109.7,
-      "end_s": 111.233,
+      "start_s": 141.5,
+      "end_s": 143.433,
       "server": "B",
       "serve_arm": 1,
       "serve_name": "Backspin",
@@ -1533,6 +3178,28 @@
       "winner": "B",
       "reason": "out",
       "long": true,
+      "stroke_timecodes": [
+        {
+          "stroke": 1,
+          "player": "B",
+          "start_s": 141.7
+        },
+        {
+          "stroke": 2,
+          "player": "A",
+          "start_s": 142.033
+        },
+        {
+          "stroke": 3,
+          "player": "B",
+          "start_s": 142.367
+        },
+        {
+          "stroke": 4,
+          "player": "A",
+          "start_s": 142.7
+        }
+      ],
       "score_before": [
         4,
         3
@@ -1542,12 +3209,12 @@
         1
       ],
       "index": 66,
-      "duration_s": 1.533
+      "duration_s": 1.933
     },
     {
       "id": "p067",
-      "start_s": 111.233,
-      "end_s": 112.3,
+      "start_s": 143.433,
+      "end_s": 144.7,
       "server": "B",
       "serve_arm": 0,
       "serve_name": "Topspin",
@@ -1556,6 +3223,18 @@
       "winner": "A",
       "reason": "double_fault",
       "long": false,
+      "stroke_timecodes": [
+        {
+          "stroke": 1,
+          "player": "B",
+          "start_s": 143.633
+        },
+        {
+          "stroke": 2,
+          "player": "B",
+          "start_s": 143.967
+        }
+      ],
       "score_before": [
         5,
         3
@@ -1565,12 +3244,12 @@
         1
       ],
       "index": 67,
-      "duration_s": 1.067
+      "duration_s": 1.267
     },
     {
       "id": "p068",
-      "start_s": 112.3,
-      "end_s": 113.367,
+      "start_s": 144.7,
+      "end_s": 145.967,
       "server": "A",
       "serve_arm": 1,
       "serve_name": "Backspin",
@@ -1579,6 +3258,18 @@
       "winner": "A",
       "reason": "return_error",
       "long": false,
+      "stroke_timecodes": [
+        {
+          "stroke": 1,
+          "player": "A",
+          "start_s": 144.9
+        },
+        {
+          "stroke": 2,
+          "player": "B",
+          "start_s": 145.233
+        }
+      ],
       "score_before": [
         6,
         3
@@ -1588,12 +3279,12 @@
         1
       ],
       "index": 68,
-      "duration_s": 1.067
+      "duration_s": 1.267
     },
     {
       "id": "p069",
-      "start_s": 113.367,
-      "end_s": 114.433,
+      "start_s": 145.967,
+      "end_s": 147.233,
       "server": "A",
       "serve_arm": 1,
       "serve_name": "Backspin",
@@ -1602,6 +3293,18 @@
       "winner": "A",
       "reason": "return_error",
       "long": false,
+      "stroke_timecodes": [
+        {
+          "stroke": 1,
+          "player": "A",
+          "start_s": 146.167
+        },
+        {
+          "stroke": 2,
+          "player": "B",
+          "start_s": 146.5
+        }
+      ],
       "score_before": [
         7,
         3
@@ -1611,12 +3314,12 @@
         1
       ],
       "index": 69,
-      "duration_s": 1.066
+      "duration_s": 1.266
     },
     {
       "id": "p070",
-      "start_s": 114.433,
-      "end_s": 115.967,
+      "start_s": 147.233,
+      "end_s": 149.167,
       "server": "B",
       "serve_arm": 2,
       "serve_name": "Side-spin",
@@ -1625,6 +3328,28 @@
       "winner": "B",
       "reason": "out",
       "long": true,
+      "stroke_timecodes": [
+        {
+          "stroke": 1,
+          "player": "B",
+          "start_s": 147.433
+        },
+        {
+          "stroke": 2,
+          "player": "A",
+          "start_s": 147.767
+        },
+        {
+          "stroke": 3,
+          "player": "B",
+          "start_s": 148.1
+        },
+        {
+          "stroke": 4,
+          "player": "A",
+          "start_s": 148.433
+        }
+      ],
       "score_before": [
         7,
         4
@@ -1634,12 +3359,12 @@
         1
       ],
       "index": 70,
-      "duration_s": 1.534
+      "duration_s": 1.934
     },
     {
       "id": "p071",
-      "start_s": 115.967,
-      "end_s": 117.967,
+      "start_s": 149.167,
+      "end_s": 151.767,
       "server": "B",
       "serve_arm": 4,
       "serve_name": "Long fast",
@@ -1648,6 +3373,38 @@
       "winner": "B",
       "reason": "out",
       "long": true,
+      "stroke_timecodes": [
+        {
+          "stroke": 1,
+          "player": "B",
+          "start_s": 149.367
+        },
+        {
+          "stroke": 2,
+          "player": "A",
+          "start_s": 149.7
+        },
+        {
+          "stroke": 3,
+          "player": "B",
+          "start_s": 150.033
+        },
+        {
+          "stroke": 4,
+          "player": "A",
+          "start_s": 150.367
+        },
+        {
+          "stroke": 5,
+          "player": "B",
+          "start_s": 150.7
+        },
+        {
+          "stroke": 6,
+          "player": "A",
+          "start_s": 151.033
+        }
+      ],
       "score_before": [
         7,
         5
@@ -1657,12 +3414,12 @@
         1
       ],
       "index": 71,
-      "duration_s": 2.0
+      "duration_s": 2.6
     },
     {
       "id": "p072",
-      "start_s": 117.967,
-      "end_s": 119.267,
+      "start_s": 151.767,
+      "end_s": 153.367,
       "server": "A",
       "serve_arm": 5,
       "serve_name": "No-spin",
@@ -1671,6 +3428,23 @@
       "winner": "B",
       "reason": "out",
       "long": false,
+      "stroke_timecodes": [
+        {
+          "stroke": 1,
+          "player": "A",
+          "start_s": 151.967
+        },
+        {
+          "stroke": 2,
+          "player": "B",
+          "start_s": 152.3
+        },
+        {
+          "stroke": 3,
+          "player": "A",
+          "start_s": 152.633
+        }
+      ],
       "score_before": [
         7,
         6
@@ -1680,12 +3454,12 @@
         1
       ],
       "index": 72,
-      "duration_s": 1.3
+      "duration_s": 1.6
     },
     {
       "id": "p073",
-      "start_s": 119.267,
-      "end_s": 120.567,
+      "start_s": 153.367,
+      "end_s": 154.967,
       "server": "A",
       "serve_arm": 2,
       "serve_name": "Side-spin",
@@ -1694,6 +3468,23 @@
       "winner": "B",
       "reason": "out",
       "long": false,
+      "stroke_timecodes": [
+        {
+          "stroke": 1,
+          "player": "A",
+          "start_s": 153.567
+        },
+        {
+          "stroke": 2,
+          "player": "B",
+          "start_s": 153.9
+        },
+        {
+          "stroke": 3,
+          "player": "A",
+          "start_s": 154.233
+        }
+      ],
       "score_before": [
         7,
         7
@@ -1703,12 +3494,12 @@
         1
       ],
       "index": 73,
-      "duration_s": 1.3
+      "duration_s": 1.6
     },
     {
       "id": "p074",
-      "start_s": 120.567,
-      "end_s": 121.867,
+      "start_s": 154.967,
+      "end_s": 156.567,
       "server": "B",
       "serve_arm": 4,
       "serve_name": "Long fast",
@@ -1717,6 +3508,23 @@
       "winner": "A",
       "reason": "out",
       "long": false,
+      "stroke_timecodes": [
+        {
+          "stroke": 1,
+          "player": "B",
+          "start_s": 155.167
+        },
+        {
+          "stroke": 2,
+          "player": "A",
+          "start_s": 155.5
+        },
+        {
+          "stroke": 3,
+          "player": "B",
+          "start_s": 155.833
+        }
+      ],
       "score_before": [
         8,
         7
@@ -1726,12 +3534,12 @@
         1
       ],
       "index": 74,
-      "duration_s": 1.3
+      "duration_s": 1.6
     },
     {
       "id": "p075",
-      "start_s": 121.867,
-      "end_s": 123.4,
+      "start_s": 156.567,
+      "end_s": 158.5,
       "server": "B",
       "serve_arm": 5,
       "serve_name": "No-spin",
@@ -1740,6 +3548,28 @@
       "winner": "B",
       "reason": "out",
       "long": true,
+      "stroke_timecodes": [
+        {
+          "stroke": 1,
+          "player": "B",
+          "start_s": 156.767
+        },
+        {
+          "stroke": 2,
+          "player": "A",
+          "start_s": 157.1
+        },
+        {
+          "stroke": 3,
+          "player": "B",
+          "start_s": 157.433
+        },
+        {
+          "stroke": 4,
+          "player": "A",
+          "start_s": 157.767
+        }
+      ],
       "score_before": [
         8,
         8
@@ -1749,12 +3579,12 @@
         1
       ],
       "index": 75,
-      "duration_s": 1.533
+      "duration_s": 1.933
     },
     {
       "id": "p076",
-      "start_s": 123.4,
-      "end_s": 125.167,
+      "start_s": 158.5,
+      "end_s": 160.767,
       "server": "A",
       "serve_arm": 5,
       "serve_name": "No-spin",
@@ -1763,6 +3593,33 @@
       "winner": "B",
       "reason": "net",
       "long": true,
+      "stroke_timecodes": [
+        {
+          "stroke": 1,
+          "player": "A",
+          "start_s": 158.7
+        },
+        {
+          "stroke": 2,
+          "player": "B",
+          "start_s": 159.033
+        },
+        {
+          "stroke": 3,
+          "player": "A",
+          "start_s": 159.367
+        },
+        {
+          "stroke": 4,
+          "player": "B",
+          "start_s": 159.7
+        },
+        {
+          "stroke": 5,
+          "player": "A",
+          "start_s": 160.033
+        }
+      ],
       "score_before": [
         8,
         9
@@ -1772,12 +3629,12 @@
         1
       ],
       "index": 76,
-      "duration_s": 1.767
+      "duration_s": 2.267
     },
     {
       "id": "p077",
-      "start_s": 125.167,
-      "end_s": 126.467,
+      "start_s": 160.767,
+      "end_s": 162.367,
       "server": "A",
       "serve_arm": 1,
       "serve_name": "Backspin",
@@ -1786,6 +3643,23 @@
       "winner": "B",
       "reason": "net",
       "long": false,
+      "stroke_timecodes": [
+        {
+          "stroke": 1,
+          "player": "A",
+          "start_s": 160.967
+        },
+        {
+          "stroke": 2,
+          "player": "B",
+          "start_s": 161.3
+        },
+        {
+          "stroke": 3,
+          "player": "A",
+          "start_s": 161.633
+        }
+      ],
       "score_before": [
         8,
         10
@@ -1795,12 +3669,12 @@
         1
       ],
       "index": 77,
-      "duration_s": 1.3
+      "duration_s": 1.6
     },
     {
       "id": "p078",
-      "start_s": 126.467,
-      "end_s": 128.0,
+      "start_s": 162.367,
+      "end_s": 164.3,
       "server": "B",
       "serve_arm": 1,
       "serve_name": "Backspin",
@@ -1809,6 +3683,28 @@
       "winner": "A",
       "reason": "out",
       "long": true,
+      "stroke_timecodes": [
+        {
+          "stroke": 1,
+          "player": "B",
+          "start_s": 162.567
+        },
+        {
+          "stroke": 2,
+          "player": "B",
+          "start_s": 162.9
+        },
+        {
+          "stroke": 3,
+          "player": "A",
+          "start_s": 163.233
+        },
+        {
+          "stroke": 4,
+          "player": "B",
+          "start_s": 163.567
+        }
+      ],
       "score_before": [
         9,
         10
@@ -1818,12 +3714,12 @@
         1
       ],
       "index": 78,
-      "duration_s": 1.533
+      "duration_s": 1.933
     },
     {
       "id": "p079",
-      "start_s": 128.0,
-      "end_s": 129.533,
+      "start_s": 164.3,
+      "end_s": 166.233,
       "server": "B",
       "serve_arm": 4,
       "serve_name": "Long fast",
@@ -1832,6 +3728,28 @@
       "winner": "B",
       "reason": "net",
       "long": true,
+      "stroke_timecodes": [
+        {
+          "stroke": 1,
+          "player": "B",
+          "start_s": 164.5
+        },
+        {
+          "stroke": 2,
+          "player": "A",
+          "start_s": 164.833
+        },
+        {
+          "stroke": 3,
+          "player": "B",
+          "start_s": 165.167
+        },
+        {
+          "stroke": 4,
+          "player": "A",
+          "start_s": 165.5
+        }
+      ],
       "score_before": [
         0,
         0
@@ -1841,7 +3759,7 @@
         2
       ],
       "index": 79,
-      "duration_s": 1.533
+      "duration_s": 1.933
     }
   ],
   "match": {
