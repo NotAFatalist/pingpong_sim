@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Матч — видео · pingpong_simulation</title>
+<style>
+  :root{--bg:#0b0e14;--panel:#11151d;--line:#232a36;--txt:#e6edf3;--muted:#8b98a5;
+         --accent:#ffd400;--glow:#ffe066;--ok:#7ee787;--bad:#ff7b72}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--txt);
+        font:16px/1.6 "Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  .wrap{max-width:1120px;margin:0 auto;padding:48px 24px 88px}
+  .kicker{color:var(--accent);letter-spacing:.18em;text-transform:uppercase;font-size:12px;font-weight:800}
+  h1{font-size:clamp(28px,4.4vw,46px);margin:12px 0 8px;font-weight:800;line-height:1.1}
+  h1 span{color:var(--glow)}
+  p.lede{color:var(--muted);max-width:70ch}
+  .hero{position:relative;margin:28px 0 8px;border:1px solid var(--line);border-radius:14px;
+         overflow:hidden;background:#000}
+  .hero img{display:block;width:100%;opacity:.85}
+  .hero .play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+  .btn{appearance:none;border:0;cursor:pointer;font:inherit;font-weight:750;
+        padding:14px 26px;border-radius:999px;background:var(--accent);color:#141414;
+        box-shadow:0 0 40px rgba(255,212,0,.35);transition:transform .15s ease,box-shadow .15s ease}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 0 60px rgba(255,212,0,.5)}
+  .btn.ghost{background:transparent;color:var(--txt);border:1px solid var(--line);box-shadow:none}
+  .row{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0 6px}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin:26px 0}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+  .card b{display:block;font-size:26px;color:var(--glow)}
+  .card small{color:var(--muted)}
+  table{width:100%;border-collapse:collapse;margin-top:14px;font-size:14.5px}
+  th,td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+  th{background:#151b25;color:var(--glow)}
+  .win{color:var(--ok);font-weight:700} .loss{color:var(--bad);font-weight:700}
+  .modal{position:fixed;inset:0;background:rgba(4,6,10,.92);display:none;
+          align-items:center;justify-content:center;z-index:50;padding:20px}
+  .modal.open{display:flex}
+  .modal .box{width:min(1180px,96vw);background:#000;border:1px solid var(--line);
+               border-radius:14px;overflow:hidden;box-shadow:0 30px 90px rgba(0,0,0,.7)}
+  .modal video{display:block;width:100%;height:auto;background:#000}
+  .modal .bar{display:flex;justify-content:space-between;align-items:center;
+               padding:10px 14px;background:var(--panel)}
+  .x{cursor:pointer;background:transparent;border:1px solid var(--line);color:var(--txt);
+      border-radius:8px;padding:6px 12px;font:inherit}
+  footer{margin-top:56px;color:var(--muted);font-size:13.5px;border-top:1px solid var(--line);padding-top:18px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kicker">Видео матча</div>
+  <h1>Одна настоящая партия,<br><span>отрисованная по записанным событиям</span></h1>
+  <p class="lede">Партия до 11 очков по правилам настольного тенниса: подача меняется каждые
+    два очка, при 10-10 — каждое очко. Подачу на своих очках выбирает стратегия
+    <b>thompson</b>; соперник подаёт равномерно. Траектория мяча зависит от типа
+    подачи, счёт и результат очка взяты из самой симуляции.</p>
+
+  <div class="hero">
+    <img src="match_poster.jpg" alt="кадр матча">
+    <div class="play"><button class="btn" id="open">▶ Смотреть матч</button></div>
+  </div>
+
+  <div class="row">
+    <button class="btn ghost" id="popup">Открыть в отдельном окне</button>
+    <a class="btn ghost" href="match_video.mp4" download>Скачать MP4</a>
+  </div>
+
+  <div class="stats">
+    <div class="card"><b>15 : 13</b><small>итоговый счёт</small></div>
+    <div class="card"><b>76 с</b><small>длительность видео, 30 fps</small></div>
+    <div class="card"><b>28</b><small>разыгранных очков</small></div>
+    <div class="card"><b>29%</b><small>очков выиграно на своей подаче</small></div>
+  </div>
+
+  <h2 style="margin-top:36px">Разбор по очкам</h2>
+  <table>
+    <tr><th>Очко</th><th>Подаёт</th><th>Тип подачи</th><th>P(приёма)</th><th>Очко за</th><th>Счёт</th></tr>
+    <tr><td>1</td><td>you</td><td>Long fast</td><td>0.52</td><td class="loss">opponent</td><td>0:1</td></tr>
+<tr><td>2</td><td>you</td><td>No-spin</td><td>0.57</td><td class="loss">opponent</td><td>0:2</td></tr>
+<tr><td>3</td><td>opponent</td><td>Short push</td><td>0.23</td><td class="win">you</td><td>1:2</td></tr>
+<tr><td>4</td><td>opponent</td><td>Topspin</td><td>0.49</td><td class="win">you</td><td>2:2</td></tr>
+<tr><td>5</td><td>you</td><td>Backspin</td><td>0.85</td><td class="loss">opponent</td><td>2:3</td></tr>
+<tr><td>6</td><td>you</td><td>Long fast</td><td>0.52</td><td class="loss">opponent</td><td>2:4</td></tr>
+<tr><td>7</td><td>opponent</td><td>Backspin</td><td>0.58</td><td class="win">you</td><td>3:4</td></tr>
+<tr><td>8</td><td>opponent</td><td>Backspin</td><td>0.75</td><td class="win">you</td><td>4:4</td></tr>
+<tr><td>9</td><td>you</td><td>No-spin</td><td>0.58</td><td class="win">you</td><td>5:4</td></tr>
+<tr><td>10</td><td>you</td><td>Short push</td><td>0.26</td><td class="loss">opponent</td><td>5:5</td></tr>
+<tr><td>11</td><td>opponent</td><td>Topspin</td><td>0.39</td><td class="win">you</td><td>6:5</td></tr>
+<tr><td>12</td><td>opponent</td><td>Long fast</td><td>0.58</td><td class="loss">opponent</td><td>6:6</td></tr>
+<tr><td>13</td><td>you</td><td>Topspin</td><td>0.85</td><td class="loss">opponent</td><td>6:7</td></tr>
+<tr><td>14</td><td>you</td><td>Short push</td><td>0.26</td><td class="win">you</td><td>7:7</td></tr>
+<tr><td>15</td><td>opponent</td><td>Side-spin</td><td>0.49</td><td class="loss">opponent</td><td>7:8</td></tr>
+<tr><td>16</td><td>opponent</td><td>Topspin</td><td>0.70</td><td class="win">you</td><td>8:8</td></tr>
+<tr><td>17</td><td>you</td><td>No-spin</td><td>0.57</td><td class="win">you</td><td>9:8</td></tr>
+<tr><td>18</td><td>you</td><td>No-spin</td><td>0.58</td><td class="loss">opponent</td><td>9:9</td></tr>
+<tr><td>19</td><td>opponent</td><td>Side-spin</td><td>0.50</td><td class="win">you</td><td>10:9</td></tr>
+<tr><td>20</td><td>opponent</td><td>Short push</td><td>0.73</td><td class="loss">opponent</td><td>10:10</td></tr>
+<tr><td>21</td><td>you</td><td>Long fast</td><td>0.65</td><td class="loss">opponent</td><td>10:11</td></tr>
+<tr><td>22</td><td>opponent</td><td>Backspin</td><td>0.85</td><td class="win">you</td><td>11:11</td></tr>
+<tr><td>23</td><td>you</td><td>Backspin</td><td>0.85</td><td class="loss">opponent</td><td>11:12</td></tr>
+<tr><td>24</td><td>opponent</td><td>Short push</td><td>0.52</td><td class="win">you</td><td>12:12</td></tr>
+<tr><td>25</td><td>you</td><td>Side-spin</td><td>0.70</td><td class="loss">opponent</td><td>12:13</td></tr>
+<tr><td>26</td><td>opponent</td><td>Long fast</td><td>0.87</td><td class="win">you</td><td>13:13</td></tr>
+<tr><td>27</td><td>you</td><td>No-spin</td><td>0.32</td><td class="win">you</td><td>14:13</td></tr>
+<tr><td>28</td><td>opponent</td><td>Side-spin</td><td>0.50</td><td class="win">you</td><td>15:13</td></tr>
+  </table>
+
+  <footer>Страница самодостаточна: видео лежит рядом файлом, интернет не нужен.
+    Открыть её можно локально, а плеер — во всплывающем окне кнопкой выше.</footer>
+</div>
+
+<div class="modal" id="modal">
+  <div class="box">
+    <video id="video" controls playsinline preload="metadata" poster="match_poster.jpg">
+      <source src="match_video.mp4" type="video/mp4">
+      Ваш браузер не поддерживает видео HTML5.
+    </video>
+    <div class="bar">
+      <span style="color:var(--muted);font-size:13.5px">
+        thompson · seed 19 · 30 fps · 2276 кадров</span>
+      <button class="x" id="close">Закрыть (Esc)</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const DATA = {"strategy": "thompson", "opponent": "uniform server, no adaptation", "seed": 19, "fps": 30, "frames": 2276, "duration_s": 75.87, "winner": "server", "score": [15, 13], "points": 28, "a_serve_win_rate": 0.2857, "point_log": [{"n": 1, "server": "A", "arm": 4, "profile": 2, "p_return": 0.5233, "a_wins": false, "score_a": 0, "score_b": 1}, {"n": 2, "server": "A", "arm": 5, "profile": 4, "p_return": 0.5659, "a_wins": false, "score_a": 0, "score_b": 2}, {"n": 3, "server": "B", "arm": 3, "profile": 2, "p_return": 0.2336, "a_wins": true, "score_a": 1, "score_b": 2}, {"n": 4, "server": "B", "arm": 0, "profile": 0, "p_return": 0.4943, "a_wins": true, "score_a": 2, "score_b": 2}, {"n": 5, "server": "A", "arm": 1, "profile": 4, "p_return": 0.8497, "a_wins": false, "score_a": 2, "score_b": 3}, {"n": 6, "server": "A", "arm": 4, "profile": 2, "p_return": 0.5233, "a_wins": false, "score_a": 2, "score_b": 4}, {"n": 7, "server": "B", "arm": 1, "profile": 1, "p_return": 0.5771, "a_wins": true, "score_a": 3, "score_b": 4}, {"n": 8, "server": "B", "arm": 1, "profile": 0, "p_return": 0.7467, "a_wins": true, "score_a": 4, "score_b": 4}, {"n": 9, "server": "A", "arm": 5, "profile": 0, "p_return": 0.5804, "a_wins": true, "score_a": 5, "score_b": 4}, {"n": 10, "server": "A", "arm": 3, "profile": 3, "p_return": 0.2628, "a_wins": false, "score_a": 5, "score_b": 5}, {"n": 11, "server": "B", "arm": 0, "profile": 2, "p_return": 0.3917, "a_wins": true, "score_a": 6, "score_b": 5}, {"n": 12, "server": "B", "arm": 4, "profile": 1, "p_return": 0.5776, "a_wins": false, "score_a": 6, "score_b": 6}, {"n": 13, "server": "A", "arm": 0, "profile": 1, "p_return": 0.8481, "a_wins": false, "score_a": 6, "score_b": 7}, {"n": 14, "server": "A", "arm": 3, "profile": 3, "p_return": 0.2628, "a_wins": true, "score_a": 7, "score_b": 7}, {"n": 15, "server": "B", "arm": 2, "profile": 0, "p_return": 0.4868, "a_wins": false, "score_a": 7, "score_b": 8}, {"n": 16, "server": "B", "arm": 0, "profile": 5, "p_return": 0.7027, "a_wins": true, "score_a": 8, "score_b": 8}, {"n": 17, "server": "A", "arm": 5, "profile": 4, "p_return": 0.5659, "a_wins": true, "score_a": 9, "score_b": 8}, {"n": 18, "server": "A", "arm": 5, "profile": 0, "p_return": 0.5804, "a_wins": false, "score_a": 9, "score_b": 9}, {"n": 19, "server": "B", "arm": 2, "profile": 4, "p_return": 0.5031, "a_wins": true, "score_a": 10, "score_b": 9}, {"n": 20, "server": "B", "arm": 3, "profile": 4, "p_return": 0.7331, "a_wins": false, "score_a": 10, "score_b": 10}, {"n": 21, "server": "A", "arm": 4, "profile": 5, "p_return": 0.6529, "a_wins": false, "score_a": 10, "score_b": 11}, {"n": 22, "server": "B", "arm": 1, "profile": 4, "p_return": 0.8497, "a_wins": true, "score_a": 11, "score_b": 11}, {"n": 23, "server": "A", "arm": 1, "profile": 4, "p_return": 0.8497, "a_wins": false, "score_a": 11, "score_b": 12}, {"n": 24, "server": "B", "arm": 3, "profile": 5, "p_return": 0.5218, "a_wins": true, "score_a": 12, "score_b": 12}, {"n": 25, "server": "A", "arm": 2, "profile": 2, "p_return": 0.6995, "a_wins": false, "score_a": 12, "score_b": 13}, {"n": 26, "server": "B", "arm": 4, "profile": 3, "p_return": 0.8679, "a_wins": true, "score_a": 13, "score_b": 13}, {"n": 27, "server": "A", "arm": 5, "profile": 2, "p_return": 0.3173, "a_wins": true, "score_a": 14, "score_b": 13}, {"n": 28, "server": "B", "arm": 2, "profile": 4, "p_return": 0.5031, "a_wins": true, "score_a": 15, "score_b": 13}]};
+  const modal = document.getElementById('modal');
+  const video = document.getElementById('video');
+
+  function open(){
+    modal.classList.add('open');
+    if (video.paused) { video.currentTime = 0; video.play().catch(()=>{}); }
+  }
+  function close(){
+    modal.classList.remove('open');
+    video.pause();
+  }
+  document.getElementById('open').addEventListener('click', open);
+  document.getElementById('close').addEventListener('click', close);
+  modal.addEventListener('click', e => { if (e.target === modal) close(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+
+  document.getElementById('popup').addEventListener('click', () => {
+    window.open(location.pathname + '?popup=1', 'match_popup',
+                'width=1240,height=800,menubar=no,toolbar=no');
+  });
+
+  if (new URLSearchParams(location.search).get('popup') === '1') {
+    document.querySelector('.wrap').style.display = 'none';
+    document.body.style.background = '#000';
+    open();
+  }
+</script>
+</body>
+</html>

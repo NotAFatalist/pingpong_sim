@@ -89,11 +89,33 @@ python run_match_simulation.py
 |---|---|
 | `results/rally_animation.gif` | Реальный эпизод прогона: стол сверху, профиль высоты мяча, траектория по типу подачи, P(return), стратегия, номер эпизода, бегущий regret |
 | `results/learning_animation.gif` | «Фильм об обучении»: оценки подач ± граница UCB, постериоры Beta для Thompson, доли выборов, win rate и накопленный regret |
+| `results/match_video.mp4` | **Настоящее видео партии** (H.264, 1280×720, 30 fps): вся партия до 11 очков с ротацией подачи, счётом и разбором по очкам |
+| `results/match_viewer.html` | Страница-плеер: кнопка открывает видео **во всплывающем окне** (модальном), рядом — настоящее popup-окно браузера и скачивание MP4 |
 
 ![rally](results/rally_animation.gif)
 ![learning](results/learning_animation.gif)
 
 Три уровня (эпизод / обучение / матч), seed-контракт трассы и правила честности описаны в [docs/ANIMATION.md](docs/ANIMATION.md).
+
+## Видео матча во всплывающем окне
+
+```bash
+python render_match_video.py --strategy thompson --seed 19
+```
+
+Скрипт играет **одну настоящую партию** по тем же правилам, что и исследование
+(`src/match.py`: до 11 очков, подача меняется каждые 2 очка, при 10-10 — каждое),
+записывает каждое очко и рисует все кадры сам через Pillow, после чего кодирует
+H.264 через ffmpeg, встроенный в пакет `imageio-ffmpeg` — **системный ffmpeg не нужен**.
+
+Результат: 
+- `results/match_video.mp4` — видео партии (пример: 28 очков, счёт 15:13, 76 с, 1.3 МБ);
+- `results/match_viewer.html` — самодостаточная страница-плеер (работает локально из файла,
+  интернет не нужен): кнопка «▶ Смотреть матч» открывает видео во всплывающем окне,
+  закрытие — кнопкой, кликом по фону или Esc; отдельная кнопка открывает настоящее
+  popup-окно браузера; ниже — таблица разбора по очкам;
+- `results/match_poster.jpg` — кадр-обложка;
+- `results/match_data.json` — записанный лог очков.
 
 ## Скрипты
 
@@ -107,6 +129,7 @@ python run_match_simulation.py
 | `python visualize_rally.py --strategy S --episode N [--rallies N]` | Анимация реального эпизода |
 | `python visualize_learning.py --strategy S [--rallies N]` | Фильм об обучении |
 | `python run_match_simulation.py [--quick] [--games N]` | Вероятность выигрыша партии |
+| `python render_match_video.py [--strategy S] [--seed N] [--fps N]` | Видео партии MP4 + страница-плеер со всплывающим окном |
 
 ## Структура репозитория
 
@@ -116,6 +139,7 @@ pingpong_simulation/
 ├── visualize_rally.py         # анимация эпизода
 ├── visualize_learning.py      # анимация обучения
 ├── run_match_simulation.py    # матчевый уровень
+├── render_match_video.py      # видео партии MP4 + HTML-плеер со всплывающим окном
 ├── src/
 │   ├── config.py              # сиды, таксономия подач, правила матча, стиль
 │   ├── probability_matrix.py  # генерация и загрузка матрицы 6×6
@@ -162,7 +186,7 @@ pytest -q            # 44 теста
 ruff check src tests # линтер
 ```
 
-Для mp4 вместо GIF (опционально): `pip install imageio-ffmpeg`. Без него анимации сохраняются как GIF через PillowWriter — это штатный путь для окружений без ffmpeg.
+Для mp4 вместо GIF (опционально): `pip install imageio-ffmpeg`. Без него анимации сохраняются как GIF через PillowWriter — это штатный путь для окружений без ffmpeg. Для видео матча (`render_match_video.py`) `imageio-ffmpeg` обязателен: он несёт внутри себя бинарник ffmpeg.
 
 ## Исследование
 

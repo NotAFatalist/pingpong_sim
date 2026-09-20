@@ -56,14 +56,26 @@ def test_ball_height_never_negative():
         assert np.all(h >= -1e-9)
 
 
-def test_writer_falls_back_to_gif(tmp_path):
-    out = str(tmp_path / "x.mp4")
-    writer, path = _resolve_writer(out, 25)
-    if "ffmpeg" not in __import__("matplotlib.animation", fromlist=["x"]).writers.list():
-        assert path.endswith(".gif")
+def test_writer_prefers_mp4_when_an_encoder_exists(tmp_path):
+    """The writer contract: mp4 when an encoder is reachable, GIF otherwise.
+
+    The environment may or may not carry an encoder (system ffmpeg or the
+    bundled binary inside ``imageio-ffmpeg``), so the test asserts the
+    contract rather than one specific outcome.
+    """
+    import importlib.util
+    import matplotlib.animation as manim
+
+    has_encoder = ("ffmpeg" in manim.writers.list()
+                   or importlib.util.find_spec("imageio_ffmpeg") is not None)
+    writer, path = _resolve_writer(str(tmp_path / "x.mp4"), 25)
+    if has_encoder:
+        assert path.endswith(".mp4")
+    else:
+        assert path.endswith(".gif"), "without an encoder we must fall back to GIF"
 
 
-def test_resolve_writer_gif_passthrough(tmp_path):
+def test_writer_gif_passthrough(tmp_path):
     out = str(tmp_path / "x.gif")
     writer, path = _resolve_writer(out, 25)
     assert path == out

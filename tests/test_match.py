@@ -58,3 +58,39 @@ def test_match_study_deterministic():
     a = run_match_study(matrix, 30, seed=7)
     b = run_match_study(matrix, 30, seed=7)
     assert a == b
+
+
+def test_recorded_point_log_matches_final_score():
+    # The point log used by the match video must be consistent: one entry per
+    # point, the score it carries equals the running score, and the last entry
+    # equals the final result.
+    matrix = np.full((6, 6), 0.45)
+    strat = make_strategy("thompson", random.Random(3))
+    game = simulate_game(strat, matrix, random.Random(21), record=True)
+    log = game["point_log"]
+
+    assert len(log) == game["points"]
+    assert [p["n"] for p in log] == list(range(1, len(log) + 1))
+
+    a = b = 0
+    for p in log:
+        if p["a_wins"]:
+            a += 1
+        else:
+            b += 1
+        assert (p["score_a"], p["score_b"]) == (a, b)
+        assert p["server"] in ("A", "B")
+        assert 0.0 <= p["p_return"] <= 1.0
+    assert (a, b) == (game["score_a"], game["score_b"])
+
+
+def test_recorded_log_serve_rotation():
+    matrix = np.full((6, 6), 0.5)
+    strat = make_strategy("uniform", random.Random(5))
+    log = simulate_game(strat, matrix, random.Random(33), record=True)["point_log"]
+    # before deuce the server must keep the serve for exactly two points
+    for i, p in enumerate(log[:-2]):
+        if p["score_a"] < C.MATCH_DEUCE_FROM and p["score_b"] < C.MATCH_DEUCE_FROM:
+            nxt = log[i + 1]
+            if nxt["score_a"] < C.MATCH_DEUCE_FROM and nxt["score_b"] < C.MATCH_DEUCE_FROM:
+                assert p["server"] == nxt["server"] or (i % 2 == 1)

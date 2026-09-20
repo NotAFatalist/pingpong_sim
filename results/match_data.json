@@ -1,0 +1,297 @@
+{
+  "strategy": "thompson",
+  "opponent": "uniform server, no adaptation",
+  "seed": 19,
+  "fps": 30,
+  "frames": 2276,
+  "duration_s": 75.87,
+  "winner": "server",
+  "score": [
+    15,
+    13
+  ],
+  "points": 28,
+  "a_serve_win_rate": 0.2857,
+  "point_log": [
+    {
+      "n": 1,
+      "server": "A",
+      "arm": 4,
+      "profile": 2,
+      "p_return": 0.5233,
+      "a_wins": false,
+      "score_a": 0,
+      "score_b": 1
+    },
+    {
+      "n": 2,
+      "server": "A",
+      "arm": 5,
+      "profile": 4,
+      "p_return": 0.5659,
+      "a_wins": false,
+      "score_a": 0,
+      "score_b": 2
+    },
+    {
+      "n": 3,
+      "server": "B",
+      "arm": 3,
+      "profile": 2,
+      "p_return": 0.2336,
+      "a_wins": true,
+      "score_a": 1,
+      "score_b": 2
+    },
+    {
+      "n": 4,
+      "server": "B",
+      "arm": 0,
+      "profile": 0,
+      "p_return": 0.4943,
+      "a_wins": true,
+      "score_a": 2,
+      "score_b": 2
+    },
+    {
+      "n": 5,
+      "server": "A",
+      "arm": 1,
+      "profile": 4,
+      "p_return": 0.8497,
+      "a_wins": false,
+      "score_a": 2,
+      "score_b": 3
+    },
+    {
+      "n": 6,
+      "server": "A",
+      "arm": 4,
+      "profile": 2,
+      "p_return": 0.5233,
+      "a_wins": false,
+      "score_a": 2,
+      "score_b": 4
+    },
+    {
+      "n": 7,
+      "server": "B",
+      "arm": 1,
+      "profile": 1,
+      "p_return": 0.5771,
+      "a_wins": true,
+      "score_a": 3,
+      "score_b": 4
+    },
+    {
+      "n": 8,
+      "server": "B",
+      "arm": 1,
+      "profile": 0,
+      "p_return": 0.7467,
+      "a_wins": true,
+      "score_a": 4,
+      "score_b": 4
+    },
+    {
+      "n": 9,
+      "server": "A",
+      "arm": 5,
+      "profile": 0,
+      "p_return": 0.5804,
+      "a_wins": true,
+      "score_a": 5,
+      "score_b": 4
+    },
+    {
+      "n": 10,
+      "server": "A",
+      "arm": 3,
+      "profile": 3,
+      "p_return": 0.2628,
+      "a_wins": false,
+      "score_a": 5,
+      "score_b": 5
+    },
+    {
+      "n": 11,
+      "server": "B",
+      "arm": 0,
+      "profile": 2,
+      "p_return": 0.3917,
+      "a_wins": true,
+      "score_a": 6,
+      "score_b": 5
+    },
+    {
+      "n": 12,
+      "server": "B",
+      "arm": 4,
+      "profile": 1,
+      "p_return": 0.5776,
+      "a_wins": false,
+      "score_a": 6,
+      "score_b": 6
+    },
+    {
+      "n": 13,
+      "server": "A",
+      "arm": 0,
+      "profile": 1,
+      "p_return": 0.8481,
+      "a_wins": false,
+      "score_a": 6,
+      "score_b": 7
+    },
+    {
+      "n": 14,
+      "server": "A",
+      "arm": 3,
+      "profile": 3,
+      "p_return": 0.2628,
+      "a_wins": true,
+      "score_a": 7,
+      "score_b": 7
+    },
+    {
+      "n": 15,
+      "server": "B",
+      "arm": 2,
+      "profile": 0,
+      "p_return": 0.4868,
+      "a_wins": false,
+      "score_a": 7,
+      "score_b": 8
+    },
+    {
+      "n": 16,
+      "server": "B",
+      "arm": 0,
+      "profile": 5,
+      "p_return": 0.7027,
+      "a_wins": true,
+      "score_a": 8,
+      "score_b": 8
+    },
+    {
+      "n": 17,
+      "server": "A",
+      "arm": 5,
+      "profile": 4,
+      "p_return": 0.5659,
+      "a_wins": true,
+      "score_a": 9,
+      "score_b": 8
+    },
+    {
+      "n": 18,
+      "server": "A",
+      "arm": 5,
+      "profile": 0,
+      "p_return": 0.5804,
+      "a_wins": false,
+      "score_a": 9,
+      "score_b": 9
+    },
+    {
+      "n": 19,
+      "server": "B",
+      "arm": 2,
+      "profile": 4,
+      "p_return": 0.5031,
+      "a_wins": true,
+      "score_a": 10,
+      "score_b": 9
+    },
+    {
+      "n": 20,
+      "server": "B",
+      "arm": 3,
+      "profile": 4,
+      "p_return": 0.7331,
+      "a_wins": false,
+      "score_a": 10,
+      "score_b": 10
+    },
+    {
+      "n": 21,
+      "server": "A",
+      "arm": 4,
+      "profile": 5,
+      "p_return": 0.6529,
+      "a_wins": false,
+      "score_a": 10,
+      "score_b": 11
+    },
+    {
+      "n": 22,
+      "server": "B",
+      "arm": 1,
+      "profile": 4,
+      "p_return": 0.8497,
+      "a_wins": true,
+      "score_a": 11,
+      "score_b": 11
+    },
+    {
+      "n": 23,
+      "server": "A",
+      "arm": 1,
+      "profile": 4,
+      "p_return": 0.8497,
+      "a_wins": false,
+      "score_a": 11,
+      "score_b": 12
+    },
+    {
+      "n": 24,
+      "server": "B",
+      "arm": 3,
+      "profile": 5,
+      "p_return": 0.5218,
+      "a_wins": true,
+      "score_a": 12,
+      "score_b": 12
+    },
+    {
+      "n": 25,
+      "server": "A",
+      "arm": 2,
+      "profile": 2,
+      "p_return": 0.6995,
+      "a_wins": false,
+      "score_a": 12,
+      "score_b": 13
+    },
+    {
+      "n": 26,
+      "server": "B",
+      "arm": 4,
+      "profile": 3,
+      "p_return": 0.8679,
+      "a_wins": true,
+      "score_a": 13,
+      "score_b": 13
+    },
+    {
+      "n": 27,
+      "server": "A",
+      "arm": 5,
+      "profile": 2,
+      "p_return": 0.3173,
+      "a_wins": true,
+      "score_a": 14,
+      "score_b": 13
+    },
+    {
+      "n": 28,
+      "server": "B",
+      "arm": 2,
+      "profile": 4,
+      "p_return": 0.5031,
+      "a_wins": true,
+      "score_a": 15,
+      "score_b": 13
+    }
+  ]
+}

@@ -33,3 +33,4 @@ Thumbs.db
 # Scratch
 .openclaw/
 full_run.log
+!results/match_video.mp4

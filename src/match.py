@@ -26,8 +26,14 @@ from .stats import wilson_interval
 from .strategies import STRATEGY_ORDER, make_strategy, make_rng, strategy_seed
 
 
-def simulate_game(strategy, matrix, rng):
-    """Play one game to 11; return the score, the winner and serve stats."""
+def simulate_game(strategy, matrix, rng, record=False):
+    """Play one game to 11; return the score, the winner and serve stats.
+
+    With ``record=True`` the returned dict also carries ``points``: one entry
+    per point in play order, with the serve the server chose, the receiver
+    profile, the reception probability and the resulting score.  That is the
+    data the match video renders.
+    """
     n_profiles = matrix.shape[1]
     n_arms = matrix.shape[0]
 
@@ -37,6 +43,7 @@ def simulate_game(strategy, matrix, rng):
     points_since_switch = 0
     a_serve_points = 0
     a_serve_wins = 0
+    points = [] if record else None
 
     while True:
         if server == "A":
@@ -50,12 +57,25 @@ def simulate_game(strategy, matrix, rng):
         else:
             arm = rng.randrange(n_arms)
             profile = rng.randrange(n_profiles)
-            a_wins = rng.random() < float(matrix[arm, profile])
+            p_return = float(matrix[arm, profile])
+            a_wins = rng.random() < p_return
 
         if a_wins:
             score_a += 1
         else:
             score_b += 1
+
+        if record:
+            points.append({
+                "n": len(points) + 1,
+                "server": server,
+                "arm": int(arm),
+                "profile": int(profile),
+                "p_return": p_return,
+                "a_wins": bool(a_wins),
+                "score_a": score_a,
+                "score_b": score_b,
+            })
 
         deuce = (score_a >= C.MATCH_DEUCE_FROM and score_b >= C.MATCH_DEUCE_FROM)
         points_since_switch += 1
@@ -75,6 +95,7 @@ def simulate_game(strategy, matrix, rng):
         "points": score_a + score_b,
         "a_serve_points": a_serve_points,
         "a_serve_win_rate": (a_serve_wins / a_serve_points) if a_serve_points else 0.0,
+        "point_log": points,
     }
 
 
