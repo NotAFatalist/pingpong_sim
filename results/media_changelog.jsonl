@@ -21,3 +21,4 @@
 {"timestamp": "2026-09-20T23:55:00", "actor": "build-pipeline", "action": "changelog_cleaned", "detail": {"removed": "записи тестов, попадавшие в журнал из-за ошибки пути"}}
 {"timestamp": "2026-09-20T23:52:56", "actor": "build-pipeline", "action": "trajectory_audit", "detail": {"rallies": 2, "gaps": 1, "max_gap_m": 2.3}}
 {"timestamp": "2026-09-20T23:52:56", "actor": "build-pipeline", "action": "match_center_built", "detail": {"path": "results\\match_center.html", "matches": 11, "rallies": 79}}
+{"timestamp": "2026-09-20T23:53:48", "actor": "build-pipeline", "action": "trajectory_audit", "detail": {"rallies": 79, "gaps": 0, "max_gap_m": 0.0}}
