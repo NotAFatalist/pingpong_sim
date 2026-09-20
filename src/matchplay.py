@@ -83,6 +83,7 @@ def play_match(strategy_name="thompson", difficulty="medium", rules_name="table_
     events = []
     expected_hits = 0
     expected_attempts = 0
+    volley_faults = 0
 
     while not rules.is_over(state):
         server_side = state.server
@@ -109,6 +110,8 @@ def play_match(strategy_name="thompson", difficulty="medium", rules_name="table_
         opponent.tick()
         rally_lengths.append(result.length)
         reasons[result.reason] = reasons.get(result.reason, 0) + 1
+        if result.violations:
+            volley_faults += len(result.violations)
 
         point_events = rules.award_point(state, result.winner)
         events.extend(point_events)
@@ -122,6 +125,8 @@ def play_match(strategy_name="thompson", difficulty="medium", rules_name="table_
             "winner": result.winner,
             "reason": result.reason,
             "length": int(result.length),
+            "violations": len(result.violations),
+            "bounce_log": result.bounce_log(),
             "score": {"points": list(state.points), "games": list(state.games),
                       "sets": list(state.sets), "server": state.server,
                       "tiebreak": state.tiebreak},
@@ -144,6 +149,8 @@ def play_match(strategy_name="thompson", difficulty="medium", rules_name="table_
         "our_serve_win_rate": (sum(serve_wins) / sum(serve_counts)) if sum(serve_counts) else 0.0,
         "serve_selection_share": [c / max(1, sum(serve_counts)) for c in serve_counts],
         "opponent_read_accuracy": (expected_hits / expected_attempts) if expected_attempts else 0.0,
+        "volley_faults": volley_faults,
+        "volley_fault_rate": volley_faults / max(1, len(points)),
     }
     record = {
         "rules": rules_name,

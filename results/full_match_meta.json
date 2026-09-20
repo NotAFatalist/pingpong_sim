@@ -13,61 +13,64 @@
         0
       ],
       "games": [
-        1,
+        0,
         2
       ],
       "sets": [
         0,
         0
       ],
-      "text": "games 1:2"
+      "text": "games 0:2"
     },
     "stats": {
-      "points_played": 79,
-      "mean_rally_length": 4.455696202531645,
-      "max_rally_length": 13,
+      "points_played": 43,
+      "mean_rally_length": 4.116279069767442,
+      "max_rally_length": 9,
       "reasons": {
-        "return_error": 17,
-        "out": 33,
-        "net": 21,
-        "double_fault": 4,
-        "ace": 4
+        "out": 15,
+        "net": 11,
+        "ace": 7,
+        "return_error": 5,
+        "volley_fault": 4,
+        "double_fault": 1
       },
-      "our_serve_points": 40,
-      "our_serve_wins": 22,
-      "our_serve_win_rate": 0.55,
+      "our_serve_points": 22,
+      "our_serve_wins": 9,
+      "our_serve_win_rate": 0.4090909090909091,
       "serve_selection_share": [
-        0.1,
-        0.225,
-        0.15,
-        0.05,
-        0.075,
-        0.4
+        0.2727272727272727,
+        0.36363636363636365,
+        0.09090909090909091,
+        0.045454545454545456,
+        0.045454545454545456,
+        0.18181818181818182
       ],
-      "opponent_read_accuracy": 0.375
+      "opponent_read_accuracy": 0.2727272727272727,
+      "volley_faults": 4,
+      "volley_fault_rate": 0.09302325581395349
     },
     "events_tail": [
-      "point B (7:7)",
+      "point B (5:8)",
+      "point A (6:8)",
       "serve -> B",
-      "point A (8:7)",
-      "point B (8:8)",
+      "point A (7:8)",
+      "point B (7:9)",
       "serve -> A",
-      "point B (8:9)",
-      "point B (8:10)",
+      "point B (7:10)",
+      "point A (8:10)",
       "serve -> B",
-      "point A (9:10)",
-      "point B (9:11)",
-      "GAME B (9:11) - games 1:2",
-      "MATCH B (sets/games 1:2)"
+      "point B (8:11)",
+      "GAME B (8:11) - games 0:2",
+      "MATCH B (sets/games 0:2)"
     ]
   },
-  "index_summary": "full_match: 79 розыгрышей, из них многоударных 38 (порог 4 ударов), видео 168.233 с",
+  "index_summary": "full_match: 43 розыгрышей, из них многоударных 20 (порог 4 ударов), видео 88.3 с",
   "validation": {
     "ok": true,
     "problems": [],
-    "rallies": 79,
-    "long_rallies": 38,
-    "duration_s": 168.233
+    "rallies": 43,
+    "long_rallies": 20,
+    "duration_s": 88.3
   },
-  "render_seconds": 52.4
+  "render_seconds": 34.0
 }

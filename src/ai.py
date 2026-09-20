@@ -59,7 +59,8 @@ class AdaptiveOpponent(Player):
     def __init__(self, name, difficulty="medium", seed=42):
         cfg = DIFFICULTIES[difficulty]
         base = make_player(name, cfg["level"], cfg["style"])
-        super().__init__(name=base.name, skills=base.skills, style=base.style)
+        super().__init__(name=base.name, skills=base.skills, style=base.style,
+                         early_bias=base.early_bias)
         self.difficulty = difficulty
         self.adaptation = cfg["adaptation"]
         self.risk = cfg["risk"]

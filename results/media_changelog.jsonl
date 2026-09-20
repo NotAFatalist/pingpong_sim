@@ -22,3 +22,8 @@
 {"timestamp": "2026-09-20T23:52:56", "actor": "build-pipeline", "action": "trajectory_audit", "detail": {"rallies": 2, "gaps": 1, "max_gap_m": 2.3}}
 {"timestamp": "2026-09-20T23:52:56", "actor": "build-pipeline", "action": "match_center_built", "detail": {"path": "results\\match_center.html", "matches": 11, "rallies": 79}}
 {"timestamp": "2026-09-20T23:53:48", "actor": "build-pipeline", "action": "trajectory_audit", "detail": {"rallies": 79, "gaps": 0, "max_gap_m": 0.0}}
+{"timestamp": "2026-09-21T00:04:33", "actor": "build-pipeline", "action": "clips_cut", "detail": {"count": 8, "ids": ["p001", "p002", "p007", "p010", "p011", "p015", "p017", "p018"]}}
+{"timestamp": "2026-09-21T00:04:33", "actor": "build-pipeline", "action": "index_written", "detail": {"path": "results\\rally_index.json", "rallies": 31, "long": 13}}
+{"timestamp": "2026-09-21T00:07:09", "actor": "build-pipeline", "action": "clips_cut", "detail": {"count": 8, "ids": ["p001", "p002", "p005", "p006", "p010", "p011", "p012", "p013"]}}
+{"timestamp": "2026-09-21T00:07:09", "actor": "build-pipeline", "action": "index_written", "detail": {"path": "results\\rally_index.json", "rallies": 43, "long": 20}}
+{"timestamp": "2026-09-21T00:07:10", "actor": "build-pipeline", "action": "match_center_built", "detail": {"path": "results\\match_center.html", "matches": 14, "rallies": 43}}

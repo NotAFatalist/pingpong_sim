@@ -164,6 +164,21 @@ python history.py --stats                                # история мат
 Подробный разбор — в [docs/COURSEWORK.md](docs/COURSEWORK.md), план развития — в
 [docs/IMPROVEMENTS.md](docs/IMPROVEMENTS.md).
 
+## Правило отскока: удар только после касания своей половины
+
+Игрок имеет право бить по мячу **только после того, как мяч отскочил на его собственной
+половине**. Удар в воздухе — нарушение: розыгрыш останавливается, очко получает соперник,
+событие пишется в журнал. Правило симметрично для обеих половин; исключение только подача
+(подброс), но сама подача обязана отскочить у себя и затем у соперника.
+
+```bash
+python -m pytest tests/test_rally_rule.py -v      # 12 тестов на правило
+python run_full_match.py --difficulty hard --json-out match.json   # журнал отскоков
+python render_full_match.py --best-of 3           # видно панель правила и метки отскоков
+```
+
+Полная формулировка, трактовка терминов и пошаговая проверка — в [docs/RULES.md](docs/RULES.md).
+
 ## Полный матч в видео и интерактивный центр матчей
 
 ```bash
@@ -218,6 +233,7 @@ python make_continuity_figure.py     # рисунок «до/после»
 | `python run_full_match.py [--difficulty D] [--rules R]` | Полный матч с розыгрышами и ИИ-соперником |
 | `python derive_matrix.py --rallies-per-cell N` | Измерить матрицу приёма движком розыгрыша |
 | `python history.py [--all] [--stats]` | История сыгранных матчей |
+| `python -m pytest tests/test_rally_rule.py -v` | Проверка правила отскока |
 | `python render_full_match.py --best-of 3` | Видео полного матча + индекс розыгрышей + клипы |
 | `python build_match_center.py` | Собрать интерактивный центр матчей |
 | `python verify_continuity.py` | Проверить непрерывность траектории мяча по видео |
@@ -262,6 +278,7 @@ pingpong_simulation/
     ├── COURSEWORK.md          # документация уровня курсовой
     ├── IMPROVEMENTS.md        # приоритизированный план развития
     ├── DEPLOYMENT.md          # развёртывание, передача, откат
+    ├── RULES.md               # правило отскока и его проверка
     ├── ANIMATION.md           # как встроена анимация
     └── research-notes/        # первичные материалы исследования
 ```

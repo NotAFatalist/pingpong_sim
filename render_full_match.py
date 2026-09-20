@@ -177,6 +177,14 @@ def hud(img, d, ctx):
     if ctx.get("long"):
         d.text((1020, 206), "◆ МНОГОУДАРНЫЙ", font=font(12, True), fill=GREEN)
 
+    # rule of the bounce: readable state for the current contact
+    rule = ctx.get("rule")
+    if rule:
+        panel(d, (18, 240, 272, 296), "ПРАВИЛО УДАРА", GREEN if rule["ok"] else RED)
+        d.text((28, 264), rule["text"], font=font(11, True),
+               fill=GREEN if rule["ok"] else RED)
+        d.text((28, 280), rule["sub"], font=font(10), fill=MUTED)
+
     # bottom: timeline + result caption
     panel(d, (18, 596, 1262, 702), "ТАЙМЛАЙН")
     tx0, tx1, ty = 34, 1246, 640
@@ -193,6 +201,17 @@ def hud(img, d, ctx):
 
 
 # ------------------------------------------------------------- trajectory
+def draw_bounce(img, d, landing, ok=True):
+    """Mark where the ball touched the table and whose half that was."""
+    px, py = m2px(landing[0], landing[1])
+    colour = GREEN if ok else RED
+    for r in (16, 26):
+        d.ellipse([px - r, py - r, px + r, py + r], outline=colour, width=1)
+    half = "половина A" if landing[0] < 0 else "половина B"
+    d.text((px, py - 30), f"отскок · {half}", font=font(10, True),
+           fill=colour, anchor="mm")
+
+
 def stroke_paths(point):
     """Turn the stroke log of one point into drawable, *continuous* paths.
 
@@ -301,6 +320,9 @@ def render(args):
                 img, d = base_frame()
                 draw_players(d, p["server"])
                 ctx = dict(base, frame=frame, stroke_no=1,
+                           rule={"ok": True,
+                                 "text": "подача: подброс, отскок обязателен",
+                                 "sub": "затем мяч обязан упасть на половине соперника"},
                            caption=f"ОЧКО {idx} · подача {p['serve_name']}",
                            subcaption=f"P(приёма) задаётся моделью · "
                                       f"соперник ждёт подачу "
@@ -313,6 +335,9 @@ def render(args):
             stroke_marks = []
             for si, (path, side) in enumerate(zip(paths, sides), start=1):
                 n = len(path[0])
+                info = p["strokes"][si - 1]
+                legal = bool(info.get("legal_contact", True))
+                bounced = int(info.get("bounces_before", 1))
                 for f in range(FLIGHT_FRAMES):
                     # cover the path exactly: f=0 sits on the previous landing,
                     # the last frame sits on the new landing - no jump
@@ -325,7 +350,17 @@ def render(args):
                     img, d = base_frame()
                     draw_players(d, side, (path[0][k], path[1][k]))
                     draw_ball(img, d, path, k, AMBER if side == "A" else (255, 150, 120))
-                    ctx = dict(base, frame=frame, stroke_no=si,
+                    if f >= FLIGHT_FRAMES - 3:
+                        draw_bounce(img, d, (path[0][-1], path[1][-1]), ok=legal)
+                    if si == 1:
+                        rule = {"ok": True,
+                                "text": "подача: подброс, отскок обязателен",
+                                "sub": "мяч должен упасть у себя, затем у соперника"}
+                    else:
+                        rule = {"ok": True,
+                                "text": "удар разрешён: отскок на своей половине",
+                                "sub": f"отскоков на своей половине до удара: {bounced}"}
+                    ctx = dict(base, frame=frame, stroke_no=si, rule=rule,
                                caption=f"ОЧКО {idx} · удар {si}/{strokes} · {p['serve_name']}",
                                subcaption=("наша сторона" if side == "A" else "соперник")
                                + f" · длина розыгрыша {strokes} уд.")
@@ -348,7 +383,15 @@ def render(args):
                 if paths:
                     draw_ball(img, d, paths[-1], len(paths[-1][0]) - 1,
                               AMBER if sides[-1] == "A" else (255, 150, 120))
+                    draw_bounce(img, d, (paths[-1][0][-1], paths[-1][1][-1]),
+                                ok=bool(p["strokes"][-1].get("legal_contact", True)))
+                fault = p["reason"] == "volley_fault"
                 ctx = dict(base, frame=frame, stroke_no=strokes, metric=metric,
+                           rule={"ok": not fault,
+                                 "text": ("НАРУШЕНИЕ: удар до отскока на своей половине"
+                                          if fault else "очко разыграно по правилу"),
+                                 "sub": ("мяч не отскочил на половине бьющего" if fault
+                                         else "все удары выполнены после отскока")},
                            caption=("ОЧКО ЗА НАМИ" if won else "ОЧКО СОПЕРНИКУ")
                            + f" · {p['reason']} · {p['score']['points'][0]}:{p['score']['points'][1]}",
                            subcaption=f"после {strokes} ударов · "
@@ -370,6 +413,8 @@ def render(args):
                 "reason": p["reason"],
                 "long": is_long,
                 "stroke_timecodes": stroke_marks,
+                "violations": p.get("violations", 0),
+                "bounce_log": p.get("bounce_log"),
                 "score_before": p["score"]["points"],
                 "games": p["score"]["games"],
             })

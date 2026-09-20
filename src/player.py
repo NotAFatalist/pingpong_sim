@@ -66,6 +66,27 @@ class Player:
     skills: Skills = field(default_factory=Skills)
     style: str = "balanced"          # balanced | attacker | defender
     points_played: int = 0
+    early_bias: float = 0.06         # how often the player tries a volley (>= 1.0 means always)
+
+    def wants_early_contact(self, rng):
+        """Does the player try to take the ball out of the air?
+
+        Table tennis forbids volleying, so this is a *choice with a cost*:
+        aggressive, powerful players reach for the ball earlier and therefore
+        commit more volley faults.  The rally engine rejects such a contact and
+        awards the point to the opponent.
+        """
+        bias = self.early_bias
+        if bias >= 1.0:
+            # an explicit "always" setting: used by the rule tests and by the
+            # interactive demonstration of the volley fault
+            return True
+        if self.style == "attacker":
+            bias *= 1.6
+        elif self.style == "defender":
+            bias *= 0.4
+        bias *= 0.6 + self.effective("power")
+        return rng.random() < min(0.25, bias)
 
     # ------------------------------------------------------------------ state
     @property
@@ -134,11 +155,14 @@ class Player:
         return best
 
 
-def make_player(name, level=0.6, style="balanced"):
-    """Convenience constructor used by the CLIs and the tests."""
+def make_player(name, level=0.6, style="balanced", early_bias=None):
+    """Convenience constructor used by the CLIs, the AI and the tests."""
     s = Skills(level, level, level, level, level)
     if style == "attacker":
         s = replace(s, power=min(1.0, level * 1.15), consistency=level * 0.92)
     elif style == "defender":
         s = replace(s, consistency=min(1.0, level * 1.15), power=level * 0.9)
-    return Player(name=name, skills=s, style=style)
+    if early_bias is None:
+        # reaching for the ball before the bounce is a rare mistake, not the norm
+        early_bias = 0.01 + 0.02 * level
+    return Player(name=name, skills=s, style=style, early_bias=early_bias)
