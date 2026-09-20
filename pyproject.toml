@@ -1,12 +1,12 @@
 [project]
 name = "pingpong-simulation"
-version = "1.0.0"
-description = "Monte-Carlo study of serve-selection strategies in table tennis with animation integrated into the research pipeline"
+version = "1.1.0"
+description = "Monte-Carlo study of serve-selection strategies in table tennis with a full match engine, adaptive opponent and animation integrated into the research pipeline"
 readme = "README.md"
 requires-python = ">=3.11"
 license = { file = "LICENSE" }
 authors = [{ name = "the pingpong_simulation authors" }]
-keywords = ["monte-carlo", "multi-armed-bandit", "table-tennis", "simulation", "animation"]
+keywords = ["monte-carlo", "multi-armed-bandit", "table-tennis", "simulation", "animation", "reinforcement-learning"]
 classifiers = [
     "Intended Audience :: Science/Research",
     "License :: OSI Approved :: MIT License",

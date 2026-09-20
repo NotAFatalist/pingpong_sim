@@ -1,0 +1,184 @@
+{
+  "adaptation": 0.6,
+  "n_rallies": 100000,
+  "matrix_source": "rally",
+  "strategies": {
+    "uniform": {
+      "win_rate": 0.42484,
+      "static_oracle": 0.45166666666666666,
+      "static_regret": 2497.5370833351985,
+      "dynamic_regret": 2499.828340980655,
+      "best_arm": 5,
+      "pull_counts": [
+        16668,
+        16473,
+        16678,
+        16651,
+        16713,
+        16817
+      ],
+      "pull_share": [
+        0.16668,
+        0.16473,
+        0.16678,
+        0.16651,
+        0.16713,
+        0.16817
+      ],
+      "receiver_read_accuracy": 0.16538
+    },
+    "epsilon_greedy": {
+      "win_rate": 0.44846,
+      "static_oracle": 0.45166666666666666,
+      "static_regret": 416.65375000005275,
+      "dynamic_regret": 2849.4171084053323,
+      "best_arm": 0,
+      "pull_counts": [
+        85753,
+        1893,
+        1580,
+        7017,
+        1620,
+        2137
+      ],
+      "pull_share": [
+        0.85753,
+        0.01893,
+        0.0158,
+        0.07017,
+        0.0162,
+        0.02137
+      ],
+      "receiver_read_accuracy": 0.91714
+    },
+    "ucb1": {
+      "win_rate": 0.43825,
+      "static_oracle": 0.45166666666666666,
+      "static_regret": 1390.9195833332947,
+      "dynamic_regret": 3602.508883569584,
+      "best_arm": 0,
+      "pull_counts": [
+        49232,
+        6119,
+        16140,
+        11203,
+        8910,
+        8396
+      ],
+      "pull_share": [
+        0.49232,
+        0.06119,
+        0.1614,
+        0.11203,
+        0.0891,
+        0.08396
+      ],
+      "receiver_read_accuracy": 0.78856
+    },
+    "thompson": {
+      "win_rate": 0.44709,
+      "static_oracle": 0.45166666666666666,
+      "static_regret": 334.84708333336977,
+      "dynamic_regret": 2484.5608290044015,
+      "best_arm": 0,
+      "pull_counts": [
+        89050,
+        3519,
+        2856,
+        2437,
+        1511,
+        627
+      ],
+      "pull_share": [
+        0.8905,
+        0.03519,
+        0.02856,
+        0.02437,
+        0.01511,
+        0.00627
+      ],
+      "receiver_read_accuracy": 0.8904
+    },
+    "exp3": {
+      "win_rate": 0.44554,
+      "static_oracle": 0.45166666666666666,
+      "static_regret": 715.4791666665008,
+      "dynamic_regret": 2489.495214621626,
+      "best_arm": 0,
+      "pull_counts": [
+        75135,
+        2108,
+        3075,
+        10657,
+        3228,
+        5797
+      ],
+      "pull_share": [
+        0.75135,
+        0.02108,
+        0.03075,
+        0.10657,
+        0.03228,
+        0.05797
+      ],
+      "receiver_read_accuracy": 0.785
+    },
+    "discounted_ucb": {
+      "win_rate": 0.42714,
+      "static_oracle": 0.45166666666666666,
+      "static_regret": 2458.280000001709,
+      "dynamic_regret": 2455.749544862511,
+      "best_arm": 5,
+      "pull_counts": [
+        24,
+        24,
+        34,
+        34,
+        36,
+        44
+      ],
+      "pull_share": [
+        0.12499316832453568,
+        0.12097895714917084,
+        0.17308034891215263,
+        0.17205132763289122,
+        0.18492636173326646,
+        0.22396983624798325
+      ],
+      "receiver_read_accuracy": 0.19644
+    },
+    "sliding_ts": {
+      "win_rate": 0.42917,
+      "static_oracle": 0.45166666666666666,
+      "static_regret": 2316.50791666788,
+      "dynamic_regret": 2629.052502138835,
+      "best_arm": 0,
+      "pull_counts": [
+        21366,
+        14299,
+        17331,
+        16674,
+        15400,
+        14930
+      ],
+      "pull_share": [
+        0.21366,
+        0.14299,
+        0.17331,
+        0.16674,
+        0.154,
+        0.1493
+      ],
+      "receiver_read_accuracy": 0.38677
+    }
+  },
+  "ranking_by_win_rate": [
+    "epsilon_greedy",
+    "thompson",
+    "exp3",
+    "ucb1",
+    "sliding_ts",
+    "discounted_ucb",
+    "uniform"
+  ]
+}

@@ -98,7 +98,6 @@ python run_match_simulation.py
 Три уровня (эпизод / обучение / матч), seed-контракт трассы и правила честности описаны в [docs/ANIMATION.md](docs/ANIMATION.md).
 
 ## Видео матча во всплывающем окне
-
 ```bash
 python render_match_video.py --strategy thompson --seed 19
 ```
@@ -117,6 +116,54 @@ H.264 через ffmpeg, встроенный в пакет `imageio-ffmpeg` —
 - `results/match_poster.jpg` — кадр-обложка;
 - `results/match_data.json` — записанный лог очков.
 
+## Полный матч: розыгрыши, правила, ИИ-соперник
+
+Проект умеет играть **настоящий матч**, а не одну монетку после подачи:
+
+```bash
+python run_full_match.py --strategy thompson --difficulty hard
+python run_full_match.py --presets                       # уровни сложности
+python run_full_match.py --rules tennis --best-of 3      # теннисный счёт
+python history.py --stats                                # история матчей
+```
+
+| Слой | Что делает |
+|---|---|
+| `src/rally.py` | Подача (две попытки, «лет», двойная ошибка), приём, серия ударов, отскок, сетка, аут; полный лог ударов |
+| `src/player.py` | Навыки (реакция, точность, сила, стабильность, выносливость), усталость, выбор удара по ожидаемой ценности |
+| `src/rules.py` | Судейство: настольный теннис (11, деюс, ротация подачи) и теннис ITF (15/30/40, «ровно», сет, тай-брейк) |
+| `src/ai.py` | Соперник четырёх уровней сложности; читает привычки подающего |
+| `src/ledger.py` | Постоянная история матчей (`results/matches.jsonl`) |
+
+### Как это связано с исследованием
+
+Связь не декоративная, а замена двух ключевых допущений стенда:
+
+1. **Матрица приёма больше не задаётся вручную, а измеряется:**
+   ```bash
+   python derive_matrix.py --rallies-per-cell 400
+   python run_simulation.py --matrix rally --quick
+   ```
+   Столбец матрицы — это **догадка принимающего** о типе подачи, поэтому матрица получает
+   содержательную диагональ. Факт: лучшая подача по измеренной матрице — Topspin, по прежней
+   аналитической — Long fast, корреляция матриц −0.194.
+
+2. **Адаптивный соперник ломает стационарность:**
+   ```bash
+   python run_simulation.py --matrix rally --adversarial --adversarial-rallies 100000
+   ```
+   Выигрыш руки становится функцией истории: `mu_i(t) = 1 - sum_j q_t(j) M[i, j]`. Добавлены
+   EXP3, DiscountedUCB и SlidingWindowTS, а также честная в нестационарной среде метрика —
+   динамический regret. Факт: на измеренной матрице порядок стратегий **не совпадает** со
+   стационарным (EXP3 поднимается выше UCB1), а лучший win rate даёт ε-greedy (0.4485) при
+   лучшем динамическом regret у Thompson (2484.6).
+
+3. **Матч — источник данных:** на своей подаче руку выбирает стратегия, награда приходит из
+   розыгрыша, а результат матча и его статистика попадают в историю матчей.
+
+Подробный разбор — в [docs/COURSEWORK.md](docs/COURSEWORK.md), план развития — в
+[docs/IMPROVEMENTS.md](docs/IMPROVEMENTS.md).
+
 ## Скрипты
 
 | Команда | Назначение |
@@ -128,8 +175,11 @@ H.264 через ffmpeg, встроенный в пакет `imageio-ffmpeg` —
 | `python run_simulation.py --no-plots` | Без рендера PNG |
 | `python visualize_rally.py --strategy S --episode N [--rallies N]` | Анимация реального эпизода |
 | `python visualize_learning.py --strategy S [--rallies N]` | Фильм об обучении |
-| `python run_match_simulation.py [--quick] [--games N]` | Вероятность выигрыша партии |
+| `python run_match_simulation.py [--quick] [--games N]` | Вероятность выигрыша партии (упрощённая модель) |
 | `python render_match_video.py [--strategy S] [--seed N] [--fps N]` | Видео партии MP4 + страница-плеер со всплывающим окном |
+| `python run_full_match.py [--difficulty D] [--rules R]` | Полный матч с розыгрышами и ИИ-соперником |
+| `python derive_matrix.py --rallies-per-cell N` | Измерить матрицу приёма движком розыгрыша |
+| `python history.py [--all] [--stats]` | История сыгранных матчей |
 
 ## Структура репозитория
 
@@ -139,21 +189,33 @@ pingpong_simulation/
 ├── visualize_rally.py         # анимация эпизода
 ├── visualize_learning.py      # анимация обучения
 ├── run_match_simulation.py    # матчевый уровень
+├── run_full_match.py          # полный матч: розыгрыши, правила, ИИ-соперник
+├── derive_matrix.py           # измерение матрицы приёма из розыгрышей
+├── history.py                 # история матчей
 ├── render_match_video.py      # видео партии MP4 + HTML-плеер со всплывающим окном
 ├── src/
 │   ├── config.py              # сиды, таксономия подач, правила матча, стиль
 │   ├── probability_matrix.py  # генерация и загрузка матрицы 6×6
+│   ├── player.py              # модель игрока: навыки, удары, усталость
+│   ├── rally.py               # движок розыгрыша: физика, удары, лог
+│   ├── rules.py               # судейство: настольный теннис и теннисный счёт
+│   ├── ai.py                  # ИИ-соперник: 4 уровня и чтение подачи
+│   ├── matchplay.py           # драйвер полного матча
+│   ├── adversary.py           # нестационарная среда: адаптивный принимающий
+│   ├── ledger.py              # постоянная история матчей
 │   ├── simulator.py           # розыгрыши, трассы эпизодов, парные прогоны
-│   ├── strategies.py          # uniform / ε-greedy / UCB1 / Thompson
+│   ├── strategies.py          # base + EXP3 / DiscountedUCB / SlidingWindowTS
 │   ├── stats.py               # интервалы Уилсона, сравнения, вердикты
-│   ├── match.py               # партия до 11 с ротацией подачи
+│   ├── match.py               # упрощённая партия до 11
 │   ├── animation.py           # анимации (тёмный кинематографичный стиль)
 │   └── plotting.py            # статические графики
-├── tests/                     # pytest: 44 теста
-├── data/probability_matrix.csv
-├── results/                   # метрики, кривые, PNG, GIF
+├── tests/                     # pytest: 69 тестов
+├── data/probability_matrix.csv, data/rally_matrix.csv
+├── results/                   # метрики, кривые, PNG, GIF, видео, история матчей
 └── docs/
-    ├── RESEARCH.md            # итоговый исследовательский отчёт
+    ├── RESEARCH.md            # исследовательский отчёт
+    ├── COURSEWORK.md          # документация уровня курсовой
+    ├── IMPROVEMENTS.md        # приоритизированный план развития
     ├── ANIMATION.md           # как встроена анимация
     └── research-notes/        # первичные материалы исследования
 ```

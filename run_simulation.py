@@ -20,13 +20,19 @@ import sys
 # sys.path policy (some bundled Python builds do not add the script directory).
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
+try:                                   # keep Cyrillic output readable
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+except Exception:                      # pragma: no cover - platform dependent
+    pass
+
 import numpy as np
 import pandas as pd
 
 from src import config as C
-from src.probability_matrix import generate_matrix, save_matrix
+from src.probability_matrix import generate_matrix, save_matrix, load_matrix
 from src.simulator import run_strategy, run_paired, arm_means
-from src.strategies import STRATEGY_ORDER, make_strategy, make_rng
+from src.adversary import compare_strategies
+from src.strategies import STRATEGY_ORDER, ADVERSARIAL_ORDER, make_strategy, make_rng
 from src.stats import wilson_interval, compare_proportions, paired_from_table
 from src import plotting
 
@@ -48,6 +54,15 @@ def parse_args(argv=None):
                     help="rallies for the paired run (default 200k)")
     ap.add_argument("--no-plots", action="store_true",
                     help="skip PNG rendering")
+    ap.add_argument("--matrix", choices=["analytic", "rally"], default="analytic",
+                    help="'rally' loads the matrix measured by the rally engine "
+                         "(data/rally_matrix.csv); derive it with derive_matrix.py")
+    ap.add_argument("--adversarial", action="store_true",
+                    help="also run the non-stationary experiment: strategies "
+                         "against a receiver that reads the server's habits")
+    ap.add_argument("--adversarial-rallies", type=int, default=100_000)
+    ap.add_argument("--adaptation", type=float, default=0.6,
+                    help="how strongly the adaptive receiver commits to its read")
     return ap.parse_args(argv)
 
 
@@ -70,12 +85,22 @@ def main(argv=None):
         os.makedirs(d, exist_ok=True)
 
     # ---- (2) probability matrix ------------------------------------------
-    matrix = generate_matrix(seed=seed,
-                             shape=(C.N_SERVE_TYPES, C.N_ANTICIPATION_PROFILES),
-                             lo=C.PROB_MIN, hi=C.PROB_MAX)
     matrix_path = os.path.join(C.DATA_DIR, "probability_matrix.csv")
-    save_matrix(matrix, matrix_path)
-    print("Matrix saved to", matrix_path)
+    if args.matrix == "rally":
+        rally_path = os.path.join(C.DATA_DIR, "rally_matrix.csv")
+        if not os.path.exists(rally_path):
+            raise SystemExit(
+                f"матрица {rally_path} не найдена. Сначала измерьте её:\n"
+                f"    python derive_matrix.py --rallies-per-cell 400")
+        matrix, _, _ = load_matrix(rally_path)
+        matrix = np.asarray(matrix, dtype=float)
+        print("Матрица приёма измерена движком розыгрыша:", rally_path)
+    else:
+        matrix = generate_matrix(seed=seed,
+                                 shape=(C.N_SERVE_TYPES, C.N_ANTICIPATION_PROFILES),
+                                 lo=C.PROB_MIN, hi=C.PROB_MAX)
+        save_matrix(matrix, matrix_path)
+        print("Matrix saved to", matrix_path)
 
     mu = arm_means(matrix)
     best_idx = int(np.argmax(mu))
@@ -161,6 +186,7 @@ def main(argv=None):
         "strategies": results,
         "pairwise_independent": pairs_independent,
         "pairwise_paired": pairs_paired,
+        "matrix_source": args.matrix,
         "headline": (
             "At 10^6 rallies Thompson and UCB1 are statistically "
             "indistinguishable on win rate; they are clearly separated on "
@@ -200,6 +226,39 @@ def main(argv=None):
         print("Plots saved to", C.PLOTS_DIR)
 
     print(metrics["headline"])
+
+    # ---- (7) non-stationary experiment -----------------------------------
+    if args.adversarial:
+        print(f"Нестационарный эксперимент: адаптивный принимающий "
+              f"(adaptation={args.adaptation}), {args.adversarial_rallies} розыгрышей")
+        adv = compare_strategies(matrix, args.adversarial_rallies, seed,
+                                 adaptation=args.adaptation,
+                                 checkpoint_every=max(500, args.adversarial_rallies // 200))
+        adv_report = {
+            "adaptation": args.adaptation,
+            "n_rallies": args.adversarial_rallies,
+            "matrix_source": args.matrix,
+            "strategies": {name: res["final"] for name, res in adv.items()},
+            "ranking_by_win_rate": sorted(
+                adv, key=lambda n: adv[n]["final"]["win_rate"], reverse=True),
+        }
+        adv_path = os.path.join(C.RESULTS_DIR, "adversarial.json")
+        with open(adv_path, "w", encoding="utf-8") as fh:
+            json.dump(adv_report, fh, ensure_ascii=False, indent=2)
+        print(f"{'стратегия':<16} {'win rate':>9} {'dynamic regret':>15} "
+              f"{'чтение соперника':>17}")
+        for name in ADVERSARIAL_ORDER:
+            f = adv[name]["final"]
+            print(f"{name:<16} {f['win_rate']:>9.4f} {f['dynamic_regret']:>15.1f} "
+                  f"{f['receiver_read_accuracy']*100:>16.1f}%")
+        if not args.no_plots:
+            curves = {name: (adv[name]["idx"], adv[name]["win_rate"])
+                      for name in ADVERSARIAL_ORDER}
+            plotting.plot_win_rate_curves(
+                curves, float(1.0 - matrix.mean(axis=1).max()),
+                os.path.join(C.PLOTS_DIR, "adversarial_win_rate.png"))
+        print("Нестационарный отчёт:", adv_path)
+
     return metrics
 
 
