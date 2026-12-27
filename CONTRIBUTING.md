@@ -1,40 +1,34 @@
-# Как внести вклад
+# Contributing
 
-Спасибо за интерес к проекту!
+Thanks for your interest in this project.
 
-## Быстрый путь
+## Before a pull request
 
-1. Сделайте форк и создайте ветку: `git checkout -b feature/my-feature`.
-2. Установите зависимости разработки: `pip install -r requirements-dev.txt`.
-3. Внесите изменения; тесты должны оставаться зелёными: `pytest -q`.
-4. Линтер: `ruff check src tests`.
-5. Откройте pull request с кратким описанием что и зачем.
-
-## Соглашения
-
-- **Seed-контракт — часть публичного API.** Порядок `STRATEGY_ORDER` и функция
-  `strategy_seed` фиксируют, какие случайные числа получает каждая стратегия.
-  Менять их — значит ломать воспроизводимость опубликованных результатов;
-  такие изменения нужно обсуждать отдельно в issue.
-- **Матрица и модель розыгрыша.** Изменения семантики `simulate_rally` или
-  генерации матрицы должны сопровождаться обновлением `docs/RESEARCH.md`
-  и перегенерацией результатов.
-- **Анимации** обязаны воспроизводить записанные трассы (`src/simulator.py`),
-  а не генерировать собственные случайные эпизоды. Новый визуальный код
-  должен идти через `src/animation.py` и сохранять откат на GIF при
-  отсутствии ffmpeg.
-- **Статистика.** Любое сравнение стратегий должно сопровождаться интервалом
-  и вердиктом из `src/stats.py` — точечных оценок недостаточно.
-- Тесты обязательны для новой функциональности; стиль — `ruff`.
-
-## Сборка и проверка
+1. Create a separate branch for your change.
+2. Run the checks that apply to the repository:
 
 ```bash
-make install     # зависимости
-make test        # pytest
-make lint        # ruff
-make quick       # быстрый прогон симуляции
-make animation   # GIF одного эпизода
-make learning    # GIF обучения
-make match       # матчевое исследование
+pytest -q
+ruff check src tests
 ```
+
+Every command you run must exit `0`.
+
+## Rules
+
+- One pull request, one logical reason.
+- Keep the change small and describe what it fixes or adds.
+- Do not commit secrets, real domains, IP addresses or personal data. Use `example.com`
+  and placeholder values such as `<api-key>`.
+- Follow the existing style of the code and the language of the document you edit.
+- Update [README.md](README.md) when behaviour, installation or usage changes.
+
+## Commit messages
+
+Use short, imperative messages, for example `docs: fix installation section` or
+`fix: handle empty input`.
+
+## Reporting a bug
+
+Open an issue with the version or commit, the exact command, the exit code and the output
+without secrets.

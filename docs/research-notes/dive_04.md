@@ -108,7 +108,7 @@
 
 ## Наблюдения по коду проекта (не внешний источник)
 
-Файл: `C:\Users\Lenovo\.openclaw-autoclaw\workspace\pingpong_simulation\visualize_rally.py` (прочитан через `Get-Content`).
+Файл: `<machine-path>` (прочитан через `Get-Content`).
 
 1. **Анимируется не тот розыгрыш, что в статистике — выбор руки случайный, а не стратегией.**
    `simulate_one_rally`: `arm = rng.randrange(matrix.shape[0])` и `profile = rng.randrange(matrix.shape[1])` берутся из `random.Random(seed=42)` **равномерно случайно**. Bandit-стратегии (Uniform/ε-greedy/UCB1/Thompson) в анимации не участвуют вообще — переменной, хранящей выбор стратегии, в скрипте нет. Итог: подпись «Serve #k: <название>» показывает случайную руку, а не ту, которую выбрал бы ε-greedy/UCB1/Thompson. Это ровно тот разрыв, который описан в задании.

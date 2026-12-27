@@ -1,6 +1,6 @@
 # Dimension 03: Теория бандитов — границы regret и метрики
 
-### Current State
+## Current State
 - Канонический результат для стохастических бандитов: UCB1 достигает **логарифмического** regret, не зная ни средних, ни дисперсий: «we show that an index-based policy called UCB1-NORMAL, see figure 4, achieves logarithmic regret uniformly over n without knowing means and variances of…»[^auer-2002]. Работа Auer et al. 2002 цитируется более 10 500 раз — это базовая точка отсчёта для интерпретации чисел проекта.
 - Существует асимптотическая **нижняя** граница: «The Lai–Robbins lower bound gives an asymptotic lower bound on the regret that any uniformly good algorithm must incur in the stochastic multi-armed bandit…»[^lai-robbins]. То есть O(log T) — не «хорошая опция», а порядок, ниже которого нельзя опуститься в этой постановке.
 - Thompson Sampling имеет собственные оптимальные границы: «In one of the earliest works on stochastic bandit problems, Thompson [1933] proposed a natural randomized Bayesian algorithm to minimize regret»[^agrawal-ts] — и в бернуллиевской постановке TS, KL-UCB и Bayes-UCB «are all able to achieve regret optimality asymptotically (in the Bernoulli reward setting)»[^harvard-zhao].
@@ -42,7 +42,7 @@
 
 ---
 
-# Dimension 04: Спортивная стратегия как игра — равновесия и адаптация
+## Dimension 04: Спортивная стратегия как игра — равновесия и адаптация
 
 ### Current State
 - Каноническая работа, с которой началось эмпирическое тестирование минимакса на спортивных данных, — Walker & Wooders: «In a given point game, if the players are playing according to the equilibrium, which is in mixed strategies, then each player's expected payoff from playing…»[^walker-wooders]. Работа цитируется более 560 раз.

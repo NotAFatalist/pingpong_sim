@@ -1,7 +1,7 @@
 # File analysis — источник: проект `pingpong_simulation`
 
 Run dir: `.openclaw/tmp/research/pingpong-bandit-20260920-2118`
-Тип входа: файлы (код + результаты) в bound-workspace `C:\Users\Lenovo\.openclaw-autoclaw\workspace\pingpong_simulation`
+Тип входа: файлы (код + результаты) в bound-workspace `<machine-path>`
 Режим: **файлы как основной источник, внешний поиск — только на закрытие gap**
 
 ---

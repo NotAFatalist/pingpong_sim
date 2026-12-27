@@ -1,6 +1,6 @@
 # Dimension 01: Подачи — таксономия, правила, эффективность
 
-### Current State
+## Current State
 - Правила ITTF жёстко задают матчевую структуру, которой в модели проекта нет: партия идёт до 11 очков, подача чередуется **каждые два очка**, а при 10-10 — после каждого очка: «A table tennis game is scored to 11 points under ITTF rules (ITTF Law 2.11.1). Service alternates every 2 points. At deuce (10-10), service…»[^ittf-scoring]. Дублируется независимыми изложениями: «ALTERNATE SERVES EVERY TWO POINTS»[^pongfit-rules], «When the score reaches 10-10, players alternate serves after every point»[^stigaus-rules].
 - Технические требования к подаче: подбрасывание мяча строго вверх, открытая ладонь, подача может упасть в любую точку стола в одиночном разряде[^pongfit-rules].
 - Очко на подаче в реальном настольном теннисе далеко не всегда решается подачей: «Percentage of point won directly with serve was 11.6 %, points won with 3rd stroke – 22.4% and points won with 5th stroke after serve (10.9%)»[^djokic-serve-analysis]. То есть прямая победа подачей — примерно каждое девятое очко, а основной вклад идёт через третий мяч.
@@ -38,7 +38,7 @@
 
 ---
 
-# Dimension 02: Принимающий — антиципация, время реакции, P(приём)
+## Dimension 02: Принимающий — антиципация, время реакции, P(приём)
 
 ### Current State
 - Приём подачи — не пассивная реакция, а решение, опирающееся на раннюю информацию: отдельное исследование связи реактивной ловкости и качества удара у игроков в настольный теннис существует и измеряет именно эту связь[^pmc-tian].
